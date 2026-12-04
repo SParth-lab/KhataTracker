@@ -110,12 +110,13 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
               <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
-                  <item name="android:colorPrimary">#4B2FB0</item>
-                  <item name="android:colorAccent">#E0457B</item>
-                  <item name="android:statusBarColor">#4B2FB0</item>
-                  <item name="android:windowBackground">#F3F1FA</item>
+                  <item name="android:colorPrimary">#1F3B63</item>
+                  <item name="android:colorAccent">#2B5286</item>
+                  <item name="android:statusBarColor">#FFFFFF</item>
+                  <item name="android:windowLightStatusBar">true</item>
+                  <item name="android:windowBackground">#F5F6F8</item>
               </style>
-              <color name="icon_bg">#4B2FB0</color>
+              <color name="icon_bg">#1F3B63</color>
           </resources>
           EOF
 
@@ -134,7 +135,7 @@ jobs:
                   android:pathData="M54,30a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
               <path android:fillColor="#FFFFFF"
                   android:pathData="M44,40h6.5v11.2l10.3,-11.2h8.2l-11.3,12l11.8,15h-8.1l-8.4,-11l-2.5,2.6v8.4h-6.5z" />
-              <path android:fillColor="#E0457B" android:pathData="M68,62a4.5,4.5 0,1 1,0 9a4.5,4.5 0,1 1,0 -9z" />
+              <path android:fillColor="#7FB3E6" android:pathData="M68,62a4.5,4.5 0,1 1,0 9a4.5,4.5 0,1 1,0 -9z" />
           </vector>
           EOF
 
@@ -154,6 +155,7 @@ jobs:
           import android.os.Environment;
           import android.provider.MediaStore;
           import android.util.Base64;
+          import android.view.View;
           import android.view.Window;
           import android.webkit.JavascriptInterface;
           import android.webkit.ValueCallback;
@@ -189,8 +191,9 @@ jobs:
                   super.onCreate(savedInstanceState);
 
                   Window w = getWindow();
-                  w.setStatusBarColor(Color.parseColor("#4B2FB0"));
+                  w.setStatusBarColor(Color.WHITE);
                   w.setNavigationBarColor(Color.WHITE);
+                  w.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
 
                   webView = new WebView(this);
                   setContentView(webView);
