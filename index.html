@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4b2fb0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Khata Tracker">
+<title>Khata Tracker – Embroidery Job Work &amp; Salary</title>
+<style>
+  :root{
+    --bg:#f3f1fa; --card:#ffffff; --ink:#1e1a33; --muted:#6c6885; --line:#e6e2f3;
+    --primary:#4b2fb0; --primary-2:#6a4be0; --primary-soft:#ece7ff;
+    --accent:#e0457b; --ok:#16936a; --ok-soft:#e3f6ee; --danger:#d23c3c; --danger-soft:#fdeaea;
+    --radius:18px; --shadow:0 6px 20px rgba(48,30,120,.08);
+    --nav-h:68px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Gujarati","Noto Sans Devanagari",sans-serif;
+    background:var(--bg);color:var(--ink);font-size:16px;line-height:1.4;
+    padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px)}
+  button,input,select{font:inherit;color:inherit}
+  .hidden{display:none!important}
+
+  /* Header */
+  .topbar{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;
+    padding:calc(env(safe-area-inset-top) + 14px) 18px 16px;box-shadow:0 4px 18px rgba(75,47,176,.25)}
+  .topbar h1{margin:0;font-size:20px;font-weight:750;letter-spacing:.2px}
+  .topbar .sub{opacity:.85;font-size:14px;margin-top:2px}
+  main{max-width:760px;margin:0 auto;padding:16px}
+  .view{display:none;animation:fade .18s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  /* Generic */
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+  .section-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:18px 4px 10px}
+  .row{display:flex;gap:10px;align-items:center}
+  .row.wrap{flex-wrap:wrap}
+  .grow{flex:1;min-width:0}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .btn{appearance:none;border:0;border-radius:14px;min-height:52px;padding:0 18px;font-size:16px;font-weight:650;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s,filter .15s}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-soft{background:var(--primary-soft);color:var(--primary)}
+  .btn-ok{background:var(--ok);color:#fff}
+  .btn-danger{background:var(--danger-soft);color:var(--danger)}
+  .btn-ghost{background:transparent;color:var(--muted)}
+  .btn-block{width:100%}
+  .btn-sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:12px}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label.field{display:block;margin-bottom:14px}
+  label.field>span{display:block;font-size:14px;font-weight:650;color:var(--muted);margin-bottom:6px}
+  input[type=text],input[type=number],input[type=time],input[type=date],select{
+    width:100%;min-height:54px;border:2px solid var(--line);border-radius:14px;background:#fff;padding:0 14px;font-size:18px;outline:none}
+  input:focus,select:focus{border-color:var(--primary-2)}
+  .empty{text-align:center;padding:34px 18px;color:var(--muted)}
+  .empty .big{font-size:44px;margin-bottom:6px}
+
+  /* Home */
+  .today-strip{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:14px 16px;margin-bottom:16px}
+  .today-strip .v{font-size:20px;font-weight:800}
+  .khata-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media (min-width:560px){.khata-grid{grid-template-columns:repeat(3,1fr)}}
+  .khata-card{position:relative;border:0;border-radius:22px;min-height:118px;padding:16px;color:#fff;text-align:left;cursor:pointer;
+    display:flex;align-items:flex-end;box-shadow:0 8px 22px rgba(30,20,80,.18);overflow:hidden;transition:transform .1s}
+  .khata-card:active{transform:scale(.96)}
+  .khata-card::before{content:"";position:absolute;right:-26px;top:-26px;width:96px;height:96px;border-radius:50%;
+    border:10px dashed rgba(255,255,255,.22)}
+  .khata-card .nm{position:relative;font-size:21px;font-weight:800;line-height:1.15;word-break:break-word}
+  .add-card{background:#fff!important;color:var(--primary);border:2px dashed #c9bff2;box-shadow:none;align-items:center;justify-content:center;flex-direction:column}
+  .add-card::before{display:none}
+  .add-card .plus{font-size:34px;line-height:1}
+  .list-item{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+  .list-item:last-child{border-bottom:0}
+  .dot{width:12px;height:12px;border-radius:50%;flex:none}
+  .li-main{flex:1;min-width:0}
+  .li-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .li-sub{font-size:14px;color:var(--muted)}
+  .li-right{text-align:right;white-space:nowrap}
+  .li-right b{display:block}
+
+  /* Filter */
+  .filter{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-bottom:14px}
+
+  /* Records */
+  .day-group{margin-bottom:14px}
+  .day-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 6px;font-weight:700}
+  .day-head .muted{font-weight:600;font-size:14px}
+
+  /* Report */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  .stat{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px}
+  .stat .k{font-size:13px;color:var(--muted);font-weight:650}
+  .stat .v{font-size:22px;font-weight:800;margin-top:4px}
+  .stat.hero{grid-column:1/-1;background:linear-gradient(135deg,#16936a,#22b07f);color:#fff}
+  .stat.hero .k{color:rgba(255,255,255,.88)}
+  .stat.hero .v{font-size:32px}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.tbl{width:100%;border-collapse:collapse;font-size:15px}
+  .tbl th{background:var(--primary-soft);color:var(--primary);font-size:13px;text-transform:uppercase;letter-spacing:.4px;padding:10px 8px;text-align:left;white-space:nowrap}
+  .tbl th:first-child{border-radius:10px 0 0 10px}.tbl th:last-child{border-radius:0 10px 10px 0}
+  .tbl td{padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .tbl .r{text-align:right}
+  .tbl td:first-child{white-space:normal;word-break:break-word}
+  @media (max-width:480px){.tbl .hide-sm{display:none}.tbl td,.tbl th{padding:10px 5px;font-size:14px}.tbl th{font-size:11px}}
+  .tbl tfoot td{font-weight:800;border-bottom:0;background:#faf9ff}
+  .kh-report{border-left:6px solid var(--primary)}
+  .kh-report .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .kh-report .nm{font-size:18px;font-weight:800}
+  .kh-report .amt{font-size:20px;font-weight:800;color:var(--ok)}
+  .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+  .mini div{background:var(--bg);border-radius:12px;padding:8px 10px}
+  .mini small{display:block;color:var(--muted);font-size:12px;font-weight:650}
+  .mini b{font-size:15px}
+
+  /* Khatas */
+  .kh-row{display:flex;align-items:center;gap:12px}
+  .kh-badge{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;flex:none}
+  .days-pick{display:flex;flex-wrap:wrap;gap:8px}
+  .days-pick label{position:relative}
+  .days-pick input{position:absolute;opacity:0;pointer-events:none}
+  .days-pick span{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:42px;border-radius:12px;border:2px solid var(--line);font-weight:700;color:var(--muted);background:#fff}
+  .days-pick input:checked+span{background:var(--primary);border-color:var(--primary);color:#fff}
+  .radio-list label{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:15px}
+  .radio-list input{width:20px;height:20px;accent-color:var(--primary)}
+
+  /* Bottom nav */
+  nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);
+    display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px rgba(48,30,120,.06)}
+  nav.bottom button{border:0;background:none;height:var(--nav-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    font-size:12px;font-weight:650;color:var(--muted);cursor:pointer}
+  nav.bottom button svg{width:25px;height:25px}
+  nav.bottom button.active{color:var(--primary)}
+  nav.bottom button.active svg{transform:translateY(-1px)}
+
+  /* Modal (bottom sheet) */
+  .overlay{position:fixed;inset:0;background:rgba(20,14,50,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:ov .15s}
+  @keyframes ov{from{opacity:0}to{opacity:1}}
+  .sheet{background:#fff;width:100%;max-width:560px;border-radius:24px 24px 0 0;max-height:92vh;overflow-y:auto;
+    padding:10px 18px calc(18px + env(safe-area-inset-bottom));animation:up .2s ease}
+  @media (min-width:600px){.overlay{align-items:center}.sheet{border-radius:24px}}
+  @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  .grab{width:44px;height:5px;border-radius:3px;background:#ddd8ee;margin:0 auto 12px}
+  .sheet h2{margin:0 0 4px;font-size:22px}
+  .sheet .sheet-sub{color:var(--muted);margin-bottom:16px;font-size:15px}
+  .time-row{display:flex;gap:8px;align-items:flex-end}
+  .time-row label.field{flex:1;margin-bottom:0}
+  .now-btn{min-height:54px;padding:0 12px}
+  .preview{background:var(--ok-soft);color:#0d6b4c;border-radius:14px;padding:14px;margin:16px 0;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+  .preview .dur{font-size:22px;font-weight:800}
+  .preview.bad{background:var(--danger-soft);color:var(--danger)}
+  .linkbtn{border:0;background:none;color:var(--primary);font-weight:700;padding:4px 0;cursor:pointer;font-size:15px}
+
+  /* Toast */
+  .toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);
+    background:#211b3d;color:#fff;padding:12px 14px 12px 18px;border-radius:14px;z-index:80;display:flex;gap:12px;align-items:center;
+    max-width:calc(100% - 28px);box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:15px;animation:up .2s;pointer-events:none}
+  .toast.top{bottom:auto;top:calc(env(safe-area-inset-top) + 14px)}
+  .toast button{pointer-events:auto;border:0;background:#ffffff22;color:#fff;font-weight:700;border-radius:10px;padding:8px 12px;cursor:pointer}
+  .busy{position:fixed;inset:0;z-index:90;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--primary)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <h1 id="viewTitle">Khata Tracker</h1>
+  <div class="sub" id="viewSub"></div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+    <div class="today-strip">
+      <div>
+        <div class="muted small">Today's work</div>
+        <div class="v" id="todayHours">0 H 0 M</div>
+      </div>
+      <div style="text-align:right">
+        <div class="muted small">Today's earning</div>
+        <div class="v" style="color:var(--ok)" id="todayAmt">₹0</div>
+      </div>
+    </div>
+    <div class="khata-grid" id="khataGrid"></div>
+    <div id="todayListWrap" class="hidden">
+      <div class="section-title">Saved today</div>
+      <div class="card" style="padding:4px 16px" id="todayList"></div>
+    </div>
+  </section>
+
+  <!-- RECORDS -->
+  <section class="view" id="view-records">
+    <div class="filter">
+      <select id="recMonth" aria-label="Month"></select>
+      <select id="recYear" aria-label="Year"></select>
+    </div>
+    <button class="btn btn-soft btn-block" id="recAdd" style="margin-bottom:14px">＋ Add entry (any date)</button>
+    <div id="recList"></div>
+  </section>
+
+  <!-- REPORT -->
+  <section class="view" id="view-report">
+    <div class="filter">
+      <select id="repMonth" aria-label="Month"></select>
+      <select id="repYear" aria-label="Year"></select>
+    </div>
+    <div class="stats">
+      <div class="stat hero"><div class="k">Grand Total Salary</div><div class="v" id="stTotal">₹0</div></div>
+      <div class="stat"><div class="k">Total Hours</div><div class="v" id="stHours">0 H 0 M</div></div>
+      <div class="stat"><div class="k">Working Days</div><div class="v" id="stDays">0</div></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom:10px"><b class="grow">Khata-wise summary</b></div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Khata</th><th class="r">Days</th><th class="r">Hours</th><th class="r hide-sm">Rate</th><th class="r">Salary</th></tr></thead>
+          <tbody id="repBody"></tbody>
+          <tfoot id="repFoot"></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-bottom:6px">
+      <button class="btn btn-primary" id="pdfAll">📄 All PDF</button>
+      <button class="btn btn-soft" id="csvBtn">⬇ CSV</button>
+    </div>
+
+    <div class="section-title">Khata reports</div>
+    <div id="repKhatas"></div>
+  </section>
+
+  <!-- KHATAS -->
+  <section class="view" id="view-khatas">
+    <button class="btn btn-primary btn-block" id="khAdd" style="margin-bottom:14px">＋ Add Khata</button>
+    <div id="khList"></div>
+  </section>
+
+  <!-- BACKUP -->
+  <section class="view" id="view-backup">
+    <div class="card">
+      <b>Your data</b>
+      <p class="muted small" style="margin:6px 0 12px">Everything is saved only on this device (browser / app storage). Take a backup regularly so you never lose your records.</p>
+      <div class="mini" id="dataStats"></div>
+    </div>
+    <div class="card">
+      <b>Backup</b>
+      <p class="muted small" style="margin:6px 0 12px">Download a backup file containing all Khatas and entries.</p>
+      <button class="btn btn-primary btn-block" id="backupBtn">⬇ Download Backup</button>
+    </div>
+    <div class="card">
+      <b>Restore</b>
+      <p class="muted small" style="margin:6px 0 12px">Restore from a backup file. This replaces the current data on this device.</p>
+      <button class="btn btn-soft btn-block" id="restoreBtn">⬆ Restore from Backup</button>
+      <input type="file" id="restoreFile" accept=".json,application/json,text/plain" class="hidden">
+    </div>
+    <div class="card">
+      <b>Danger zone</b>
+      <p class="muted small" style="margin:6px 0 12px">Delete all Khatas and entries from this device.</p>
+      <button class="btn btn-danger btn-block" id="clearBtn">Delete all data</button>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom" id="nav">
+  <button data-view="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
+  <button data-view="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Records</button>
+  <button data-view="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Report</button>
+  <button data-view="khatas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>Khatas</button>
+  <button data-view="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Backup</button>
+</nav>
+
+<div id="modalRoot"></div>
+
+<script>
+"use strict";
+/* =========================================================
+   STORAGE
+   ========================================================= */
+const LS_KEY = "khataTracker.data.v2";
+const COLORS = ["#4b2fb0","#e0457b","#16936a","#e9821c","#2a73e0","#8e33c7","#0b97a5","#c0392b","#5a6b1f","#d4569e"];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DAYS_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+let state = { version: 2, khatas: [], entries: [] };
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+
+function normalizeData(raw){
+  const out = { version: 2, khatas: [], entries: [] };
+  if (!raw || typeof raw !== "object") return out;
+  const khatas = Array.isArray(raw.khatas) ? raw.khatas : [];
+  khatas.forEach((k, i) => {
+    if (!k) return;
+    const name = String(k.name || "").trim();
+    if (!name) return;
+    out.khatas.push({
+      id: String(k.id || uid()),
+      name,
+      rate: Math.max(0, Number(k.rate ?? k.hourlyRate ?? 0) || 0),
+      color: k.color || COLORS[i % COLORS.length],
+      defStart: validTime(k.defStart ?? k.startTime ?? "") ? (k.defStart ?? k.startTime) : "",
+      defEnd: validTime(k.defEnd ?? k.endTime ?? "") ? (k.defEnd ?? k.endTime) : "",
+      days: Array.isArray(k.days) ? k.days.map(Number).filter(d => d >= 0 && d <= 6) : [0,1,2,3,4,5,6]
+    });
+  });
+  const entries = Array.isArray(raw.entries) ? raw.entries : [];
+  entries.forEach(e => {
+    if (!e) return;
+    const start = e.start ?? e.startTime, end = e.end ?? e.endTime;
+    const date = String(e.date || "");
+    if (!validTime(start) || !validTime(end) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+    const khataId = String(e.khataId ?? e.khata ?? "");
+    const k = out.khatas.find(x => x.id === khataId);
+    const minutes = calcMinutes(start, end); // always recompute (60 min = 1 hour)
+    if (minutes <= 0) return;
+    out.entries.push({
+      id: String(e.id || uid()), khataId, date, start, end, minutes,
+      rate: Math.max(0, Number(e.rate ?? (k ? k.rate : 0)) || 0),
+      khataName: e.khataName || (k ? k.name : "Deleted Khata")
+    });
+  });
+  return out;
+}
+
+function load(){
+  try { const raw = localStorage.getItem(LS_KEY); if (raw) state = normalizeData(JSON.parse(raw)); }
+  catch (err) { console.error(err); }
+}
+function save(){
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+  catch (err) { alert("Could not save data on this device: " + err.message); }
+}
+
+/* =========================================================
+   TIME & MONEY HELPERS  (all calculations in whole minutes)
+   ========================================================= */
+const pad = n => String(n).padStart(2, "0");
+function validTime(t){ return typeof t === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(t); }
+function toMinutes(t){ const [h, m] = t.split(":").map(Number); return h * 60 + m; }
+/* Duration between two clock times. 1 hour = 60 minutes.
+   If end is earlier than start, the shift crossed midnight. */
+function calcMinutes(start, end){
+  if (!validTime(start) || !validTime(end)) return 0;
+  let diff = toMinutes(end) - toMinutes(start);
+  if (diff < 0) diff += 24 * 60;
+  return diff;
+}
+function isOvernight(start, end){ return validTime(start) && validTime(end) && toMinutes(end) < toMinutes(start); }
+/* Display minutes as "7 H 30 M" — never decimal hours */
+function fmtHM(mins){ mins = Math.max(0, Math.round(mins)); return `${Math.floor(mins / 60)} H ${mins % 60} M`; }
+function fmt12(t){
+  if (!validTime(t)) return "";
+  let [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+  return `${h}:${pad(m)} ${ap}`;
+}
+/* Money is kept in paise (integers) to avoid rounding errors */
+function entryPaise(e){ return Math.round(e.minutes * e.rate * 100 / 60); }
+function money(paise){
+  const r = paise / 100;
+  return "₹" + r.toLocaleString("en-IN", { minimumFractionDigits: r % 1 ? 2 : 0, maximumFractionDigits: 2 });
+}
+function money2(paise){ return "₹" + (paise / 100).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function rateTxt(rate){ return "₹" + Number(rate).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + "/hr"; }
+
+function todayStr(){ const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function nowTime(){ const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+function parseDate(s){ const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
+function fmtDate(s){ const d = parseDate(s); return `${pad(d.getDate())} ${MONTHS[d.getMonth()].slice(0,3)} ${d.getFullYear()}`; }
+function fmtDateLong(s){ const d = parseDate(s); return `${DAYS_SHORT[d.getDay()]}, ${fmtDate(s)}`; }
+function dayName(s){ return DAYS_SHORT[parseDate(s).getDay()]; }
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
+function getKhata(id){ return state.khatas.find(k => k.id === id); }
+function cmpEntry(a, b){ return a.date === b.date ? toMinutes(a.start) - toMinutes(b.start) : (a.date < b.date ? -1 : 1); }
+function safeName(s){ return String(s).replace(/[^\p{L}\p{M}\p{N} _.-]/gu, "").replace(/\s+/g, "_").slice(0, 60) || "Khata"; }
+
+/* =========================================================
+   MONTHLY SUMMARY
+   ========================================================= */
+function summarize(year, month){
+  const key = `${year}-${pad(month)}-`;
+  const list = state.entries.filter(e => e.date.startsWith(key)).sort(cmpEntry);
+  const map = new Map();
+  for (const e of list){
+    let r = map.get(e.khataId);
+    if (!r){
+      const k = getKhata(e.khataId);
+      r = { id: e.khataId, name: k ? k.name : (e.khataName || "Deleted Khata"), color: k ? k.color : "#888",
+            currentRate: k ? k.rate : e.rate, minutes: 0, paise: 0, days: new Set(), rates: new Set(), entries: [] };
+      map.set(e.khataId, r);
+    }
+    r.minutes += e.minutes; r.paise += entryPaise(e); r.days.add(e.date); r.rates.add(e.rate); r.entries.push(e);
+  }
+  const order = state.khatas.map(k => k.id);
+  const rows = [...map.values()].sort((a, b) => {
+    const ia = order.indexOf(a.id), ib = order.indexOf(b.id);
+    return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+  });
+  rows.forEach(r => { r.dayCount = r.days.size; r.rateLabel = r.rates.size === 1 ? rateTxt([...r.rates][0]) : "Mixed"; });
+  return {
+    year, month, label: `${MONTHS[month - 1]} ${year}`, entries: list, rows,
+    totalMinutes: rows.reduce((s, r) => s + r.minutes, 0),
+    totalPaise: rows.reduce((s, r) => s + r.paise, 0),
+    totalDays: new Set(list.map(e => e.date)).size
+  };
+}
+
+/* =========================================================
+   UI: NAVIGATION
+   ========================================================= */
+const VIEW_TITLES = { home: "Khata Tracker", records: "Records", report: "Monthly Report", khatas: "Manage Khatas", backup: "Backup & Restore" };
+let currentView = "home";
+const period = (() => { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1 }; })();
+
+function showView(v){
+  currentView = v;
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.id === "view-" + v));
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  document.getElementById("viewTitle").textContent = VIEW_TITLES[v];
+  render();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("#nav button").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
+
+function render(){
+  const sub = document.getElementById("viewSub");
+  if (currentView === "home"){ sub.textContent = fmtDateLong(todayStr()); renderHome(); }
+  else if (currentView === "records"){ sub.textContent = `${MONTHS[period.m - 1]} ${period.y}`; renderRecords(); }
+  else if (currentView === "report"){ sub.textContent = `${MONTHS[period.m - 1]} ${period.y}`; renderReport(); }
+  else if (currentView === "khatas"){ sub.textContent = `${state.khatas.length} Khata${state.khatas.length === 1 ? "" : "s"}`; renderKhatas(); }
+  else if (currentView === "backup"){ sub.textContent = "Your data stays on this device"; renderBackup(); }
+}
+
+/* ---------- Month / Year selectors ---------- */
+function fillPeriodSelects(mSel, ySel){
+  const years = new Set([new Date().getFullYear(), period.y]);
+  state.entries.forEach(e => years.add(Number(e.date.slice(0, 4))));
+  const min = Math.min(...years), max = Math.max(...years);
+  mSel.innerHTML = MONTHS.map((n, i) => `<option value="${i + 1}" ${i + 1 === period.m ? "selected" : ""}>${n}</option>`).join("");
+  let yo = ""; for (let y = max + 1; y >= min - 1; y--) yo += `<option value="${y}" ${y === period.y ? "selected" : ""}>${y}</option>`;
+  ySel.innerHTML = yo;
+}
+[["recMonth","recYear"],["repMonth","repYear"]].forEach(([m, y]) => {
+  const onChange = () => { period.m = Number(document.getElementById(m).value); period.y = Number(document.getElementById(y).value); render(); };
+  document.getElementById(m).addEventListener("change", onChange);
+  document.getElementById(y).addEventListener("change", onChange);
+});
+
+/* =========================================================
+   HOME
+   ========================================================= */
+function renderHome(){
+  const grid = document.getElementById("khataGrid");
+  const today = todayStr(), dow = parseDate(today).getDay();
+  if (!state.khatas.length){
+    grid.style.display = "block";
+    grid.innerHTML = `<div class="card empty"><div class="big">🧵</div><b>No Khatas yet</b>
+      <p>Add the workshops you visit, with their hourly rate.</p>
+      <button class="btn btn-primary" onclick="openKhataForm()">＋ Add your first Khata</button></div>`;
+  } else {
+    grid.style.display = "";
+    // Khatas scheduled for today come first; otherwise keep saved order
+    const ks = [...state.khatas].sort((a, b) => (b.days.includes(dow) ? 1 : 0) - (a.days.includes(dow) ? 1 : 0));
+    grid.innerHTML = ks.map(k => `<button class="khata-card" style="background:linear-gradient(140deg,${k.color},${shade(k.color, -28)})"
+        onclick="openEntryForm({khataId:'${k.id}'})"><span class="nm">${esc(k.name)}</span></button>`).join("")
+      + `<button class="khata-card add-card" onclick="openKhataForm()"><span class="plus">＋</span><span class="small" style="font-weight:700">Add Khata</span></button>`;
+  }
+  const todays = state.entries.filter(e => e.date === today).sort(cmpEntry);
+  const mins = todays.reduce((s, e) => s + e.minutes, 0), paise = todays.reduce((s, e) => s + entryPaise(e), 0);
+  document.getElementById("todayHours").textContent = fmtHM(mins);
+  document.getElementById("todayAmt").textContent = money(paise);
+  document.getElementById("todayListWrap").classList.toggle("hidden", !todays.length);
+  document.getElementById("todayList").innerHTML = todays.map(entryRow).join("");
+}
+function entryRow(e){
+  const k = getKhata(e.khataId);
+  return `<div class="list-item" onclick="openEntryForm({entryId:'${e.id}'})">
+    <span class="dot" style="background:${k ? k.color : "#999"}"></span>
+    <div class="li-main"><div class="li-title">${esc(k ? k.name : e.khataName)}</div>
+      <div class="li-sub">${fmt12(e.start)} – ${fmt12(e.end)}${isOvernight(e.start, e.end) ? " (next day)" : ""}</div></div>
+    <div class="li-right"><b>${fmtHM(e.minutes)}</b><span class="li-sub">${money(entryPaise(e))}</span></div></div>`;
+}
+function shade(hex, pct){
+  const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const f = v => Math.max(0, Math.min(255, Math.round(v + v * pct / 100)));
+  return "#" + [f(r), f(g), f(b)].map(v => v.toString(16).padStart(2, "0")).join("");
+}
+
+/* =========================================================
+   RECORDS
+   ========================================================= */
+function renderRecords(){
+  fillPeriodSelects(document.getElementById("recMonth"), document.getElementById("recYear"));
+  const s = summarize(period.y, period.m);
+  const box = document.getElementById("recList");
+  if (!s.entries.length){ box.innerHTML = `<div class="card empty"><div class="big">📋</div>No entries for ${s.label}</div>`; return; }
+  const byDate = {};
+  s.entries.forEach(e => (byDate[e.date] = byDate[e.date] || []).push(e));
+  box.innerHTML = Object.keys(byDate).sort().reverse().map(d => {
+    const list = byDate[d], m = list.reduce((a, e) => a + e.minutes, 0), p = list.reduce((a, e) => a + entryPaise(e), 0);
+    return `<div class="day-group"><div class="day-head"><span>${fmtDateLong(d)}</span><span class="muted">${fmtHM(m)} · ${money(p)}</span></div>
+      <div class="card" style="padding:4px 16px;margin-bottom:0">${list.map(entryRow).join("")}</div></div>`;
+  }).join("");
+}
+document.getElementById("recAdd").addEventListener("click", () => {
+  if (!state.khatas.length){ toast("Please add a Khata first"); showView("khatas"); return; }
+  openEntryForm({ khataId: state.khatas[0].id, chooseKhata: true });
+});
+
+/* =========================================================
+   ENTRY FORM  (quick entry from Khata card)
+   ========================================================= */
+function openEntryForm({ khataId, entryId, chooseKhata }){
+  const editing = entryId ? state.entries.find(e => e.id === entryId) : null;
+  if (entryId && !editing) return;
+  const kId = editing ? editing.khataId : khataId;
+  const k = getKhata(kId);
+  let date = editing ? editing.date : todayStr();
+  const start = editing ? editing.start : (k && k.defStart) || "";
+  const end = editing ? editing.end : (k && k.defEnd) || "";
+  const showKhataSel = !!(editing || chooseKhata);
+  const showDate = !!(editing || chooseKhata);
+  const title = editing ? "Edit entry" : (k ? esc(k.name) : "New entry");
+
+  const html = `
+    <h2>${title}</h2>
+    <div class="sheet-sub" id="efDateLbl">${date === todayStr() ? "Today · " : ""}${fmtDateLong(date)}
+      ${showDate ? "" : `· <button class="linkbtn" id="efChangeDate">Change date</button>`}</div>
+    <label class="field ${showKhataSel ? "" : "hidden"}"><span>Khata</span>
+      <select id="efKhata">${state.khatas.map(x => `<option value="${x.id}" ${x.id === kId ? "selected" : ""}>${esc(x.name)}</option>`).join("")}
+      ${editing && !k ? `<option value="${editing.khataId}" selected>${esc(editing.khataName)} (deleted)</option>` : ""}</select></label>
+    <label class="field ${showDate ? "" : "hidden"}" id="efDateWrap"><span>Date</span><input type="date" id="efDate" value="${date}"></label>
+    <div class="time-row" style="margin-bottom:14px">
+      <label class="field"><span>Start Time</span><input type="time" id="efStart" value="${start}"></label>
+      <button class="btn btn-soft now-btn" data-now="efStart">Now</button>
+    </div>
+    <div class="time-row">
+      <label class="field"><span>End Time</span><input type="time" id="efEnd" value="${end}"></label>
+      <button class="btn btn-soft now-btn" data-now="efEnd">Now</button>
+    </div>
+    <div class="preview" id="efPreview"><span>Total time</span><span class="dur">–</span></div>
+    <button class="btn btn-ok btn-block" id="efSave" style="min-height:58px;font-size:18px">✓ Save</button>
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn btn-ghost" id="efCancel">Cancel</button>
+      ${editing ? `<button class="btn btn-danger" id="efDelete">Delete</button>` : `<span></span>`}
+    </div>`;
+  const sheet = openModal(html);
+  const $ = id => sheet.querySelector("#" + id);
+
+  const update = () => {
+    const s = $("efStart").value, e = $("efEnd").value, kk = getKhata($("efKhata").value);
+    const pv = $("efPreview");
+    if (!validTime(s) || !validTime(e)){ pv.className = "preview"; pv.innerHTML = `<span>Total time</span><span class="dur">–</span>`; return; }
+    const m = calcMinutes(s, e);
+    if (m <= 0){ pv.className = "preview bad"; pv.innerHTML = `<span>End time must differ from start</span>`; return; }
+    const rate = editing && editing.khataId === $("efKhata").value ? editing.rate : (kk ? kk.rate : 0);
+    pv.className = "preview";
+    pv.innerHTML = `<span>Total time${isOvernight(s, e) ? " (ends next day)" : ""}<br><small style="font-weight:600">${money(entryPaise({ minutes: m, rate }))} @ ${rateTxt(rate)}</small></span><span class="dur">${fmtHM(m)}</span>`;
+  };
+  ["efStart","efEnd","efKhata"].forEach(id => { $(id).addEventListener("input", update); $(id).addEventListener("change", update); });
+  $("efDate").addEventListener("change", () => {
+    date = $("efDate").value || todayStr();
+    $("efDateLbl").textContent = (date === todayStr() ? "Today · " : "") + fmtDateLong(date);
+  });
+  sheet.querySelectorAll("[data-now]").forEach(b => b.addEventListener("click", () => { $(b.dataset.now).value = nowTime(); update(); }));
+  if ($("efChangeDate")) $("efChangeDate").addEventListener("click", () => { $("efDateWrap").classList.remove("hidden"); $("efChangeDate").remove(); });
+  $("efCancel").addEventListener("click", closeModal);
+  if ($("efDelete")) $("efDelete").addEventListener("click", async () => {
+    if (!(await confirmBox("Delete this entry?", "Delete", true))) return;
+    state.entries = state.entries.filter(e => e.id !== editing.id); save(); closeModal(); render(); toast("Entry deleted");
+  });
+  $("efSave").addEventListener("click", async () => {
+    const s = $("efStart").value, e = $("efEnd").value, kid = $("efKhata").value;
+    const d = $("efDate").value || todayStr();
+    if (!kid){ toast("Please choose a Khata"); return; }
+    if (!validTime(s)){ toast("Please enter Start Time"); $("efStart").focus(); return; }
+    if (!validTime(e)){ toast("Please enter End Time"); $("efEnd").focus(); return; }
+    const m = calcMinutes(s, e);
+    if (m <= 0){ toast("End time must be different from start time"); return; }
+    if (isOvernight(s, e) && !(await confirmBox(`End time is earlier than start time.\nSave as an overnight shift of ${fmtHM(m)}?`, "Yes, save"))) return;
+    // Overlap check (same date, any Khata)
+    const a1 = toMinutes(s), a2 = a1 + m;
+    const clash = state.entries.find(x => x.date === d && (!editing || x.id !== editing.id) &&
+      a1 < toMinutes(x.start) + x.minutes && toMinutes(x.start) < a2);
+    if (clash){
+      const ck = getKhata(clash.khataId);
+      if (!(await confirmBox(`This time overlaps with ${ck ? ck.name : clash.khataName} (${fmt12(clash.start)} – ${fmt12(clash.end)}).\nSave anyway?`, "Save anyway"))) return;
+    }
+    const kk = getKhata(kid);
+    if (editing){
+      if (editing.khataId !== kid){ editing.rate = kk ? kk.rate : editing.rate; editing.khataName = kk ? kk.name : editing.khataName; }
+      Object.assign(editing, { khataId: kid, date: d, start: s, end: e, minutes: m });
+    } else {
+      state.entries.push({ id: uid(), khataId: kid, date: d, start: s, end: e, minutes: m, rate: kk.rate, khataName: kk.name });
+    }
+    save(); closeModal(); render();
+    toast(`Saved · ${kk ? kk.name : ""} · ${fmtHM(m)}`);
+  });
+  update();
+}
+
+/* =========================================================
+   REPORT
+   ========================================================= */
+function renderReport(){
+  fillPeriodSelects(document.getElementById("repMonth"), document.getElementById("repYear"));
+  const s = summarize(period.y, period.m);
+  document.getElementById("stTotal").textContent = money2(s.totalPaise);
+  document.getElementById("stHours").textContent = fmtHM(s.totalMinutes);
+  document.getElementById("stDays").textContent = s.totalDays;
+  document.getElementById("repBody").innerHTML = s.rows.length ? s.rows.map(r => `<tr>
+      <td><span class="dot" style="display:inline-block;background:${r.color};margin-right:6px"></span>${esc(r.name)}</td>
+      <td class="r">${r.dayCount}</td><td class="r">${fmtHM(r.minutes)}</td><td class="r hide-sm">${r.rateLabel}</td><td class="r"><b>${money2(r.paise)}</b></td></tr>`).join("")
+    : `<tr><td colspan="5" class="muted" style="text-align:center;padding:20px">No work recorded in ${s.label}</td></tr>`;
+  document.getElementById("repFoot").innerHTML = s.rows.length ? `<tr><td>Total</td><td class="r">${s.totalDays}</td><td class="r">${fmtHM(s.totalMinutes)}</td><td class="hide-sm"></td><td class="r">${money2(s.totalPaise)}</td></tr>` : "";
+  document.getElementById("repKhatas").innerHTML = s.rows.length ? s.rows.map(r => `
+    <div class="card kh-report" style="border-left-color:${r.color}">
+      <div class="top"><div class="nm">${esc(r.name)}</div><div class="amt">${money2(r.paise)}</div></div>
+      <div class="mini"><div><small>Days</small><b>${r.dayCount}</b></div><div><small>Hours</small><b>${fmtHM(r.minutes)}</b></div><div><small>Rate</small><b>${r.rateLabel}</b></div></div>
+      <button class="btn btn-soft btn-block btn-sm" onclick="downloadKhataPdf('${r.id}')">📄 Download ${esc(r.name)} PDF</button>
+    </div>`).join("") : `<div class="card empty">Nothing to show for ${s.label}</div>`;
+}
+document.getElementById("pdfAll").addEventListener("click", () => downloadAllPdf());
+document.getElementById("csvBtn").addEventListener("click", () => exportCsv());
+
+/* ---------- CSV ---------- */
+function exportCsv(){
+  const s = summarize(period.y, period.m);
+  if (!s.entries.length){ toast(`No entries in ${s.label}`); return; }
+  const q = v => { v = String(v ?? ""); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+  const rows = [];
+  rows.push(["Embroidery Job Work - Monthly Salary Report"], ["Month", s.label], []);
+  rows.push(["KHATA SUMMARY"]);
+  rows.push(["Khata", "Rate per Hour (Rs)", "Days Worked", "Total Time", "Total Minutes", "Salary (Rs)"]);
+  s.rows.forEach(r => rows.push([r.name, r.rates.size === 1 ? [...r.rates][0] : "Mixed", r.dayCount, fmtHM(r.minutes), r.minutes, (r.paise / 100).toFixed(2)]));
+  rows.push(["TOTAL", "", s.totalDays, fmtHM(s.totalMinutes), s.totalMinutes, (s.totalPaise / 100).toFixed(2)]);
+  rows.push([], ["DAILY ENTRIES"]);
+  rows.push(["Date", "Day", "Khata", "Start", "End", "Duration", "Minutes", "Rate (Rs/hr)", "Amount (Rs)"]);
+  s.entries.forEach(e => { const k = getKhata(e.khataId);
+    rows.push([fmtDate(e.date), dayName(e.date), k ? k.name : e.khataName, fmt12(e.start), fmt12(e.end), fmtHM(e.minutes), e.minutes, e.rate, (entryPaise(e) / 100).toFixed(2)]); });
+  const csv = "﻿" + rows.map(r => r.map(q).join(",")).join("\r\n");
+  saveBlob(new Blob([csv], { type: "text/csv" }), `Khata_Report_${s.year}-${pad(s.month)}.csv`);
+}
+
+/* =========================================================
+   PDF GENERATION (no internet needed)
+   Pages are drawn on a canvas (so any language/script in Khata
+   names prints correctly) and packed into a real PDF file.
+   ========================================================= */
+const PDF_W = 595.28, PDF_H = 841.89, PDF_SCALE = 2.2, PM = 36; // A4 in points
+const PDF_FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Gujarati","Noto Sans Devanagari",sans-serif';
+
+class PdfCanvas {
+  constructor(runningTitle){ this.pages = []; this.runningTitle = runningTitle; this.newPage(); }
+  newPage(){
+    const c = document.createElement("canvas");
+    c.width = Math.round(PDF_W * PDF_SCALE); c.height = Math.round(PDF_H * PDF_SCALE);
+    const ctx = c.getContext("2d"); ctx.scale(PDF_SCALE, PDF_SCALE);
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, PDF_W, PDF_H);
+    this.pages.push({ c, ctx }); this.ctx = ctx; this.y = PM;
+    if (this.pages.length > 1){
+      this.text(this.runningTitle, PM, this.y + 10, { size: 9, color: "#7a7690" });
+      this.line(PM, this.y + 18, PDF_W - PM, this.y + 18, "#e3e0ee");
+      this.y += 30;
+    }
+  }
+  get bottom(){ return PDF_H - PM - 26; }
+  ensure(h){ if (this.y + h > this.bottom){ this.newPage(); return true; } return false; }
+  font(size, bold){ this.ctx.font = `${bold ? 700 : 400} ${size}px ${PDF_FONT}`; }
+  text(str, x, y, o = {}){
+    const ctx = this.ctx; this.font(o.size || 10, o.bold);
+    ctx.fillStyle = o.color || "#1e1a33"; ctx.textAlign = o.align || "left"; ctx.textBaseline = "alphabetic";
+    let s = String(str);
+    if (o.maxW){ if (ctx.measureText(s).width > o.maxW){ while (s.length > 1 && ctx.measureText(s + "…").width > o.maxW) s = s.slice(0, -1); s += "…"; } }
+    ctx.fillText(s, x, y);
+  }
+  rect(x, y, w, h, fill, r = 0){
+    const ctx = this.ctx; ctx.fillStyle = fill; ctx.beginPath();
+    if (r && ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h);
+    ctx.fill();
+  }
+  line(x1, y1, x2, y2, color = "#ddd", w = 0.8){ const c = this.ctx; c.strokeStyle = color; c.lineWidth = w; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
+
+  header(title, subtitle, right){
+    this.rect(0, 0, PDF_W, 92, "#4b2fb0");
+    this.rect(0, 88, PDF_W, 4, "#e0457b");
+    this.text("EMBROIDERY JOB WORK · SALARY REPORT", PM, 30, { size: 9, bold: true, color: "#cfc6ff" });
+    this.text(title, PM, 58, { size: 22, bold: true, color: "#fff", maxW: PDF_W - 2 * PM - 150 });
+    this.text(subtitle, PM, 77, { size: 11, color: "#e6e1ff" });
+    if (right) this.text(right, PDF_W - PM, 58, { size: 13, bold: true, color: "#fff", align: "right" });
+    this.y = 112;
+  }
+  statBoxes(items){
+    const gap = 10, w = (PDF_W - 2 * PM - gap * (items.length - 1)) / items.length, h = 54;
+    this.ensure(h + 10);
+    items.forEach((it, i) => {
+      const x = PM + i * (w + gap);
+      this.rect(x, this.y, w, h, it.hero ? "#16936a" : "#f2effb", 8);
+      this.text(it.k.toUpperCase(), x + 10, this.y + 19, { size: 7.5, bold: true, color: it.hero ? "#d8f5ea" : "#6c6885" });
+      this.text(it.v, x + 10, this.y + 41, { size: it.hero ? 15 : 14, bold: true, color: it.hero ? "#fff" : "#1e1a33", maxW: w - 16 });
+    });
+    this.y += h + 18;
+  }
+  heading(txt, color = "#4b2fb0", right){
+    this.ensure(60);
+    this.rect(PM, this.y, 4, 18, color);
+    this.text(txt, PM + 12, this.y + 14, { size: 13, bold: true, maxW: PDF_W - 2 * PM - 180 });
+    if (right) this.text(right, PDF_W - PM, this.y + 14, { size: 10, color: "#6c6885", align: "right" });
+    this.y += 28;
+  }
+  table(cols, rows, footer){
+    const rowH = 21, headH = 22, tw = PDF_W - 2 * PM;
+    const totalW = cols.reduce((s, c) => s + c.w, 0);
+    const ws = cols.map(c => c.w / totalW * tw);
+    const drawHead = () => {
+      this.rect(PM, this.y, tw, headH, "#4b2fb0", 4);
+      let x = PM;
+      cols.forEach((c, i) => {
+        const tx = c.align === "right" ? x + ws[i] - 7 : x + 7;
+        this.text(c.label.toUpperCase(), tx, this.y + 14.5, { size: 7.8, bold: true, color: "#fff", align: c.align || "left", maxW: ws[i] - 10 });
+        x += ws[i];
+      });
+      this.y += headH;
+    };
+    this.ensure(headH + rowH * 2); drawHead();
+    rows.forEach((r, ri) => {
+      if (this.ensure(rowH)) drawHead();
+      if (ri % 2 === 1) this.rect(PM, this.y, tw, rowH, "#f8f7fd");
+      let x = PM;
+      r.forEach((v, i) => {
+        const c = cols[i], tx = c.align === "right" ? x + ws[i] - 7 : x + 7;
+        this.text(v, tx, this.y + 14, { size: 9.5, bold: !!c.bold, align: c.align || "left", maxW: ws[i] - 12, color: c.color });
+        x += ws[i];
+      });
+      this.line(PM, this.y + rowH, PM + tw, this.y + rowH, "#ebe8f4");
+      this.y += rowH;
+    });
+    if (footer){
+      if (this.ensure(rowH + 4)) drawHead();
+      this.rect(PM, this.y, tw, rowH + 4, "#e8f6ef");
+      let x = PM;
+      footer.forEach((v, i) => {
+        const c = cols[i], tx = c.align === "right" ? x + ws[i] - 7 : x + 7;
+        this.text(v, tx, this.y + 16, { size: 10, bold: true, align: c.align || "left", maxW: ws[i] - 12, color: "#0d6b4c" });
+        x += ws[i];
+      });
+      this.y += rowH + 4;
+    }
+    this.y += 16;
+  }
+  finish(){
+    const n = this.pages.length, stamp = new Date();
+    const gen = `Generated on ${fmtDate(todayStr())}, ${fmt12(`${pad(stamp.getHours())}:${pad(stamp.getMinutes())}`)}`;
+    this.pages.forEach((p, i) => {
+      this.ctx = p.ctx;
+      this.line(PM, PDF_H - PM - 12, PDF_W - PM, PDF_H - PM - 12, "#e3e0ee");
+      this.text(gen + " · Khata Tracker", PM, PDF_H - PM, { size: 8, color: "#8a87a0" });
+      this.text(`Page ${i + 1} of ${n}`, PDF_W - PM, PDF_H - PM, { size: 8, color: "#8a87a0", align: "right" });
+    });
+    return buildPdf(this.pages.map(p => p.c));
+  }
+}
+
+/* Packs canvas pages (as JPEG images) into a valid PDF file */
+function buildPdf(canvases){
+  const enc = new TextEncoder(); const chunks = []; let len = 0; const offsets = [];
+  const push = d => { const b = typeof d === "string" ? enc.encode(d) : d; chunks.push(b); len += b.length; };
+  const n = canvases.length, objCount = 3 + n * 3;
+  push("%PDF-1.4\n%âãÏÓ\n");
+  offsets[1] = len; push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+  const kids = canvases.map((_, i) => `${3 + i * 3} 0 R`).join(" ");
+  offsets[2] = len; push(`2 0 obj\n<< /Type /Pages /Kids [${kids}] /Count ${n} >>\nendobj\n`);
+  canvases.forEach((c, i) => {
+    const pageNo = 3 + i * 3, contNo = pageNo + 1, imgNo = pageNo + 2;
+    const b64 = c.toDataURL("image/jpeg", 0.9).split(",")[1];
+    const bin = atob(b64); const jpg = new Uint8Array(bin.length);
+    for (let j = 0; j < bin.length; j++) jpg[j] = bin.charCodeAt(j);
+    offsets[pageNo] = len;
+    push(`${pageNo} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PDF_W} ${PDF_H}] /Resources << /XObject << /Im${i} ${imgNo} 0 R >> /ProcSet [/PDF /ImageC] >> /Contents ${contNo} 0 R >>\nendobj\n`);
+    const content = `q ${PDF_W} 0 0 ${PDF_H} 0 0 cm /Im${i} Do Q`;
+    offsets[contNo] = len; push(`${contNo} 0 obj\n<< /Length ${content.length} >>\nstream\n${content}\nendstream\nendobj\n`);
+    offsets[imgNo] = len;
+    push(`${imgNo} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);
+    push(jpg); push("\nendstream\nendobj\n");
+  });
+  const xref = len;
+  let x = `xref\n0 ${objCount}\n0000000000 65535 f \n`;
+  for (let i = 1; i < objCount; i++) x += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+  push(x + `trailer\n<< /Size ${objCount} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(chunks, { type: "application/pdf" });
+}
+
+const ENTRY_COLS = [
+  { label: "#", w: 5 }, { label: "Date", w: 15 }, { label: "Day", w: 8 },
+  { label: "Start", w: 14 }, { label: "End", w: 14 }, { label: "Hours", w: 15, align: "right", bold: true }, { label: "Amount", w: 17, align: "right" }
+];
+function entryTableRows(entries){
+  return entries.map((e, i) => [String(i + 1), fmtDate(e.date), dayName(e.date), fmt12(e.start), fmt12(e.end) + (isOvernight(e.start, e.end) ? " +1" : ""), fmtHM(e.minutes), money2(entryPaise(e))]);
+}
+
+async function downloadKhataPdf(khataId){
+  const s = summarize(period.y, period.m);
+  const r = s.rows.find(x => x.id === khataId);
+  if (!r){ toast("No entries for this Khata in " + s.label); return; }
+  await withBusy("Creating PDF…", async () => {
+    const pdf = new PdfCanvas(`${r.name} · ${s.label}`);
+    pdf.header(r.name, `Khata Salary Report · ${s.label}`, money2(r.paise));
+    pdf.statBoxes([
+      { k: "Working Days", v: String(r.dayCount) },
+      { k: "Total Hours", v: fmtHM(r.minutes) },
+      { k: "Hourly Rate", v: r.rateLabel },
+      { k: "Total Salary", v: money2(r.paise), hero: true }
+    ]);
+    pdf.heading("Daily work details", r.color, `${r.entries.length} entr${r.entries.length === 1 ? "y" : "ies"}`);
+    pdf.table(ENTRY_COLS, entryTableRows(r.entries), ["", "TOTAL", "", `${r.dayCount} day${r.dayCount === 1 ? "" : "s"}`, "", fmtHM(r.minutes), money2(r.paise)]);
+    salarySummaryBlock(pdf, [[`${r.name}`, fmtHM(r.minutes), r.rateLabel, money2(r.paise)]], money2(r.paise));
+    await saveBlob(pdf.finish(), `Salary_${safeName(r.name)}_${s.year}-${pad(s.month)}.pdf`);
+  });
+}
+
+async function downloadAllPdf(){
+  const s = summarize(period.y, period.m);
+  if (!s.rows.length){ toast("No entries in " + s.label); return; }
+  await withBusy("Creating PDF…", async () => {
+    const pdf = new PdfCanvas(`All Khatas · ${s.label}`);
+    pdf.header("All Khatas – Salary Report", s.label, money2(s.totalPaise));
+    pdf.statBoxes([
+      { k: "Khatas", v: String(s.rows.length) },
+      { k: "Working Days", v: String(s.totalDays) },
+      { k: "Total Hours", v: fmtHM(s.totalMinutes) },
+      { k: "Grand Total", v: money2(s.totalPaise), hero: true }
+    ]);
+    pdf.heading("Khata-wise salary summary");
+    pdf.table(
+      [{ label: "#", w: 6 }, { label: "Khata", w: 30, bold: true }, { label: "Days", w: 10, align: "right" }, { label: "Hours", w: 17, align: "right" }, { label: "Rate", w: 15, align: "right" }, { label: "Salary", w: 22, align: "right", bold: true }],
+      s.rows.map((r, i) => [String(i + 1), r.name, String(r.dayCount), fmtHM(r.minutes), r.rateLabel, money2(r.paise)]),
+      ["", "GRAND TOTAL", String(s.totalDays), fmtHM(s.totalMinutes), "", money2(s.totalPaise)]
+    );
+    s.rows.forEach((r, i) => {
+      pdf.heading(`${i + 1}. ${r.name}`, r.color, `${r.dayCount} days · ${fmtHM(r.minutes)} · ${r.rateLabel}`);
+      pdf.table(ENTRY_COLS, entryTableRows(r.entries), ["", "SUBTOTAL", "", "", "", fmtHM(r.minutes), money2(r.paise)]);
+    });
+    salarySummaryBlock(pdf, s.rows.map(r => [r.name, fmtHM(r.minutes), r.rateLabel, money2(r.paise)]), money2(s.totalPaise));
+    await saveBlob(pdf.finish(), `Salary_All_Khatas_${s.year}-${pad(s.month)}.pdf`);
+  });
+}
+
+/* Final "amount payable" block at the end of every PDF */
+function salarySummaryBlock(pdf, lines, total){
+  const h = 46 + lines.length * 18 + 40;
+  pdf.ensure(Math.min(h, pdf.bottom - PM - 40));
+  const x = PDF_W / 2 - 10, w = PDF_W - PM - x;
+  pdf.rect(x, pdf.y, w, 24, "#4b2fb0", 4);
+  pdf.text("SALARY CALCULATION", x + 10, pdf.y + 16, { size: 8.5, bold: true, color: "#fff" });
+  pdf.y += 30;
+  lines.forEach(l => {
+    pdf.ensure(18);
+    pdf.text(`${l[0]}`, x + 10, pdf.y + 10, { size: 9, bold: true, maxW: w * 0.42 });
+    pdf.text(`${l[1]} × ${l[2]}`, x + w * 0.45, pdf.y + 10, { size: 8.5, color: "#6c6885", maxW: w * 0.32 });
+    pdf.text(l[3], x + w - 10, pdf.y + 10, { size: 9, bold: true, align: "right" });
+    pdf.y += 18;
+  });
+  pdf.ensure(34);
+  pdf.rect(x, pdf.y + 2, w, 30, "#16936a", 4);
+  pdf.text("TOTAL PAYABLE", x + 10, pdf.y + 22, { size: 10, bold: true, color: "#fff" });
+  pdf.text(total, x + w - 10, pdf.y + 22, { size: 13, bold: true, color: "#fff", align: "right" });
+  pdf.y += 44;
+}
+
+/* =========================================================
+   KHATAS
+   ========================================================= */
+function renderKhatas(){
+  const box = document.getElementById("khList");
+  if (!state.khatas.length){ box.innerHTML = `<div class="card empty"><div class="big">🏭</div>No Khatas yet. Tap “Add Khata”.</div>`; return; }
+  box.innerHTML = state.khatas.map(k => {
+    const sched = (k.defStart && k.defEnd) ? `${fmt12(k.defStart)} – ${fmt12(k.defEnd)}` : "No fixed timing";
+    const days = k.days.length === 7 ? "Every day" : (k.days.length ? [1,2,3,4,5,6,0].filter(d => k.days.includes(d)).map(d => DAYS_SHORT[d]).join(", ") : "No days");
+    return `<div class="card"><div class="kh-row">
+      <div class="kh-badge" style="background:${k.color}">${esc([...k.name][0].toUpperCase())}</div>
+      <div class="grow"><div class="li-title" style="font-size:17px">${esc(k.name)}</div>
+        <div class="li-sub">${rateTxt(k.rate)} · ${sched}</div><div class="li-sub">${days}</div></div>
+      <button class="btn btn-soft btn-sm" onclick="openKhataForm('${k.id}')">Edit</button></div></div>`;
+  }).join("");
+}
+document.getElementById("khAdd").addEventListener("click", () => openKhataForm());
+
+function openKhataForm(id){
+  const k = id ? getKhata(id) : null;
+  const days = k ? k.days : [0,1,2,3,4,5,6];
+  const color = k ? k.color : COLORS[state.khatas.length % COLORS.length];
+  const html = `
+    <h2>${k ? "Edit Khata" : "Add Khata"}</h2>
+    <div class="sheet-sub">Workshop name, hourly rate and usual timing</div>
+    <label class="field"><span>Khata name</span><input type="text" id="kfName" maxlength="40" value="${k ? esc(k.name) : ""}" placeholder="e.g. Shree Ganesh Embroidery"></label>
+    <label class="field"><span>Hourly rate (₹ per hour)</span><input type="number" id="kfRate" inputmode="decimal" min="0" step="0.01" value="${k ? k.rate : ""}" placeholder="e.g. 150"></label>
+    <div id="kfRateApply" class="card hidden" style="background:var(--bg);box-shadow:none">
+      <b class="small">Rate changed – apply new rate to:</b>
+      <div class="radio-list">
+        <label><input type="radio" name="kfApply" value="new"> Only new entries</label>
+        <label><input type="radio" name="kfApply" value="month" checked> Entries from ${MONTHS[new Date().getMonth()]} ${new Date().getFullYear()} onwards</label>
+        <label><input type="radio" name="kfApply" value="all"> All entries of this Khata</label>
+      </div>
+    </div>
+    <div class="section-title" style="margin-top:4px">Working schedule (optional)</div>
+    <div class="btn-row" style="margin-bottom:14px">
+      <label class="field" style="margin:0"><span>Usual start</span><input type="time" id="kfStart" value="${k ? k.defStart : ""}"></label>
+      <label class="field" style="margin:0"><span>Usual end</span><input type="time" id="kfEnd" value="${k ? k.defEnd : ""}"></label>
+    </div>
+    <span class="muted small" style="display:block;margin-bottom:8px;font-weight:650">Working days</span>
+    <div class="days-pick" style="margin-bottom:16px">${[1,2,3,4,5,6,0].map(d => `<label><input type="checkbox" value="${d}" ${days.includes(d) ? "checked" : ""}><span>${DAYS_SHORT[d]}</span></label>`).join("")}</div>
+    <span class="muted small" style="display:block;margin-bottom:8px;font-weight:650">Card colour</span>
+    <div class="days-pick" id="kfColors" style="margin-bottom:18px">${COLORS.map(c => `<label><input type="radio" name="kfColor" value="${c}" ${c === color ? "checked" : ""}><span style="background:${c};border-color:${c};min-width:42px;color:#fff">${c === color ? "✓" : ""}</span></label>`).join("")}</div>
+    <button class="btn btn-primary btn-block" id="kfSave">Save Khata</button>
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn btn-ghost" id="kfCancel">Cancel</button>
+      ${k ? `<button class="btn btn-danger" id="kfDelete">Delete</button>` : "<span></span>"}
+    </div>`;
+  const sheet = openModal(html);
+  const $ = s => sheet.querySelector(s);
+  sheet.querySelectorAll("#kfColors input").forEach(inp => inp.addEventListener("change", () => {
+    sheet.querySelectorAll("#kfColors span").forEach(sp => sp.textContent = "");
+    inp.nextElementSibling.textContent = "✓";
+  }));
+  if (k) $("#kfRate").addEventListener("input", () => {
+    const changed = Number($("#kfRate").value) !== k.rate && state.entries.some(e => e.khataId === k.id);
+    $("#kfRateApply").classList.toggle("hidden", !changed);
+  });
+  $("#kfCancel").addEventListener("click", closeModal);
+  if (k) $("#kfDelete").addEventListener("click", async () => {
+    const cnt = state.entries.filter(e => e.khataId === k.id).length;
+    const msg = cnt ? `Delete “${k.name}” and its ${cnt} work entr${cnt === 1 ? "y" : "ies"}?\nThis cannot be undone.` : `Delete “${k.name}”?`;
+    if (!(await confirmBox(msg, "Delete", true))) return;
+    state.khatas = state.khatas.filter(x => x.id !== k.id);
+    state.entries = state.entries.filter(e => e.khataId !== k.id);
+    save(); closeModal(); render(); toast("Khata deleted");
+  });
+  $("#kfSave").addEventListener("click", () => {
+    const name = $("#kfName").value.trim();
+    const rate = Number($("#kfRate").value);
+    if (!name){ toast("Please enter the Khata name"); $("#kfName").focus(); return; }
+    if ($("#kfRate").value === "" || !isFinite(rate) || rate < 0){ toast("Please enter a valid hourly rate"); $("#kfRate").focus(); return; }
+    if (state.khatas.some(x => x.name.toLowerCase() === name.toLowerCase() && (!k || x.id !== k.id))){ toast("A Khata with this name already exists"); return; }
+    const ds = $("#kfStart").value, de = $("#kfEnd").value;
+    const days = [...sheet.querySelectorAll(".days-pick input[type=checkbox]:checked")].map(i => Number(i.value));
+    const col = ($("input[name=kfColor]:checked") || {}).value || color;
+    const data = { name, rate: Math.round(rate * 100) / 100, defStart: validTime(ds) ? ds : "", defEnd: validTime(de) ? de : "", days, color: col };
+    if (k){
+      const oldRate = k.rate;
+      Object.assign(k, data);
+      if (oldRate !== k.rate){
+        const mode = ($("input[name=kfApply]:checked") || {}).value || "new";
+        const from = `${new Date().getFullYear()}-${pad(new Date().getMonth() + 1)}-01`;
+        state.entries.forEach(e => {
+          if (e.khataId !== k.id) return;
+          if (mode === "all" || (mode === "month" && e.date >= from)) e.rate = k.rate;
+        });
+      }
+      state.entries.forEach(e => { if (e.khataId === k.id) e.khataName = k.name; });
+    } else {
+      state.khatas.push({ id: uid(), ...data });
+    }
+    save(); closeModal(); render(); toast("Khata saved");
+  });
+  if (!k) setTimeout(() => $("#kfName").focus(), 250);
+}
+
+/* =========================================================
+   BACKUP / RESTORE
+   ========================================================= */
+function renderBackup(){
+  const mins = state.entries.reduce((s, e) => s + e.minutes, 0);
+  document.getElementById("dataStats").innerHTML =
+    `<div><small>Khatas</small><b>${state.khatas.length}</b></div><div><small>Entries</small><b>${state.entries.length}</b></div><div><small>All-time hours</small><b>${fmtHM(mins)}</b></div>`;
+}
+document.getElementById("backupBtn").addEventListener("click", () => {
+  const data = { app: "KhataTracker", exportedAt: new Date().toISOString(), ...state };
+  saveBlob(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }), `Khata_Backup_${todayStr()}.json`);
+});
+document.getElementById("restoreBtn").addEventListener("click", () => document.getElementById("restoreFile").click());
+document.getElementById("restoreFile").addEventListener("change", async ev => {
+  const f = ev.target.files[0]; ev.target.value = "";
+  if (!f) return;
+  try {
+    const data = normalizeData(JSON.parse(await f.text()));
+    if (!data.khatas.length && !data.entries.length){ toast("This file has no Khata data"); return; }
+    if (!(await confirmBox(`Restore ${data.khatas.length} Khatas and ${data.entries.length} entries?\nCurrent data on this device will be replaced.`, "Restore", true))) return;
+    state = data; save(); render(); toast("Backup restored ✓");
+  } catch (err){ toast("Could not read this backup file"); }
+});
+document.getElementById("clearBtn").addEventListener("click", async () => {
+  if (!(await confirmBox("Delete ALL Khatas and entries from this device?", "Continue", true))) return;
+  if (!(await confirmBox("Are you sure? Download a backup first if you may need this data.", "Delete everything", true))) return;
+  state = { version: 2, khatas: [], entries: [] }; save(); render(); toast("All data deleted");
+});
+
+/* =========================================================
+   FILE SAVING (browser + Android app)
+   ========================================================= */
+function blobToBase64(blob){
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(blob); });
+}
+async function saveBlob(blob, filename){
+  // Inside the Android app: hand the file to the native side (saves to Downloads)
+  if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === "function"){
+    try {
+      const res = JSON.parse(window.AndroidBridge.saveFile(filename, blob.type || "application/octet-stream", await blobToBase64(blob)));
+      if (res.ok) toast(`Saved to ${res.location}`, res.uri ? { label: "Share", fn: () => window.AndroidBridge.shareFile(res.uri, blob.type) } : null, 6000);
+      else toast("Could not save file: " + res.error);
+    } catch (err){ toast("Could not save file"); }
+    return;
+  }
+  // Normal browser download
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  toast("Downloaded " + filename);
+}
+
+/* =========================================================
+   MODALS / TOAST / BUSY
+   ========================================================= */
+let modalStack = [];
+function openModal(html){
+  const ov = document.createElement("div"); ov.className = "overlay";
+  ov.innerHTML = `<div class="sheet"><div class="grab"></div>${html}</div>`;
+  ov.addEventListener("click", e => { if (e.target === ov) closeModal(); });
+  document.getElementById("modalRoot").appendChild(ov); modalStack.push(ov);
+  document.body.style.overflow = "hidden";
+  return ov.querySelector(".sheet");
+}
+function closeModal(){
+  const ov = modalStack.pop(); if (ov){ if (ov._onClose) ov._onClose(); ov.remove(); }
+  if (!modalStack.length) document.body.style.overflow = "";
+}
+function confirmBox(msg, okLabel = "OK", danger = false){
+  return new Promise(resolve => {
+    const sheet = openModal(`<h2 style="font-size:19px;margin-bottom:16px;white-space:pre-line">${esc(msg)}</h2>
+      <div class="btn-row"><button class="btn btn-ghost" data-a="0">Cancel</button><button class="btn ${danger ? "btn-danger" : "btn-primary"}" data-a="1">${esc(okLabel)}</button></div>`);
+    let done = false;
+    const finish = v => { if (done) return; done = true; resolve(v); };
+    sheet.parentElement._onClose = () => finish(false);
+    sheet.querySelectorAll("[data-a]").forEach(b => b.addEventListener("click", () => { const v = b.dataset.a === "1"; finish(v); closeModal(); }));
+  });
+}
+let toastTimer;
+function toast(msg, action, ms = 2600){
+  document.querySelectorAll(".toast").forEach(t => t.remove());
+  const t = document.createElement("div"); t.className = "toast" + (modalStack.length ? " top" : "");
+  t.innerHTML = `<span>${esc(msg)}</span>`;
+  if (action){ const b = document.createElement("button"); b.textContent = action.label; b.onclick = () => { action.fn(); t.remove(); }; t.appendChild(b); }
+  document.body.appendChild(t);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), ms);
+}
+async function withBusy(msg, fn){
+  const b = document.createElement("div"); b.className = "busy"; b.textContent = msg; document.body.appendChild(b);
+  await new Promise(r => setTimeout(r, 30));
+  try { await fn(); } catch (err){ console.error(err); toast("Something went wrong: " + err.message); }
+  finally { b.remove(); }
+}
+
+/* Android hardware back button support (called from the app) */
+window.handleAndroidBack = function(){
+  if (modalStack.length){ closeModal(); return true; }
+  if (currentView !== "home"){ showView("home"); return true; }
+  return false;
+};
+
+/* Re-render home when the day changes while app stays open */
+let lastDay = todayStr();
+setInterval(() => { if (todayStr() !== lastDay){ lastDay = todayStr(); render(); } }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && todayStr() !== lastDay){ lastDay = todayStr(); render(); } });
+
+/* Expose for inline handlers */
+Object.assign(window, { openEntryForm, openKhataForm, downloadKhataPdf, downloadAllPdf });
+
+load();
+render();
+</script>
+</body>
+</html>

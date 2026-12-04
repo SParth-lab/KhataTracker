@@ -30,7 +30,15 @@ jobs:
           set -e
           P=android
           mkdir -p $P/app/src/main/java/com/khatatracker/app $P/app/src/main/assets $P/app/src/main/res/values $P/app/src/main/res/mipmap-anydpi $P/app/src/main/res/drawable
-          cp index.html $P/app/src/main/assets/index.html
+          # Find the app's HTML file anywhere in the repo (any name ending in .html)
+          HTML=$(find . -type f -iname "*.html" -not -path "./android/*" -not -path "./.git/*" | head -n 1)
+          if [ -z "$HTML" ]; then
+            echo "::error::index.html is missing. Upload index.html to the repository (Add file > Upload files)."
+            echo "Files in repository:"; find . -type f -not -path "./.git/*"
+            exit 1
+          fi
+          echo "Using app file: $HTML"
+          cp "$HTML" $P/app/src/main/assets/index.html
 
           cat > $P/settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
