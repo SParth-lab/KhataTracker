@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.khatatracker.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.khatatracker.app'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            // Fixed key kept in this project, so every new APK installs as an
+            // update over the old one and your saved data is kept.
+            storeFile file('khata-release.jks')
+            storePassword 'khata12345'
+            keyAlias 'khata'
+            keyPassword 'khata12345'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
