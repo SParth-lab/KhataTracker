@@ -1,5 +1,7 @@
 name: Build Khata Tracker APK
 
+# Builds the Android APK from index.html. Runs on every change, or manually
+# from the Actions tab ("Run workflow"). Download the APK from "Artifacts".
 on:
   push:
   workflow_dispatch:
@@ -15,13 +17,327 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      # Android SDK is already installed on GitHub's ubuntu runners (ANDROID_HOME)
+      - name: Check Android SDK
+        run: echo "Android SDK at $ANDROID_HOME" && ls "$ANDROID_HOME"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Create Android project
+        run: |
+          set -e
+          P=android
+          mkdir -p $P/app/src/main/java/com/khatatracker/app $P/app/src/main/assets $P/app/src/main/res/values $P/app/src/main/res/mipmap-anydpi $P/app/src/main/res/drawable
+          cp index.html $P/app/src/main/assets/index.html
+
+          cat > $P/settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "KhataTracker"
+          include ':app'
+          EOF
+
+          cat > $P/build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.7.3' apply false }
+          EOF
+
+          cat > $P/gradle.properties <<'EOF'
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=false
+          EOF
+
+          cat > $P/app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' }
+          android {
+              namespace 'com.khatatracker.app'
+              compileSdk 34
+              defaultConfig {
+                  applicationId 'com.khatatracker.app'
+                  minSdk 26
+                  targetSdk 34
+                  versionCode 1
+                  versionName '1.0'
+              }
+              signingConfigs {
+                  release {
+                      storeFile file('khata-release.jks')
+                      storePassword 'khata12345'
+                      keyAlias 'khata'
+                      keyPassword 'khata12345'
+                  }
+              }
+              buildTypes {
+                  release {
+                      minifyEnabled false
+                      signingConfig signingConfigs.release
+                  }
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_1_8
+                  targetCompatibility JavaVersion.VERSION_1_8
+              }
+          }
+          EOF
+
+          cat > $P/app/src/main/AndroidManifest.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <application android:allowBackup="true" android:icon="@mipmap/ic_launcher"
+                  android:label="Khata Tracker" android:theme="@style/AppTheme">
+                  <activity android:name=".MainActivity" android:exported="true"
+                      android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode"
+                      android:windowSoftInputMode="adjustResize">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat > $P/app/src/main/res/values/styles.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+                  <item name="android:colorPrimary">#4B2FB0</item>
+                  <item name="android:colorAccent">#E0457B</item>
+                  <item name="android:statusBarColor">#4B2FB0</item>
+                  <item name="android:windowBackground">#F3F1FA</item>
+              </style>
+              <color name="icon_bg">#4B2FB0</color>
+          </resources>
+          EOF
+
+          cat > $P/app/src/main/res/mipmap-anydpi/ic_launcher.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/icon_bg" />
+              <foreground android:drawable="@drawable/ic_launcher_fg" />
+          </adaptive-icon>
+          EOF
+
+          cat > $P/app/src/main/res/drawable/ic_launcher_fg.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+              <path android:strokeColor="#CCFFFFFF" android:strokeWidth="2.2" android:fillColor="#00000000"
+                  android:pathData="M54,30a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
+              <path android:fillColor="#FFFFFF"
+                  android:pathData="M44,40h6.5v11.2l10.3,-11.2h8.2l-11.3,12l11.8,15h-8.1l-8.4,-11l-2.5,2.6v8.4h-6.5z" />
+              <path android:fillColor="#E0457B" android:pathData="M68,62a4.5,4.5 0,1 1,0 9a4.5,4.5 0,1 1,0 -9z" />
+          </vector>
+          EOF
+
+          echo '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' | base64 -d > $P/app/khata-release.jks
+
+          cat > $P/app/src/main/java/com/khatatracker/app/MainActivity.java <<'EOF'
+          package com.khatatracker.app;
+
+          import android.app.Activity;
+          import android.content.ContentResolver;
+          import android.content.ContentValues;
+          import android.content.Intent;
+          import android.graphics.Color;
+          import android.net.Uri;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.os.Environment;
+          import android.provider.MediaStore;
+          import android.util.Base64;
+          import android.view.Window;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.ValueCallback;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+          import android.webkit.WebResourceRequest;
+          import android.widget.Toast;
+
+          import org.json.JSONObject;
+
+          import java.io.File;
+          import java.io.FileOutputStream;
+          import java.io.OutputStream;
+
+          /**
+           * Khata Tracker – wraps the offline index.html (in assets) in a WebView.
+           * All data is stored in the WebView's localStorage on the phone and stays
+           * saved after closing the app (it is only removed if the app is uninstalled
+           * or its data is cleared from Android Settings).
+           */
+          public class MainActivity extends Activity {
+
+              private static final int FILE_CHOOSER_REQUEST = 1001;
+              private static final String SUB_FOLDER = "KhataTracker";
+
+              private WebView webView;
+              private ValueCallback<Uri[]> filePathCallback;
+
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+
+                  Window w = getWindow();
+                  w.setStatusBarColor(Color.parseColor("#4B2FB0"));
+                  w.setNavigationBarColor(Color.WHITE);
+
+                  webView = new WebView(this);
+                  setContentView(webView);
+
+                  WebSettings s = webView.getSettings();
+                  s.setJavaScriptEnabled(true);
+                  s.setDomStorageEnabled(true);          // localStorage – keeps all records on the phone
+                  s.setDatabaseEnabled(true);
+                  s.setAllowFileAccess(true);
+                  s.setAllowContentAccess(true);
+                  s.setTextZoom(100);                    // keep layout stable even with large system font
+                  s.setMediaPlaybackRequiresUserGesture(true);
+
+                  webView.addJavascriptInterface(new Bridge(), "AndroidBridge");
+
+                  webView.setWebViewClient(new WebViewClient() {
+                      @Override
+                      public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                          Uri uri = request.getUrl();
+                          if ("file".equals(uri.getScheme())) return false;
+                          try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); } catch (Exception ignored) { }
+                          return true;
+                      }
+                  });
+
+                  webView.setWebChromeClient(new WebChromeClient() {
+                      // Needed for "Restore from Backup" (choose a .json file)
+                      @Override
+                      public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                          if (filePathCallback != null) filePathCallback.onReceiveValue(null);
+                          filePathCallback = callback;
+                          Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                          intent.addCategory(Intent.CATEGORY_OPENABLE);
+                          intent.setType("*/*");
+                          try {
+                              startActivityForResult(Intent.createChooser(intent, "Choose backup file"), FILE_CHOOSER_REQUEST);
+                          } catch (Exception e) {
+                              filePathCallback = null;
+                              Toast.makeText(MainActivity.this, "No file picker available", Toast.LENGTH_LONG).show();
+                              return false;
+                          }
+                          return true;
+                      }
+                  });
+
+                  if (savedInstanceState != null) {
+                      webView.restoreState(savedInstanceState);
+                  } else {
+                      webView.loadUrl("file:///android_asset/index.html");
+                  }
+              }
+
+              @Override
+              protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+                  super.onActivityResult(requestCode, resultCode, data);
+                  if (requestCode == FILE_CHOOSER_REQUEST && filePathCallback != null) {
+                      Uri[] result = null;
+                      if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                          result = new Uri[]{data.getData()};
+                      }
+                      filePathCallback.onReceiveValue(result);
+                      filePathCallback = null;
+                  }
+              }
+
+              @Override
+              protected void onSaveInstanceState(Bundle outState) {
+                  super.onSaveInstanceState(outState);
+                  webView.saveState(outState);
+              }
+
+              /** Back button: close open form / go to Home first, then exit. */
+              @Override
+              public void onBackPressed() {
+                  webView.evaluateJavascript("(window.handleAndroidBack && window.handleAndroidBack()) ? 'yes' : 'no'",
+                          value -> {
+                              if (value == null || !value.contains("yes")) MainActivity.super.onBackPressed();
+                          });
+              }
+
+              /** Methods callable from JavaScript as window.AndroidBridge.* */
+              private class Bridge {
+
+                  /** Saves a file (PDF / CSV / backup) into Downloads/KhataTracker. Returns JSON. */
+                  @JavascriptInterface
+                  public String saveFile(String fileName, String mimeType, String base64Data) {
+                      JSONObject res = new JSONObject();
+                      try {
+                          byte[] bytes = Base64.decode(base64Data, Base64.DEFAULT);
+                          String safeName = fileName.replaceAll("[\\\\/:*?\"<>|]", "_");
+                          Uri savedUri = null;
+                          String location;
+
+                          if (Build.VERSION.SDK_INT >= 29) {
+                              ContentResolver cr = getContentResolver();
+                              ContentValues v = new ContentValues();
+                              v.put(MediaStore.MediaColumns.DISPLAY_NAME, safeName);
+                              v.put(MediaStore.MediaColumns.MIME_TYPE, mimeType);
+                              v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/" + SUB_FOLDER);
+                              v.put(MediaStore.MediaColumns.IS_PENDING, 1);
+                              Uri uri = cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                              if (uri == null) throw new Exception("Storage not available");
+                              OutputStream os = cr.openOutputStream(uri);
+                              if (os == null) throw new Exception("Cannot open file");
+                              os.write(bytes);
+                              os.close();
+                              v.clear();
+                              v.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                              cr.update(uri, v, null, null);
+                              savedUri = uri;
+                              location = "Downloads/" + SUB_FOLDER;
+                          } else {
+                              // Android 9 and older: app's own Downloads folder (no permission needed)
+                              File dir = new File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), SUB_FOLDER);
+                              if (!dir.exists() && !dir.mkdirs()) throw new Exception("Cannot create folder");
+                              File f = new File(dir, safeName);
+                              FileOutputStream fos = new FileOutputStream(f);
+                              fos.write(bytes);
+                              fos.close();
+                              location = f.getAbsolutePath();
+                          }
+                          res.put("ok", true);
+                          res.put("location", location);
+                          res.put("uri", savedUri != null ? savedUri.toString() : "");
+                      } catch (Exception e) {
+                          try { res.put("ok", false); res.put("error", String.valueOf(e.getMessage())); } catch (Exception ignored) { }
+                      }
+                      return res.toString();
+                  }
+
+                  /** Opens the Android share sheet (WhatsApp, Gmail, Drive…) for a saved file. */
+                  @JavascriptInterface
+                  public void shareFile(final String uriString, final String mimeType) {
+                      runOnUiThread(() -> {
+                          try {
+                              Intent send = new Intent(Intent.ACTION_SEND);
+                              send.setType(mimeType == null || mimeType.isEmpty() ? "*/*" : mimeType);
+                              send.putExtra(Intent.EXTRA_STREAM, Uri.parse(uriString));
+                              send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                              startActivity(Intent.createChooser(send, "Share report"));
+                          } catch (Exception e) {
+                              Toast.makeText(MainActivity.this, "Could not share file", Toast.LENGTH_SHORT).show();
+                          }
+                      });
+                  }
+              }
+          }
+          EOF
+          echo "Android project created"
 
       - name: Build APK
+        working-directory: android
         run: |
-          chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk KhataTracker.apk
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk ../KhataTracker.apk
 
       - uses: actions/upload-artifact@v4
         with:
