@@ -56,7 +56,7 @@
   .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   label.field{display:block;margin-bottom:14px}
   label.field>span{display:block;font-size:13.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
-  input[type=text],input[type=number],input[type=time],input[type=date],select{
+  input[type=text],input[type=number],input[type=time],input[type=date],input[type=tel],select{
     width:100%;min-height:52px;border:1px solid #d1d5db;border-radius:12px;background:#fff;padding:0 14px;font-size:17px;outline:none;color:var(--ink)}
   input:focus,select:focus{border-color:var(--primary-2);box-shadow:0 0 0 3px rgba(43,82,134,.15)}
   .empty{text-align:center;padding:34px 18px;color:var(--muted)}
@@ -163,6 +163,78 @@
   .preview.bad{background:var(--danger-soft);border-color:#f3c7c3;color:var(--danger)}
   .linkbtn{border:0;background:none;color:var(--primary-2);font-weight:600;padding:4px 0;cursor:pointer;font-size:14px}
 
+  /* Phase 1: timer, breaks, payments, closed months */
+  .btn-teal{background:var(--ok);color:#fff}
+  .btn:disabled{opacity:.45;pointer-events:none}
+  .timer-box{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px solid var(--ok);background:var(--ok-soft);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+  .tb-lbl{font-size:13px;color:var(--ok);font-weight:600}
+  .tb-v{font-size:22px;font-weight:650}
+  .or-line{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:12.5px;margin:12px 0 14px}
+  .or-line span{flex:1;height:1px;background:var(--line)}
+  .flbl{display:block;font-size:13.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+  .brk-row{display:grid;grid-template-columns:repeat(4,1fr) 76px;gap:8px}
+  .brk{min-height:44px;border:1px solid #d1d5db;background:#fff;border-radius:10px;font-weight:600;font-size:14px;color:var(--ink-2);cursor:pointer}
+  .brk.on{background:var(--primary);border-color:var(--primary);color:#fff}
+  .brk-row input{min-height:44px;padding:0 8px;font-size:15px;text-align:center}
+  .lock-note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+  .lock-note.ok{background:var(--ok-soft);border-color:#b7e0d8;color:#0f5f58}
+  .run-bar{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--ok);border-radius:var(--radius);padding:14px 16px;margin-bottom:14px}
+  .run-bar .rl{font-size:13px;color:var(--ok);font-weight:600;display:flex;align-items:center;gap:8px}
+  .run-bar .rl i{width:9px;height:9px;border-radius:50%;background:var(--ok);display:inline-block}
+  .run-bar .rv{font-size:24px;font-weight:650;margin-top:2px}
+  .run-bar .rs{font-size:13px;color:var(--muted)}
+  .khata-card.running{border:1.5px solid var(--ok)}
+  .khata-card .runtag{position:absolute;right:12px;top:16px;font-size:12px;font-weight:600;color:var(--ok)}
+  .li-note{font-size:13px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bal-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+  .bal-row div{border-radius:10px;padding:8px 10px;background:#f9fafb;border:1px solid #f0f1f3}
+  .bal-row div.due{background:var(--primary);border-color:var(--primary);color:#fff}
+  .bal-row div.due small{color:#c9d4e5}
+  .bal-row small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+  .bal-row b{font-size:14.5px;font-weight:600}
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg2 button{min-height:44px;border:1px solid #d1d5db;background:#fff;border-radius:10px;font-weight:600;color:var(--ink-2);cursor:pointer}
+  .seg2 button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+  .pay-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+  .closed-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ok-soft);border:1px solid #b7e0d8;color:#0f5f58;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:14px;font-weight:500}
+
+  .tb-row{display:flex;align-items:center;gap:12px}
+  .gear{width:44px;height:44px;flex:none;border:1px solid var(--line);background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--ink-2);cursor:pointer}
+  .gear svg{width:20px;height:20px}
+  .sync-line{margin:18px 2px 0;font-size:13px;color:var(--muted);text-align:center;cursor:pointer}
+  .sync-line.warn{color:var(--danger)}
+  .pill-ok{font-size:12px;font-weight:600;color:var(--ok);background:var(--ok-soft);border-radius:999px;padding:4px 10px}
+
+  .seg3{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#e9ecf1;border-radius:12px;padding:4px;margin-bottom:14px}
+  .seg3 button{min-height:42px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:600;cursor:pointer}
+  .seg3 button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.08)}
+  .cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .cal-h{text-align:center;font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:6px}
+  .cal-c{height:50px;border:0;border-radius:9px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--ink-2);cursor:pointer;padding:0}
+  .cal-c b{font-size:14px;font-weight:600} .cal-c small{font-size:10.5px;min-height:12px}
+  .cal-c.part{background:#dbe4f0;color:var(--ink)} .cal-c.full{background:var(--primary);color:#fff}
+  .cal-c.today{box-shadow:inset 0 0 0 1.5px var(--primary)} .cal-c.sel{outline:2px solid var(--ok);outline-offset:1px}
+  .cal-key{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:10px}
+  .cal-key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px} .cal-key i.part{background:#dbe4f0} .cal-key i.full{background:var(--primary)}
+  .trend-line{font-size:13.5px;font-weight:600;margin-bottom:10px} .trend-line.up{color:var(--ok)} .trend-line.down{color:#b45309}
+  .bars{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;height:150px}
+  .bar-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+  .bar{width:100%;background:#cfd9e8;border-radius:5px 5px 0 0;min-height:0} .bar.cur{background:var(--primary)}
+  .bar-v{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap} .bar-m{font-size:11.5px;color:var(--muted)}
+  .switch{width:50px;height:30px;border-radius:15px;border:0;background:#d1d5db;position:relative;cursor:pointer;flex:none}
+  .switch i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+  .switch.on{background:var(--primary)} .switch.on i{transform:translateX(20px)}
+  .lock{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+  .lock-box{text-align:center;width:100%;max-width:320px}
+  .lock-ico{width:64px;height:64px;border-radius:16px;background:var(--primary);color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+  .lock h2{margin:0;font-size:22px} .pin-dots{display:flex;gap:16px;justify-content:center;margin:18px 0 6px}
+  .pin-dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--primary)} .pin-dots i.on{background:var(--primary)}
+  .pin-err{min-height:20px;color:var(--danger);font-size:14px;margin:4px 0 10px}
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .pad button{height:64px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:24px;font-weight:600;cursor:pointer}
+
+  .btn-wa{background:#1f9d55;color:#fff} .btn-wa svg{width:18px;height:18px}
+
   /* Toast */
   .toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);
     background:#111827;color:#fff;padding:11px 12px 11px 16px;border-radius:12px;z-index:80;display:flex;gap:12px;align-items:center;
@@ -170,27 +242,142 @@
   .toast.top{bottom:auto;top:calc(env(safe-area-inset-top) + 14px)}
   .toast button{pointer-events:auto;border:0;background:#ffffff26;color:#fff;font-weight:600;border-radius:8px;padding:7px 12px;cursor:pointer}
   .busy{position:fixed;inset:0;z-index:90;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--primary)}
+
+  /* ===== v6: modern polish ===== */
+  :root{--bg:#f3f5f9;--line:#e4e8ef;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.04),0 2px 6px rgba(16,24,40,.05);--shadow-lg:0 8px 24px rgba(16,24,40,.10)}
+  body{font-size:15.5px;letter-spacing:-.05px}
+  .v,.rv,.tb-v,.stat .v,.preview .dur,.li-right b,.tbl td,.clock{font-variant-numeric:tabular-nums}
+  .topbar{padding:calc(env(safe-area-inset-top) + 14px) 20px 14px;border-bottom-color:transparent;box-shadow:0 1px 0 var(--line)}
+  .topbar h1{font-size:21px;font-weight:700;letter-spacing:-.4px}
+  .topbar .sub{font-size:13.5px;margin-top:2px}
+  main{padding:18px 16px 8px}
+  @media (min-width:900px){main{max-width:880px;padding:26px 24px}.khata-grid{grid-template-columns:repeat(4,1fr)}}
+  .card{border-color:var(--line);box-shadow:var(--shadow);border-radius:var(--radius)}
+  .section-title{font-size:12px;font-weight:700;letter-spacing:.8px;color:#7b8494;margin:24px 4px 10px}
+  .btn{border-radius:12px;font-weight:650;letter-spacing:-.1px}
+  .btn-primary,.btn-ok{background:linear-gradient(180deg,#24467a,#1f3b63);box-shadow:0 1px 2px rgba(31,59,99,.25),inset 0 1px 0 rgba(255,255,255,.08)}
+  .btn-teal{background:linear-gradient(180deg,#118a80,#0f766e);box-shadow:0 1px 2px rgba(15,118,110,.25)}
+  .btn-soft{border-color:#d5dce7;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  label.field>span,.flbl{font-size:13.5px;font-weight:600;color:#344054;margin-bottom:7px}
+  input[type=text],input[type=number],input[type=time],input[type=date],input[type=tel],select{border-color:#d0d5dd;border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:border-color .15s,box-shadow .15s}
+  input::placeholder{color:#a3aab6}
+  input:focus,select:focus{border-color:var(--primary-2);box-shadow:0 0 0 4px rgba(43,82,134,.14)}
+
+  /* phone field with +91 prefix */
+  .phone-wrap{display:flex;align-items:stretch;border:1px solid #d0d5dd;border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:border-color .15s,box-shadow .15s}
+  .phone-wrap:focus-within{border-color:var(--primary-2);box-shadow:0 0 0 4px rgba(43,82,134,.14)}
+  .phone-wrap.bad{border-color:#e5a29b}.phone-wrap.bad:focus-within{box-shadow:0 0 0 4px rgba(180,35,24,.12)}
+  .phone-wrap .cc{display:flex;align-items:center;gap:6px;padding:0 12px 0 14px;background:#f6f8fb;border-right:1px solid #e4e8ef;font-weight:600;color:#344054;font-size:16px;flex:none}
+  .phone-wrap .cc svg{width:18px;height:18px;color:#1f9d55}
+  .phone-wrap input[type=tel]{border:0!important;box-shadow:none!important;border-radius:0;min-height:52px;letter-spacing:.6px;font-variant-numeric:tabular-nums}
+  .phone-wrap .clr{border:0;background:none;color:#98a2b3;width:44px;font-size:20px;cursor:pointer;flex:none}
+  .field-hint{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-top:7px;min-height:18px}
+  .field-hint.ok{color:#0f766e}.field-hint.bad{color:var(--danger)}
+  .owner-box{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:14px 14px 2px;margin-bottom:16px}
+  .owner-box .ob-t{display:flex;align-items:center;gap:8px;font-weight:650;font-size:14px;color:var(--ink);margin-bottom:12px}
+  .owner-box .ob-t svg{width:18px;height:18px;color:#1f9d55}
+
+  /* Home: today summary */
+  .today-strip{border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;gap:14px;justify-content:flex-start}
+  .today-strip .ts-ico{width:44px;height:44px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+  .today-strip .ts-ico svg{width:22px;height:22px}
+  .today-strip>div:nth-child(2){flex:1;min-width:0}
+  .today-strip .v{font-size:24px;font-weight:700;letter-spacing:-.4px}
+  .today-strip .hint{max-width:42%;line-height:1.35}
+  .today-strip .v{white-space:nowrap}
+  @media (max-width:370px){.today-strip .hint{font-size:12px;max-width:38%}.today-strip .ts-ico{display:none}}
+
+  /* Home: Khata cards */
+  .khata-grid{gap:12px}
+  .khata-card{border-radius:var(--radius);box-shadow:var(--shadow);min-height:128px;padding:14px;gap:10px;border-color:var(--line)}
+  @media (hover:hover){.khata-card:hover{border-color:#cfd7e3;box-shadow:var(--shadow-lg)}}
+  .khata-card .av{width:40px;height:40px;border-radius:12px;font-size:17px;font-weight:700}
+  .khata-card .nm{font-size:15.5px;font-weight:650;letter-spacing:-.1px}
+  .khata-card .meta{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:500}
+  .khata-card .meta b{color:var(--ok);font-weight:650}
+  .khata-card .go{right:12px;top:12px;width:30px;height:30px;border-radius:9px;background:#f3f5f9;display:flex;align-items:center;justify-content:center;color:var(--primary)}
+  .khata-card .go svg{width:16px;height:16px}
+  .khata-card.running{border:1.5px solid var(--ok);background:linear-gradient(180deg,#f2faf8,#fff 60%)}
+  .khata-card .runtag{top:13px;right:12px;display:flex;align-items:center;gap:6px;background:var(--ok-soft);padding:4px 9px;border-radius:999px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
+  .khata-card .runtag i,.run-bar .rl i,.timer-box .tb-lbl i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .add-card{min-height:128px;border-color:#c8d1de;background:rgba(255,255,255,.5)}
+  .add-card .plus{width:38px;height:38px;border-radius:50%;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:22px}
+
+  /* Live timer: digital wall clock */
+  .run-bar{display:block;position:relative;overflow:hidden;background:linear-gradient(145deg,#16304f 0%,#1f3b63 55%,#24508a 100%);border:0;border-radius:20px;padding:18px 18px 16px;margin-bottom:16px;color:#fff;box-shadow:0 10px 28px rgba(31,59,99,.28)}
+  .run-bar::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.05)}
+  .run-bar .rl{color:#a7f3d0;font-size:13px;font-weight:650;letter-spacing:.2px}
+  .run-bar .rl i{background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+  .run-bar .clock{display:flex;align-items:baseline;gap:2px;margin:10px 0 4px;font-family:ui-monospace,"SF Mono","Roboto Mono",Menlo,Consolas,monospace;font-weight:600;line-height:1}
+  .clock .seg{font-size:46px;letter-spacing:-1px}
+  .clock .col{font-size:40px;opacity:.55;margin:0 1px;transform:translateY(-3px)}
+  .clock .seg.s{color:#a7f3d0}
+  .run-bar .clock{align-items:flex-start}
+  .clock .cg{display:flex;flex-direction:column;align-items:center;gap:7px}
+  .clock .cg small{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Gujarati","Noto Sans Devanagari",sans-serif;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#9fb3cf;font-weight:600;line-height:1}
+  .clock .col{transform:translateY(2px)}
+  .timer-box .btn{white-space:nowrap;flex:none;padding:0 16px}
+  .run-bar .rfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+  .run-bar .rs{color:#c9d6e8;font-size:13px}
+  .run-bar .rs b{color:#fff;font-weight:650}
+  .run-bar .btn{background:#fff;color:#b42318;min-height:46px;padding:0 20px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .run-bar .btn svg{width:16px;height:16px}
+  @media (max-width:360px){.clock .seg{font-size:38px}.clock .col{font-size:33px}}
+  .timer-box{border-radius:16px;padding:14px 16px;background:linear-gradient(180deg,#f2faf8,#ecf6f4)}
+  .timer-box .tb-lbl{display:flex;align-items:center;gap:7px}
+  .timer-box .tb-v{font-family:ui-monospace,"SF Mono","Roboto Mono",Menlo,Consolas,monospace;font-size:28px;font-weight:600;letter-spacing:-.5px;margin-top:4px;color:var(--ink)}
+
+  /* Lists, report, sheets */
+  .list-item{padding:14px 2px;border-bottom-color:#eef1f5}
+  .dot{width:10px;height:10px;box-shadow:0 0 0 3px rgba(0,0,0,.04)}
+  .stat{border-radius:var(--radius);box-shadow:var(--shadow);padding:15px 16px}
+  .stat .v{font-weight:700;letter-spacing:-.3px}
+  .stat.hero{background:linear-gradient(145deg,#16304f,#1f3b63 55%,#24508a);border:0;box-shadow:0 10px 28px rgba(31,59,99,.22)}
+  .stat.hero .v{font-size:32px}
+  .kh-report{border-left:4px solid var(--primary)}
+  .overlay{background:rgba(15,23,42,.45);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+  .sheet{border-radius:24px 24px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(15,23,42,.18)}
+  @media (min-width:600px){.sheet{border-radius:24px;max-height:88vh}}
+  .grab{width:44px;height:5px;background:#dfe3ea;margin-bottom:16px}
+  .sheet h2{font-size:20px;font-weight:700;letter-spacing:-.3px}
+  .seg3{background:#e8ecf2}
+  .days-pick span{border-radius:10px;border-color:#d0d5dd}
+
+  /* Bottom nav */
+  nav.bottom{box-shadow:0 -4px 16px rgba(16,24,40,.05);border-top-color:#eceff4}
+  nav.bottom button{position:relative;color:#98a2b3}
+  nav.bottom button svg{transition:transform .15s}
+  nav.bottom button.active{color:var(--primary)}
+  nav.bottom button.active::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:32px;height:3px;border-radius:0 0 3px 3px;background:var(--primary)}
+  nav.bottom button.active svg{transform:translateY(-1px)}
+  @media (min-width:900px){nav.bottom{max-width:880px;margin:0 auto;left:0;right:0;border-radius:18px 18px 0 0;border:1px solid #eceff4;border-bottom:0}}
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <h1 id="viewTitle">Khata Tracker</h1>
-  <div class="sub" id="viewSub"></div>
+  <div class="tb-row"><div class="grow"><h1 id="viewTitle">Khata Tracker</h1>
+  <div class="sub" id="viewSub"></div></div>
+  <button class="gear" aria-label="Settings" onclick="openSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 </header>
 
 <main>
   <!-- HOME -->
   <section class="view active" id="view-home">
+    <div id="runBar"></div>
     <div class="today-strip">
+      <div class="ts-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
       <div>
         <div class="lbl">Today's work</div>
         <div class="v" id="todayHours">0 H 0 M</div>
       </div>
       <div class="hint">Tap a Khata to add today's timing</div>
     </div>
+    <button class="btn btn-soft btn-block hidden" id="copyYest" onclick="copyYesterday()" style="margin-bottom:16px;border-style:dashed"></button>
     <div class="section-title" style="margin-top:0">Your Khatas</div>
     <div class="khata-grid" id="khataGrid"></div>
+    <div class="sync-line hidden" id="syncLine" onclick="openSettings()"></div>
   </section>
 
   <!-- RECORDS -->
@@ -199,6 +386,7 @@
       <select id="recMonth" aria-label="Month"></select>
       <select id="recYear" aria-label="Year"></select>
     </div>
+    <div class="seg3" id="recSeg"><button data-m="list" onclick="setRecMode('list')">List</button><button data-m="cal" onclick="setRecMode('cal')">Calendar</button></div>
     <button class="btn btn-soft btn-block" id="recAdd" style="margin-bottom:14px">＋ Add entry for any date</button>
     <div id="recList"></div>
   </section>
@@ -209,28 +397,30 @@
       <select id="repMonth" aria-label="Month"></select>
       <select id="repYear" aria-label="Year"></select>
     </div>
+    <div id="closedBar"></div>
     <div class="stats">
       <div class="stat hero"><div class="k">Grand Total Salary</div><div class="v" id="stTotal">₹0</div></div>
+      <div class="stat"><div class="k">Paid this month</div><div class="v" id="stPaid">₹0</div></div>
+      <div class="stat"><div class="k">Balance due</div><div class="v" id="stBal">₹0</div></div>
       <div class="stat"><div class="k">Total Hours</div><div class="v" id="stHours">0 H 0 M</div></div>
       <div class="stat"><div class="k">Working Days</div><div class="v" id="stDays">0</div></div>
     </div>
+    <div id="trends"></div>
 
     <div class="card">
       <div class="row" style="margin-bottom:10px"><b class="grow">Khata-wise summary</b></div>
       <div class="tbl-wrap">
         <table class="tbl">
-          <thead><tr><th>Khata</th><th class="r">Days</th><th class="r">Hours</th><th class="r hide-sm">Rate</th><th class="r">Salary</th></tr></thead>
+          <thead><tr><th>Khata</th><th class="r hide-sm">Days</th><th class="r hide-sm">Hours</th><th class="r">Salary</th><th class="r">Paid</th><th class="r">Balance</th></tr></thead>
           <tbody id="repBody"></tbody>
           <tfoot id="repFoot"></tfoot>
         </table>
       </div>
     </div>
 
-    <div class="btn-row" style="margin-bottom:6px">
-      <button class="btn btn-primary" id="pdfAll">All Khatas PDF</button>
-      <button class="btn btn-soft" id="csvBtn">Export CSV</button>
-    </div>
+    <button class="btn btn-primary btn-block" id="pdfAll" style="margin-bottom:6px">All Khatas PDF</button>
 
+    <button class="btn btn-soft btn-block" id="closeMonthBtn" style="margin-top:4px;color:var(--ok);border-color:#b7e0d8">Mark month as paid</button>
     <div class="section-title">Khata reports</div>
     <div id="repKhatas"></div>
   </section>
@@ -239,10 +429,8 @@
   <section class="view" id="view-khatas">
     <button class="btn btn-primary btn-block" id="khAdd" style="margin-bottom:14px">＋ Add Khata</button>
     <div id="khList"></div>
-    <div class="data-links">
-      <button id="backupBtn">Save backup file</button>
-      <button id="restoreBtn">Restore backup</button>
-    </div>
+    <button id="backupBtn" class="hidden">Save backup file</button>
+    <button id="restoreBtn" class="hidden">Restore backup</button>
     <input type="file" id="restoreFile" accept=".json,application/json,text/plain" class="hidden">
   </section>
 
@@ -264,15 +452,16 @@
    ========================================================= */
 const LS_KEY = "khataTracker.data.v2";
 const COLORS = ["#2b5286","#0f766e","#b45309","#6d28d9","#be123c","#0369a1","#4d7c0f","#7c2d12","#475569","#a21caf"];
+const MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DAYS_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 
-let state = { version: 2, khatas: [], entries: [] };
+let state = { version: 3, khatas: [], entries: [], payments: [], running: null, closed: {}, deleted: {}, runningU: 0 };
 
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 
 function normalizeData(raw){
-  const out = { version: 2, khatas: [], entries: [] };
+  const out = { version: 3, khatas: [], entries: [], payments: [], running: null, closed: {}, deleted: {}, runningU: 0 };
   if (!raw || typeof raw !== "object") return out;
   const khatas = Array.isArray(raw.khatas) ? raw.khatas : [];
   khatas.forEach((k, i) => {
@@ -286,7 +475,8 @@ function normalizeData(raw){
       color: k.color || COLORS[i % COLORS.length],
       defStart: validTime(k.defStart ?? k.startTime ?? "") ? (k.defStart ?? k.startTime) : "",
       defEnd: validTime(k.defEnd ?? k.endTime ?? "") ? (k.defEnd ?? k.endTime) : "",
-      days: Array.isArray(k.days) ? k.days.map(Number).filter(d => d >= 0 && d <= 6) : [0,1,2,3,4,5,6]
+      days: Array.isArray(k.days) ? k.days.map(Number).filter(d => d >= 0 && d <= 6) : [0,1,2,3,4,5,6],
+      defBreak: clampBreak(k.defBreak), ownerPhone: String(k.ownerPhone || "").replace(/[^\d+ ]/g, "").slice(0, 20), u: Number(k.u) || 0
     });
   });
   const entries = Array.isArray(raw.entries) ? raw.entries : [];
@@ -297,22 +487,43 @@ function normalizeData(raw){
     if (!validTime(start) || !validTime(end) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
     const khataId = String(e.khataId ?? e.khata ?? "");
     const k = out.khatas.find(x => x.id === khataId);
-    const minutes = calcMinutes(start, end); // always recompute (60 min = 1 hour)
-    if (minutes <= 0) return;
+    const gross = calcMinutes(start, end); // always recompute (60 min = 1 hour)
+    if (gross <= 0) return;
+    let breakMin = clampBreak(e.breakMin);
+    if (breakMin >= gross) breakMin = 0;
     out.entries.push({
-      id: String(e.id || uid()), khataId, date, start, end, minutes,
+      id: String(e.id || uid()), khataId, date, start, end, breakMin, minutes: gross - breakMin,
+      note: String(e.note || "").slice(0, 120), u: Number(e.u) || 0,
       rate: Math.max(0, Number(e.rate ?? (k ? k.rate : 0)) || 0),
       khataName: e.khataName || (k ? k.name : "Deleted Khata")
     });
   });
+  const payments = Array.isArray(raw.payments) ? raw.payments : [];
+  payments.forEach(p => {
+    if (!p) return;
+    const date = String(p.date || ""), amountPaise = Math.round(Number(p.amountPaise) || 0);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || amountPaise <= 0) return;
+    out.payments.push({ id: String(p.id || uid()), khataId: String(p.khataId || ""), date, amountPaise,
+      type: p.type === "advance" ? "advance" : "payment", note: String(p.note || "").slice(0, 120), u: Number(p.u) || 0 });
+  });
+  if (raw.running && out.khatas.some(k => k.id === String(raw.running.khataId)) && Number(raw.running.startedAt) > 0)
+    out.running = { khataId: String(raw.running.khataId), startedAt: Number(raw.running.startedAt) };
+  if (raw.closed && typeof raw.closed === "object")
+    Object.keys(raw.closed).forEach(m => { if (/^\d{4}-\d{2}$/.test(m)) out.closed[m] = { closedOn: String((raw.closed[m] || {}).closedOn || ""), u: Number((raw.closed[m] || {}).u) || 0 }; });
+  if (raw.deleted && typeof raw.deleted === "object") Object.keys(raw.deleted).forEach(k => { const t = Number(raw.deleted[k]); if (t > 0 && /^[kepc]:/.test(k)) out.deleted[k] = t; });
+  out.runningU = Number(raw.runningU) || 0;
   return out;
 }
+function clampBreak(v){ v = Math.round(Number(v) || 0); return Math.max(0, Math.min(600, v)); }
 
 function load(){
   try { const raw = localStorage.getItem(LS_KEY); if (raw) state = normalizeData(JSON.parse(raw)); }
   catch (err) { console.error(err); }
 }
 function save(){
+  stampChanges();
+  syncSoon();
+  if (typeof pushReminderState === "function") pushReminderState();
   try { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
   catch (err) { alert("Could not save data on this device: " + err.message); }
 }
@@ -345,6 +556,9 @@ function money(paise){
   const r = paise / 100;
   return "₹" + r.toLocaleString("en-IN", { minimumFractionDigits: r % 1 ? 2 : 0, maximumFractionDigits: 2 });
 }
+function signed(paise, f){ return paise < 0 ? "−" + f(-paise) : f(paise); }
+function bal(paise){ return signed(paise, money); }
+function bal2(paise){ return signed(paise, money2); }
 function money2(paise){ return "₹" + (paise / 100).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function rateTxt(rate){ return "₹" + Number(rate).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + "/hr"; }
 
@@ -357,6 +571,11 @@ function dayName(s){ return DAYS_SHORT[parseDate(s).getDay()]; }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
 function getKhata(id){ return state.khatas.find(k => k.id === id); }
 function cmpEntry(a, b){ return a.date === b.date ? toMinutes(a.start) - toMinutes(b.start) : (a.date < b.date ? -1 : 1); }
+function grossMinutes(e){ return calcMinutes(e.start, e.end); }
+function monthKey(dateStr){ return dateStr.slice(0, 7); }
+function monthLabel(ym){ const [y, m] = ym.split("-").map(Number); return `${MONTHS[m - 1]} ${y}`; }
+function isClosed(dateStr){ return !!state.closed[monthKey(dateStr)]; }
+function breakTxt(e){ return e.breakMin ? `${e.breakMin} min break` : ""; }
 function safeName(s){ return String(s).replace(/[^\p{L}\p{M}\p{N} _.-]/gu, "").replace(/\s+/g, "_").slice(0, 60) || "Khata"; }
 
 /* =========================================================
@@ -376,13 +595,46 @@ function summarize(year, month){
     }
     r.minutes += e.minutes; r.paise += entryPaise(e); r.days.add(e.date); r.rates.add(e.rate); r.entries.push(e);
   }
+  // Payments and the balance carried in from earlier months (unpaid balance carries forward)
+  const from = `${year}-${pad(month)}-01`;
+  const mk = (id) => {
+    let r = map.get(id);
+    if (!r){
+      const k = getKhata(id);
+      r = { id, name: k ? k.name : "Deleted Khata", color: k ? k.color : "#888", currentRate: k ? k.rate : 0,
+            minutes: 0, paise: 0, days: new Set(), rates: new Set(k ? [k.rate] : []), entries: [] };
+      map.set(id, r);
+    }
+    return r;
+  };
+  const carry = new Map(), paid = new Map(), pays = new Map();
+  for (const e of state.entries) if (e.date < from) carry.set(e.khataId, (carry.get(e.khataId) || 0) + entryPaise(e));
+  for (const p of state.payments){
+    if (p.date < from) carry.set(p.khataId, (carry.get(p.khataId) || 0) - p.amountPaise);
+    else if (p.date.startsWith(key)){ paid.set(p.khataId, (paid.get(p.khataId) || 0) + p.amountPaise); (pays.get(p.khataId) || pays.set(p.khataId, []).get(p.khataId)).push(p); }
+  }
+  for (const id of new Set([...carry.keys(), ...paid.keys()])){
+    if (!state.khatas.some(k => k.id === id) && !map.has(id)) continue;
+    if ((carry.get(id) || 0) !== 0 || paid.has(id)) mk(id);
+  }
   const order = state.khatas.map(k => k.id);
   const rows = [...map.values()].sort((a, b) => {
     const ia = order.indexOf(a.id), ib = order.indexOf(b.id);
     return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
   });
-  rows.forEach(r => { r.dayCount = r.days.size; r.rateLabel = r.rates.size === 1 ? rateTxt([...r.rates][0]) : "Mixed"; });
+  rows.forEach(r => {
+    r.dayCount = r.days.size; r.rateLabel = r.rates.size === 1 ? rateTxt([...r.rates][0]) : (r.rates.size ? "Mixed" : "–");
+    r.carry = carry.get(r.id) || 0; r.paid = paid.get(r.id) || 0;
+    r.payments = (pays.get(r.id) || []).sort((a, b) => a.date < b.date ? -1 : 1);
+    r.balance = r.carry + r.paise - r.paid;
+  });
   return {
+    closed: state.closed[`${year}-${pad(month)}`] || null,
+    totalPaid: rows.reduce((s, r) => s + r.paid, 0),
+    totalCarry: rows.reduce((s, r) => s + r.carry, 0),
+    // Each Khata pays separately: money still owed is added up, extra paid by one Khata never cancels another's balance
+    totalBalance: rows.reduce((s, r) => s + Math.max(0, r.balance), 0),
+    totalExtra: rows.reduce((s, r) => s + Math.max(0, -r.balance), 0),
     year, month, label: `${MONTHS[month - 1]} ${year}`, entries: list, rows,
     totalMinutes: rows.reduce((s, r) => s + r.minutes, 0),
     totalPaise: rows.reduce((s, r) => s + r.paise, 0),
@@ -445,21 +697,62 @@ function renderHome(){
     grid.style.display = "";
     // Khatas scheduled for today come first; otherwise keep saved order
     const ks = [...state.khatas].sort((a, b) => (b.days.includes(dow) ? 1 : 0) - (a.days.includes(dow) ? 1 : 0));
-    grid.innerHTML = ks.map(k => `<button class="khata-card" onclick="openEntryForm({khataId:'${k.id}'})">
+    const run = state.running;
+    grid.innerHTML = ks.map(k => `<button class="khata-card${run && run.khataId === k.id ? " running" : ""}" onclick="openEntryForm({khataId:'${k.id}'})">
+        ${run && run.khataId === k.id ? `<span class="runtag"><i></i><span data-clock="short">${fmtClock(elapsedSec(run))}</span></span>` : ""}
         <span class="av" style="background:${k.color}1a;color:${k.color}">${esc([...k.name][0].toUpperCase())}</span>
-        <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        <span class="nm">${esc(k.name)}</span></button>`).join("")
+        <span class="go" ${run && run.khataId === k.id ? 'style="display:none"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span><span class="nm">${esc(k.name)}</span><span class="meta">${khataMeta(k, today)}</span></span></button>`).join("")
       + `<button class="khata-card add-card" onclick="openKhataForm()"><span class="plus">＋</span><span class="small">Add Khata</span></button>`;
   }
   const todays = state.entries.filter(e => e.date === today).sort(cmpEntry);
   document.getElementById("todayHours").textContent = fmtHM(todays.reduce((s, e) => s + e.minutes, 0));
+  const yl = state.entries.filter(e => e.date === yesterdayStr() && getKhata(e.khataId)).length, cy = document.getElementById("copyYest");
+  cy.classList.toggle("hidden", !(yl && !todays.length && !state.running));
+  cy.textContent = `Same as yesterday (${yl} entr${yl === 1 ? "y" : "ies"})`;
+  renderRunBar();
+  if (typeof renderSyncStatus === "function") renderSyncStatus();
+}
+function hmShort(m){ return `${Math.floor(m / 60)}:${pad(m % 60)}`; }
+function elapsedSec(run){ return Math.max(0, Math.floor((Date.now() - run.startedAt) / 1000)); }
+function clockParts(sec){ return [Math.floor(sec / 3600), Math.floor(sec / 60) % 60, sec % 60].map(pad); }
+function fmtClock(sec){ return clockParts(sec).join(":"); }
+function clockHtml(sec){
+  const [h, m, x] = clockParts(sec);
+  return `<span class="cg"><span class="seg">${h}</span><small>Hours</small></span><span class="col">:</span><span class="cg"><span class="seg">${m}</span><small>Minutes</small></span><span class="col">:</span><span class="cg"><span class="seg s">${x}</span><small>Seconds</small></span>`;
+}
+function khataMeta(k, today){
+  const mins = state.entries.filter(e => e.khataId === k.id && e.date === today).reduce((a, e) => a + e.minutes, 0);
+  return mins ? `Today <b>${fmtHM(mins)}</b>` : rateTxt(k.rate);
+}
+/* Live clock: update the running timer every second without re-drawing the page */
+function tickClocks(){
+  const run = state.running; if (!run) return;
+  const sec = elapsedSec(run);
+  document.querySelectorAll('[data-clock="big"]').forEach(el => {
+    const p = clockParts(sec), segs = el.querySelectorAll(".seg");
+    if (segs.length === 3) segs.forEach((sg, i) => { if (sg.textContent !== p[i]) sg.textContent = p[i]; });
+    else el.innerHTML = clockHtml(sec);
+  });
+  document.querySelectorAll('[data-clock="short"]').forEach(el => { el.textContent = fmtClock(sec); });
+}
+setInterval(tickClocks, 1000);
+function renderRunBar(){
+  const box = document.getElementById("runBar"), run = state.running;
+  if (!run){ box.innerHTML = ""; return; }
+  const k = getKhata(run.khataId);
+  box.innerHTML = `<div class="run-bar"><div class="rl"><i></i>Running · ${esc(k ? k.name : "")}</div>
+    <div class="clock" data-clock="big" aria-live="off">${clockHtml(elapsedSec(run))}</div>
+    <div class="rfoot"><div class="rs">Started ${fmt12(timeOf(run.startedAt))}${dateOf(run.startedAt) !== todayStr() ? " yesterday" : ""}</div>
+    <button class="btn" onclick="stopTimer()"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop</button></div></div>`;
 }
 function entryRow(e){
   const k = getKhata(e.khataId);
   return `<div class="list-item" onclick="openEntryForm({entryId:'${e.id}'})">
     <span class="dot" style="background:${k ? k.color : "#999"}"></span>
     <div class="li-main"><div class="li-title">${esc(k ? k.name : e.khataName)}</div>
-      <div class="li-sub">${fmt12(e.start)} – ${fmt12(e.end)}${isOvernight(e.start, e.end) ? " (next day)" : ""}</div></div>
+      <div class="li-sub">${fmt12(e.start)} – ${fmt12(e.end)}${isOvernight(e.start, e.end) ? " (next day)" : ""}${e.breakMin ? ` · ${breakTxt(e)}` : ""}</div>
+      ${e.note ? `<div class="li-note">${esc(e.note)}</div>` : ""}</div>
     <div class="li-right"><b>${fmtHM(e.minutes)}</b><span class="li-sub">${money(entryPaise(e))}</span></div></div>`;
 }
 function shade(hex, pct){
@@ -475,6 +768,9 @@ function renderRecords(){
   fillPeriodSelects(document.getElementById("recMonth"), document.getElementById("recYear"));
   const s = summarize(period.y, period.m);
   const box = document.getElementById("recList");
+  document.querySelectorAll("#recSeg button").forEach(b => b.classList.toggle("on", b.dataset.m === recMode));
+  document.getElementById("recAdd").classList.toggle("hidden", recMode === "cal");
+  if (recMode === "cal"){ box.innerHTML = renderCalendar(s); return; }
   if (!s.entries.length){ box.innerHTML = `<div class="card empty"><div class="big">📋</div>No entries for ${s.label}</div>`; return; }
   const byDate = {};
   s.entries.forEach(e => (byDate[e.date] = byDate[e.date] || []).push(e));
@@ -492,22 +788,38 @@ document.getElementById("recAdd").addEventListener("click", () => {
 /* =========================================================
    ENTRY FORM  (quick entry from Khata card)
    ========================================================= */
-function openEntryForm({ khataId, entryId, chooseKhata }){
+function openEntryForm({ khataId, entryId, chooseKhata, fromTimer, presetDate }){
   const editing = entryId ? state.entries.find(e => e.id === entryId) : null;
   if (entryId && !editing) return;
   const kId = editing ? editing.khataId : khataId;
   const k = getKhata(kId);
-  let date = editing ? editing.date : todayStr();
-  const start = editing ? editing.start : (k && k.defStart) || "";
-  const end = editing ? editing.end : (k && k.defEnd) || "";
+  let date = editing ? editing.date : (fromTimer ? fromTimer.date : (presetDate || todayStr()));
+  const start = editing ? editing.start : fromTimer ? fromTimer.start : (k && k.defStart) || "";
+  const end = editing ? editing.end : fromTimer ? fromTimer.end : (k && k.defEnd) || "";
+  const brk = editing ? editing.breakMin : (k ? k.defBreak : 0);
+  const note = editing ? editing.note : "";
+  const locked = !!(editing && isClosed(editing.date));
   const showKhataSel = !!(editing || chooseKhata);
   const showDate = !!(editing || chooseKhata);
+  const run = state.running;
+  const runningHere = !editing && run && run.khataId === kId && !fromTimer;
   const title = editing ? "Edit entry" : (k ? esc(k.name) : "New entry");
 
+  let timerBlock = "";
+  if (!editing && !fromTimer && !chooseKhata){
+    timerBlock = runningHere
+      ? `<div class="timer-box"><div><div class="tb-lbl"><i></i>Timer running since ${fmt12(timeOf(run.startedAt))}</div><div class="tb-v" id="efElapsed" data-clock="short">${fmtClock(elapsedSec(run))}</div></div>
+           <button class="btn btn-primary" id="efStop">Stop timer</button></div>`
+      : `<button class="btn btn-teal btn-block" id="efStartTimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>Start timer now</button>
+         <div class="or-line"><span></span>or enter times<span></span></div>`;
+  }
   const html = `
     <h2>${title}</h2>
     <div class="sheet-sub" id="efDateLbl">${date === todayStr() ? "Today · " : ""}${fmtDateLong(date)}
-      ${showDate ? "" : `· <button class="linkbtn" id="efChangeDate">Change date</button>`}</div>
+      ${showDate || fromTimer ? "" : `· <button class="linkbtn" id="efChangeDate">Change date</button>`}</div>
+    ${locked ? `<div class="lock-note">${monthLabel(monthKey(editing.date))} is closed (marked as paid). Reopen it in Report to change this entry.</div>` : ""}
+    ${fromTimer ? `<div class="lock-note ok">Timer stopped. Check the times, add a break or note, then save.</div>` : ""}
+    ${timerBlock}
     <label class="field ${showKhataSel ? "" : "hidden"}"><span>Khata</span>
       <select id="efKhata">${state.khatas.map(x => `<option value="${x.id}" ${x.id === kId ? "selected" : ""}>${esc(x.name)}</option>`).join("")}
       ${editing && !k ? `<option value="${editing.khataId}" selected>${esc(editing.khataName)} (deleted)</option>` : ""}</select></label>
@@ -520,26 +832,36 @@ function openEntryForm({ khataId, entryId, chooseKhata }){
       <label class="field"><span>End Time</span><input type="time" id="efEnd" value="${end}"></label>
       <button class="btn btn-soft now-btn" data-now="efEnd">Now</button>
     </div>
+    <div class="field" style="margin:14px 0 0"><span class="flbl">Unpaid break (minutes)</span>
+      <div class="brk-row">${[0, 15, 30, 60].map(b => `<button type="button" class="brk" data-b="${b}">${b}</button>`).join("")}
+        <input type="number" id="efBreak" inputmode="numeric" min="0" max="600" value="${brk}" aria-label="Break minutes"></div></div>
+    <label class="field" style="margin:14px 0 0"><span>Note (optional)</span><input type="text" id="efNote" maxlength="120" value="${esc(note)}" placeholder="Design name, machine number…"></label>
     <div class="preview" id="efPreview"><span>Total time</span><span class="dur">–</span></div>
-    <button class="btn btn-ok btn-block" id="efSave" style="min-height:54px;font-size:16.5px">Save entry</button>
+    <button class="btn btn-ok btn-block" id="efSave" style="min-height:54px;font-size:16.5px" ${locked ? "disabled" : ""}>Save entry</button>
     <div class="btn-row" style="margin-top:10px">
-      <button class="btn btn-ghost" id="efCancel">Cancel</button>
-      ${editing ? `<button class="btn btn-danger" id="efDelete">Delete</button>` : `<span></span>`}
+      <button class="btn btn-ghost" id="efCancel">${fromTimer ? "Keep timer running" : "Cancel"}</button>
+      ${editing && !locked ? `<button class="btn btn-danger" id="efDelete">Delete</button>` : fromTimer ? `<button class="btn btn-danger" id="efDiscard">Discard timer</button>` : `<span></span>`}
     </div>`;
   const sheet = openModal(html);
   const $ = id => sheet.querySelector("#" + id);
+  if (locked) sheet.querySelectorAll("input,select,.brk,.now-btn").forEach(el => el.disabled = true);
 
+  const getBreak = () => clampBreak($("efBreak").value);
   const update = () => {
-    const s = $("efStart").value, e = $("efEnd").value, kk = getKhata($("efKhata").value);
+    const s = $("efStart").value, e = $("efEnd").value, kk = getKhata($("efKhata").value), b = getBreak();
+    sheet.querySelectorAll(".brk").forEach(x => x.classList.toggle("on", Number(x.dataset.b) === b));
     const pv = $("efPreview");
     if (!validTime(s) || !validTime(e)){ pv.className = "preview"; pv.innerHTML = `<span>Total time</span><span class="dur">–</span>`; return; }
-    const m = calcMinutes(s, e);
-    if (m <= 0){ pv.className = "preview bad"; pv.innerHTML = `<span>End time must differ from start</span>`; return; }
+    const g = calcMinutes(s, e);
+    if (g <= 0){ pv.className = "preview bad"; pv.innerHTML = `<span>End time must differ from start</span>`; return; }
+    if (b >= g){ pv.className = "preview bad"; pv.innerHTML = `<span>Break is longer than the work time</span>`; return; }
+    const m = g - b;
     const rate = editing && editing.khataId === $("efKhata").value ? editing.rate : (kk ? kk.rate : 0);
     pv.className = "preview";
-    pv.innerHTML = `<span>Total time${isOvernight(s, e) ? " (ends next day)" : ""}<br><small style="font-weight:600">${money(entryPaise({ minutes: m, rate }))} @ ${rateTxt(rate)}</small></span><span class="dur">${fmtHM(m)}</span>`;
+    pv.innerHTML = `<span>${b ? `${fmtHM(g)} − ${b} min break` : "Total time"}${isOvernight(s, e) ? " (ends next day)" : ""}<br><small style="font-weight:600">${money(entryPaise({ minutes: m, rate }))} @ ${rateTxt(rate)}</small></span><span class="dur">${fmtHM(m)}</span>`;
   };
-  ["efStart","efEnd","efKhata"].forEach(id => { $(id).addEventListener("input", update); $(id).addEventListener("change", update); });
+  ["efStart","efEnd","efKhata","efBreak"].forEach(id => { $(id).addEventListener("input", update); $(id).addEventListener("change", update); });
+  sheet.querySelectorAll(".brk").forEach(x => x.addEventListener("click", () => { $("efBreak").value = x.dataset.b; update(); }));
   $("efDate").addEventListener("change", () => {
     date = $("efDate").value || todayStr();
     $("efDateLbl").textContent = (date === todayStr() ? "Today · " : "") + fmtDateLong(date);
@@ -547,38 +869,87 @@ function openEntryForm({ khataId, entryId, chooseKhata }){
   sheet.querySelectorAll("[data-now]").forEach(b => b.addEventListener("click", () => { $(b.dataset.now).value = nowTime(); update(); }));
   if ($("efChangeDate")) $("efChangeDate").addEventListener("click", () => { $("efDateWrap").classList.remove("hidden"); $("efChangeDate").remove(); });
   $("efCancel").addEventListener("click", closeModal);
+  if ($("efStartTimer")) $("efStartTimer").addEventListener("click", () => { closeModal(); startTimer(kId); });
+  if ($("efStop")) $("efStop").addEventListener("click", () => { closeModal(); stopTimer(); });
+  if ($("efDiscard")) $("efDiscard").addEventListener("click", async () => {
+    if (!(await confirmBox("Discard this timer without saving?", "Discard", true))) return;
+    state.running = null; save(); closeModal(); render(); toast("Timer discarded");
+  });
   if ($("efDelete")) $("efDelete").addEventListener("click", async () => {
     if (!(await confirmBox("Delete this entry?", "Delete", true))) return;
     state.entries = state.entries.filter(e => e.id !== editing.id); save(); closeModal(); render(); toast("Entry deleted");
   });
   $("efSave").addEventListener("click", async () => {
-    const s = $("efStart").value, e = $("efEnd").value, kid = $("efKhata").value;
+    if (locked) return;
+    const s = $("efStart").value, e = $("efEnd").value, kid = $("efKhata").value, b = getBreak();
     const d = $("efDate").value || todayStr();
+    const noteTxt = $("efNote").value.trim().slice(0, 120);
     if (!kid){ toast("Please choose a Khata"); return; }
     if (!validTime(s)){ toast("Please enter Start Time"); $("efStart").focus(); return; }
     if (!validTime(e)){ toast("Please enter End Time"); $("efEnd").focus(); return; }
-    const m = calcMinutes(s, e);
-    if (m <= 0){ toast("End time must be different from start time"); return; }
-    if (isOvernight(s, e) && !(await confirmBox(`End time is earlier than start time.\nSave as an overnight shift of ${fmtHM(m)}?`, "Yes, save"))) return;
-    // Overlap check (same date, any Khata)
-    const a1 = toMinutes(s), a2 = a1 + m;
+    const g = calcMinutes(s, e);
+    if (g <= 0){ toast("End time must be different from start time"); return; }
+    if (b >= g){ toast("Break must be shorter than the work time"); return; }
+    if (isOvernight(s, e) && !(await confirmBox(`End time is earlier than start time.\nSave as an overnight shift of ${fmtHM(g)}?`, "Yes, save"))) return;
+    if (isClosed(d) && (!editing || monthKey(editing.date) !== monthKey(d)) &&
+        !(await confirmBox(`${monthLabel(monthKey(d))} is closed (marked as paid).\nAdd this entry anyway?`, "Add anyway"))) return;
+    // Overlap check (same date, any Khata) uses the full span including breaks
+    const a1 = toMinutes(s), a2 = a1 + g;
     const clash = state.entries.find(x => x.date === d && (!editing || x.id !== editing.id) &&
-      a1 < toMinutes(x.start) + x.minutes && toMinutes(x.start) < a2);
+      a1 < toMinutes(x.start) + grossMinutes(x) && toMinutes(x.start) < a2);
     if (clash){
       const ck = getKhata(clash.khataId);
       if (!(await confirmBox(`This time overlaps with ${ck ? ck.name : clash.khataName} (${fmt12(clash.start)} – ${fmt12(clash.end)}).\nSave anyway?`, "Save anyway"))) return;
     }
     const kk = getKhata(kid);
+    const m = g - b;
     if (editing){
       if (editing.khataId !== kid){ editing.rate = kk ? kk.rate : editing.rate; editing.khataName = kk ? kk.name : editing.khataName; }
-      Object.assign(editing, { khataId: kid, date: d, start: s, end: e, minutes: m });
+      Object.assign(editing, { khataId: kid, date: d, start: s, end: e, breakMin: b, minutes: m, note: noteTxt });
     } else {
-      state.entries.push({ id: uid(), khataId: kid, date: d, start: s, end: e, minutes: m, rate: kk.rate, khataName: kk.name });
+      state.entries.push({ id: uid(), khataId: kid, date: d, start: s, end: e, breakMin: b, minutes: m, note: noteTxt, rate: kk.rate, khataName: kk.name });
     }
+    if (fromTimer) state.running = null;
     save(); closeModal(); render();
     toast(`Saved · ${kk ? kk.name : ""} · ${fmtHM(m)}`);
   });
   update();
+}
+
+/* =========================================================
+   LIVE TIMER
+   ========================================================= */
+function timeOf(ms){ const d = new Date(ms); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+function dateOf(ms){ const d = new Date(ms); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function elapsedMin(run){ return Math.max(0, Math.floor((Date.now() - run.startedAt) / 60000)); }
+async function startTimer(khataId){
+  const run = state.running;
+  if (run && run.khataId !== khataId){
+    const other = getKhata(run.khataId);
+    if (!(await confirmBox(`A timer is already running for ${other ? other.name : "another Khata"}.\nStop it first and save that entry.`, "Stop that timer"))) return;
+    stopTimer();
+    return;
+  }
+  if (run) return;
+  state.running = { khataId, startedAt: Date.now() };
+  save(); render();
+  const k = getKhata(khataId);
+  toast(`Timer started · ${k ? k.name : ""}`);
+}
+async function stopTimer(){
+  const run = state.running; if (!run) return;
+  const mins = elapsedMin(run);
+  if (mins < 1){
+    if (await confirmBox("The timer ran for less than a minute.\nDiscard it?", "Discard", true)){ state.running = null; save(); render(); }
+    return;
+  }
+  if (mins >= 24 * 60){
+    toast("Timer ran over 24 hours. Please enter the times by hand.");
+    openEntryForm({ khataId: run.khataId, fromTimer: { date: dateOf(run.startedAt), start: timeOf(run.startedAt), end: "" } });
+    return;
+  }
+  if (mins > 16 * 60 && !(await confirmBox(`The timer has been running for ${fmtHM(mins)}.\nStop it now?`, "Stop timer"))) return;
+  openEntryForm({ khataId: run.khataId, fromTimer: { date: dateOf(run.startedAt), start: timeOf(run.startedAt), end: nowTime() } });
 }
 
 /* =========================================================
@@ -588,40 +959,57 @@ function renderReport(){
   fillPeriodSelects(document.getElementById("repMonth"), document.getElementById("repYear"));
   const s = summarize(period.y, period.m);
   document.getElementById("stTotal").textContent = money2(s.totalPaise);
+  document.getElementById("stPaid").textContent = money(s.totalPaid);
+  document.getElementById("stBal").textContent = bal(s.totalBalance);
   document.getElementById("stHours").textContent = fmtHM(s.totalMinutes);
   document.getElementById("stDays").textContent = s.totalDays;
+  document.getElementById("trends").innerHTML = trendsHtml(s);
+  document.getElementById("closedBar").innerHTML = s.closed
+    ? `<div class="closed-bar"><span>✓ ${s.label} is closed · paid on ${s.closed.closedOn ? fmtDate(s.closed.closedOn) : "–"}</span></div>` : "";
+  const cb = document.getElementById("closeMonthBtn");
+  cb.textContent = s.closed ? `Reopen ${s.label}` : `Mark ${s.label} as paid`;
   document.getElementById("repBody").innerHTML = s.rows.length ? s.rows.map(r => `<tr>
       <td><span class="dot" style="display:inline-block;background:${r.color};margin-right:6px"></span>${esc(r.name)}</td>
-      <td class="r">${r.dayCount}</td><td class="r">${fmtHM(r.minutes)}</td><td class="r hide-sm">${r.rateLabel}</td><td class="r"><b>${money2(r.paise)}</b></td></tr>`).join("")
-    : `<tr><td colspan="5" class="muted" style="text-align:center;padding:20px">No work recorded in ${s.label}</td></tr>`;
-  document.getElementById("repFoot").innerHTML = s.rows.length ? `<tr><td>Total</td><td class="r">${s.totalDays}</td><td class="r">${fmtHM(s.totalMinutes)}</td><td class="hide-sm"></td><td class="r">${money2(s.totalPaise)}</td></tr>` : "";
+      <td class="r hide-sm">${r.dayCount}</td><td class="r hide-sm">${fmtHM(r.minutes)}</td><td class="r">${money(r.paise)}</td><td class="r">${money(r.paid)}</td><td class="r"><b>${bal(r.balance)}</b></td></tr>`).join("")
+    : `<tr><td colspan="6" class="muted" style="text-align:center;padding:20px">No work recorded in ${s.label}</td></tr>`;
+  document.getElementById("repFoot").innerHTML = s.rows.length ? `<tr><td>Total</td><td class="r hide-sm">${s.totalDays}</td><td class="r hide-sm">${fmtHM(s.totalMinutes)}</td><td class="r">${money(s.totalPaise)}</td><td class="r">${money(s.totalPaid)}</td><td class="r">${bal(s.totalBalance)}</td></tr>` : "";
   document.getElementById("repKhatas").innerHTML = s.rows.length ? s.rows.map(r => `
     <div class="card kh-report" style="border-left-color:${r.color}">
       <div class="top"><div class="nm">${esc(r.name)}</div><div class="amt">${money2(r.paise)}</div></div>
       <div class="mini"><div><small>Days</small><b>${r.dayCount}</b></div><div><small>Hours</small><b>${fmtHM(r.minutes)}</b></div><div><small>Rate</small><b>${r.rateLabel}</b></div></div>
-      <button class="btn btn-soft btn-block btn-sm" onclick="downloadKhataPdf('${r.id}')">Download PDF</button>
+      <div class="bal-row"><div><small>Paid</small><b>${money(r.paid)}</b></div><div><small>Carried in</small><b>${bal(r.carry)}</b></div><div class="due"><small>${r.balance < 0 ? "Paid extra" : "Balance due"}</small><b>${money(Math.abs(r.balance))}</b></div></div>
+      <button class="btn btn-wa btn-block btn-sm" onclick="sendWhatsApp('${r.id}')"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>Send on WhatsApp</button>
+      <div class="btn-row" style="margin-top:8px"><button class="btn btn-soft btn-sm" onclick="openPayments('${r.id}')">Payments</button><button class="btn btn-soft btn-sm" onclick="downloadKhataPdf('${r.id}')">Download PDF</button></div>
     </div>`).join("") : `<div class="card empty">Nothing to show for ${s.label}</div>`;
 }
+document.getElementById("closeMonthBtn").addEventListener("click", () => toggleMonthClosed());
 document.getElementById("pdfAll").addEventListener("click", () => downloadAllPdf());
-document.getElementById("csvBtn").addEventListener("click", () => exportCsv());
 
 /* ---------- CSV ---------- */
 function exportCsv(){
-  const s = summarize(period.y, period.m);
-  if (!s.entries.length){ toast(`No entries in ${s.label}`); return; }
+  const csv = buildCsv(period.y, period.m);
+  if (!csv){ toast(`No entries in ${MONTHS[period.m - 1]} ${period.y}`); return; }
+  saveBlob(new Blob([csv], { type: "text/csv" }), `Khata_Report_${period.y}-${pad(period.m)}.csv`);
+}
+function buildCsv(year, month){
+  const s = summarize(year, month);
+  if (!s.rows.length) return "";
   const q = v => { v = String(v ?? ""); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
   const rows = [];
   rows.push(["Embroidery Job Work - Monthly Salary Report"], ["Month", s.label], []);
   rows.push(["KHATA SUMMARY"]);
-  rows.push(["Khata", "Rate per Hour (Rs)", "Days Worked", "Total Time", "Total Minutes", "Salary (Rs)"]);
-  s.rows.forEach(r => rows.push([r.name, r.rates.size === 1 ? [...r.rates][0] : "Mixed", r.dayCount, fmtHM(r.minutes), r.minutes, (r.paise / 100).toFixed(2)]));
-  rows.push(["TOTAL", "", s.totalDays, fmtHM(s.totalMinutes), s.totalMinutes, (s.totalPaise / 100).toFixed(2)]);
+  const rs = v => (v / 100).toFixed(2);
+  if (s.closed) rows.push(["Status", `Closed, paid on ${s.closed.closedOn ? fmtDate(s.closed.closedOn) : ""}`], []);
+  rows.push(["Khata", "Rate per Hour (Rs)", "Days Worked", "Total Time", "Total Minutes", "Salary (Rs)", "Carried In (Rs)", "Paid (Rs)", "Balance Due (Rs)"]);
+  s.rows.forEach(r => rows.push([r.name, r.rates.size === 1 ? [...r.rates][0] : "Mixed", r.dayCount, fmtHM(r.minutes), r.minutes, rs(r.paise), rs(r.carry), rs(r.paid), rs(r.balance)]));
+  rows.push(["TOTAL", "", s.totalDays, fmtHM(s.totalMinutes), s.totalMinutes, rs(s.totalPaise), rs(s.totalCarry), rs(s.totalPaid), rs(s.totalBalance)]);
   rows.push([], ["DAILY ENTRIES"]);
-  rows.push(["Date", "Day", "Khata", "Start", "End", "Duration", "Minutes", "Rate (Rs/hr)", "Amount (Rs)"]);
+  rows.push(["Date", "Day", "Khata", "Start", "End", "Break (min)", "Duration", "Minutes", "Rate (Rs/hr)", "Amount (Rs)", "Note"]);
   s.entries.forEach(e => { const k = getKhata(e.khataId);
-    rows.push([fmtDate(e.date), dayName(e.date), k ? k.name : e.khataName, fmt12(e.start), fmt12(e.end), fmtHM(e.minutes), e.minutes, e.rate, (entryPaise(e) / 100).toFixed(2)]); });
-  const csv = "﻿" + rows.map(r => r.map(q).join(",")).join("\r\n");
-  saveBlob(new Blob([csv], { type: "text/csv" }), `Khata_Report_${s.year}-${pad(s.month)}.csv`);
+    rows.push([fmtDate(e.date), dayName(e.date), k ? k.name : e.khataName, fmt12(e.start), fmt12(e.end), e.breakMin, fmtHM(e.minutes), e.minutes, e.rate, rs(entryPaise(e)), e.note]); });
+  const pays = s.rows.flatMap(r => r.payments.map(p => [fmtDate(p.date), r.name, p.type === "advance" ? "Advance" : "Payment", rs(p.amountPaise), p.note]));
+  if (pays.length){ rows.push([], ["PAYMENTS"], ["Date", "Khata", "Type", "Amount (Rs)", "Note"]); pays.forEach(x => rows.push(x)); }
+  return "﻿" + rows.map(r => r.map(c => q(typeof c === "string" ? tr(c) : c)).join(",")).join("\r\n");
 }
 
 /* =========================================================
@@ -652,7 +1040,7 @@ class PdfCanvas {
   text(str, x, y, o = {}){
     const ctx = this.ctx; this.font(o.size || 10, o.bold);
     ctx.fillStyle = o.color || "#111827"; ctx.textAlign = o.align || "left"; ctx.textBaseline = "alphabetic";
-    let s = String(str);
+    let s = String(tr(str));
     if (o.maxW){ if (ctx.measureText(s).width > o.maxW){ while (s.length > 1 && ctx.measureText(s + "…").width > o.maxW) s = s.slice(0, -1); s += "…"; } }
     ctx.fillText(s, x, y);
   }
@@ -678,7 +1066,7 @@ class PdfCanvas {
     items.forEach((it, i) => {
       const x = PM + i * (w + gap);
       this.rect(x, this.y, w, h, it.hero ? "#0f766e" : "#f2f4f7", 8);
-      this.text(it.k.toUpperCase(), x + 10, this.y + 19, { size: 7.5, bold: true, color: it.hero ? "#cdebe6" : "#6b7280" });
+      this.text(tr(it.k).toUpperCase(), x + 10, this.y + 19, { size: 7.5, bold: true, color: it.hero ? "#cdebe6" : "#6b7280" });
       this.text(it.v, x + 10, this.y + 41, { size: it.hero ? 15 : 14, bold: true, color: it.hero ? "#fff" : "#111827", maxW: w - 16 });
     });
     this.y += h + 18;
@@ -699,7 +1087,7 @@ class PdfCanvas {
       let x = PM;
       cols.forEach((c, i) => {
         const tx = c.align === "right" ? x + ws[i] - 7 : x + 7;
-        this.text(c.label.toUpperCase(), tx, this.y + 14.5, { size: 7.8, bold: true, color: "#fff", align: c.align || "left", maxW: ws[i] - 10 });
+        this.text(tr(c.label).toUpperCase(), tx, this.y + 14.5, { size: 7.8, bold: true, color: "#fff", align: c.align || "left", maxW: ws[i] - 10 });
         x += ws[i];
       });
       this.y += headH;
@@ -736,7 +1124,7 @@ class PdfCanvas {
     this.pages.forEach((p, i) => {
       this.ctx = p.ctx;
       this.line(PM, PDF_H - PM - 12, PDF_W - PM, PDF_H - PM - 12, "#e5e7eb");
-      this.text(gen + " · Khata Tracker", PM, PDF_H - PM, { size: 8, color: "#8a87a0" });
+      this.text(tr(gen) + " · Khata Tracker", PM, PDF_H - PM, { size: 8, color: "#8a87a0" });
       this.text(`Page ${i + 1} of ${n}`, PDF_W - PM, PDF_H - PM, { size: 8, color: "#8a87a0", align: "right" });
     });
     return buildPdf(this.pages.map(p => p.c));
@@ -773,78 +1161,109 @@ function buildPdf(canvases){
 }
 
 const ENTRY_COLS = [
-  { label: "#", w: 5 }, { label: "Date", w: 15 }, { label: "Day", w: 8 },
-  { label: "Start", w: 14 }, { label: "End", w: 14 }, { label: "Hours", w: 15, align: "right", bold: true }, { label: "Amount", w: 17, align: "right" }
+  { label: "#", w: 4 }, { label: "Date", w: 14 }, { label: "Day", w: 8 }, { label: "Start", w: 11 }, { label: "End", w: 11 },
+  { label: "Break", w: 7, align: "right" }, { label: "Hours", w: 12, align: "right", bold: true }, { label: "Amount", w: 13, align: "right" }, { label: "Note", w: 20 }
 ];
 function entryTableRows(entries){
-  return entries.map((e, i) => [String(i + 1), fmtDate(e.date), dayName(e.date), fmt12(e.start), fmt12(e.end) + (isOvernight(e.start, e.end) ? " +1" : ""), fmtHM(e.minutes), money2(entryPaise(e))]);
+  return entries.map((e, i) => [String(i + 1), fmtDate(e.date), dayName(e.date), fmt12(e.start), fmt12(e.end) + (isOvernight(e.start, e.end) ? " +1" : ""),
+    e.breakMin ? e.breakMin + "m" : "–", fmtHM(e.minutes), money2(entryPaise(e)), e.note || ""]);
 }
+const PAY_COLS = [{ label: "#", w: 5 }, { label: "Date", w: 16 }, { label: "Type", w: 22 }, { label: "Note", w: 37 }, { label: "Amount", w: 20, align: "right", bold: true }];
+function payTableRows(list){ return list.map((p, i) => [String(i + 1), fmtDate(p.date), p.type === "advance" ? "Advance (upad)" : "Payment received", p.note || "", money2(p.amountPaise)]); }
+function dueTxt(b){ return b < 0 ? money2(-b) + " paid extra" : money2(b) + " due"; }
+function closedTxt(s){ return s.closed ? ` · Paid on ${s.closed.closedOn ? fmtDate(s.closed.closedOn) : ""}` : ""; }
 
 async function downloadKhataPdf(khataId){
-  const s = summarize(period.y, period.m);
-  const r = s.rows.find(x => x.id === khataId);
-  if (!r){ toast("No entries for this Khata in " + s.label); return; }
   await withBusy("Creating PDF…", async () => {
+    const out = await makeKhataPdf(khataId, period.y, period.m);
+    if (!out){ toast("No entries for this Khata in " + MONTHS[period.m - 1] + " " + period.y); return; }
+    await saveBlob(out.blob, out.name);
+  });
+}
+async function makeKhataPdf(khataId, year, month){
+  const s = summarize(year, month);
+  const r = s.rows.find(x => x.id === khataId);
+  if (!r) return null;
+  {
     const pdf = new PdfCanvas(`${r.name} · ${s.label}`);
-    pdf.header(r.name, `Khata Salary Report · ${s.label}`, money2(r.paise));
+    pdf.header(r.name, `Khata Salary Report · ${s.label}${closedTxt(s)}`, dueTxt(r.balance));
     pdf.statBoxes([
       { k: "Working Days", v: String(r.dayCount) },
       { k: "Total Hours", v: fmtHM(r.minutes) },
-      { k: "Hourly Rate", v: r.rateLabel },
-      { k: "Total Salary", v: money2(r.paise), hero: true }
+      { k: "Salary Earned", v: money2(r.paise) },
+      { k: r.balance < 0 ? "Paid Extra" : "Balance Due", v: money2(Math.abs(r.balance)), hero: true }
     ]);
-    pdf.heading("Daily work details", r.color, `${r.entries.length} entr${r.entries.length === 1 ? "y" : "ies"}`);
-    pdf.table(ENTRY_COLS, entryTableRows(r.entries), ["", "TOTAL", "", `${r.dayCount} day${r.dayCount === 1 ? "" : "s"}`, "", fmtHM(r.minutes), money2(r.paise)]);
-    salarySummaryBlock(pdf, [[`${r.name}`, fmtHM(r.minutes), r.rateLabel, money2(r.paise)]], money2(r.paise));
-    await saveBlob(pdf.finish(), `Salary_${safeName(r.name)}_${s.year}-${pad(s.month)}.pdf`);
-  });
+    if (r.entries.length){
+      pdf.heading("Daily work details", r.color, `${r.entries.length} entr${r.entries.length === 1 ? "y" : "ies"} · ${r.rateLabel}`);
+      pdf.table(ENTRY_COLS, entryTableRows(r.entries), ["", "TOTAL", "", `${r.dayCount} day${r.dayCount === 1 ? "" : "s"}`, "", "", fmtHM(r.minutes), money2(r.paise), ""]);
+    }
+    if (r.payments.length){
+      pdf.heading("Payments and advances", r.color, `${r.payments.length} this month`);
+      pdf.table(PAY_COLS, payTableRows(r.payments), ["", "TOTAL PAID", "", "", money2(r.paid)]);
+    }
+    salarySummaryBlock(pdf, [
+      ["Salary this month", `${fmtHM(r.minutes)} × ${r.rateLabel}`, money2(r.paise)],
+      ["Carried from earlier", "unpaid balance", bal2(r.carry)],
+      ["Less paid this month", "payments and advances", "− " + money2(r.paid)]
+    ], r.balance < 0 ? "PAID EXTRA (ADVANCE)" : "BALANCE DUE", money2(Math.abs(r.balance)));
+    return { blob: pdf.finish(), name: `Salary_${safeName(r.name)}_${s.year}-${pad(s.month)}.pdf`, r, s };
+  }
 }
 
 async function downloadAllPdf(){
-  const s = summarize(period.y, period.m);
-  if (!s.rows.length){ toast("No entries in " + s.label); return; }
   await withBusy("Creating PDF…", async () => {
+    const out = makeAllPdf(period.y, period.m);
+    if (!out){ toast("No entries in " + MONTHS[period.m - 1] + " " + period.y); return; }
+    await saveBlob(out.blob, out.name);
+  });
+}
+function makeAllPdf(year, month){
+  const s = summarize(year, month);
+  if (!s.rows.length) return null;
+  {
     const pdf = new PdfCanvas(`All Khatas · ${s.label}`);
-    pdf.header("All Khatas – Salary Report", s.label, money2(s.totalPaise));
+    pdf.header("All Khatas – Salary Report", s.label + closedTxt(s), dueTxt(s.totalBalance));
     pdf.statBoxes([
-      { k: "Khatas", v: String(s.rows.length) },
       { k: "Working Days", v: String(s.totalDays) },
       { k: "Total Hours", v: fmtHM(s.totalMinutes) },
-      { k: "Grand Total", v: money2(s.totalPaise), hero: true }
+      { k: "Salary Earned", v: money2(s.totalPaise) },
+      { k: s.totalBalance < 0 ? "Paid Extra" : "Balance Due", v: money2(Math.abs(s.totalBalance)), hero: true }
     ]);
     pdf.heading("Khata-wise salary summary");
     pdf.table(
-      [{ label: "#", w: 6 }, { label: "Khata", w: 30, bold: true }, { label: "Days", w: 10, align: "right" }, { label: "Hours", w: 17, align: "right" }, { label: "Rate", w: 15, align: "right" }, { label: "Salary", w: 22, align: "right", bold: true }],
-      s.rows.map((r, i) => [String(i + 1), r.name, String(r.dayCount), fmtHM(r.minutes), r.rateLabel, money2(r.paise)]),
-      ["", "GRAND TOTAL", String(s.totalDays), fmtHM(s.totalMinutes), "", money2(s.totalPaise)]
+      [{ label: "#", w: 5 }, { label: "Khata", w: 25, bold: true }, { label: "Days", w: 7, align: "right" }, { label: "Hours", w: 13, align: "right" },
+       { label: "Salary", w: 15, align: "right" }, { label: "Paid", w: 15, align: "right" }, { label: "Balance", w: 17, align: "right", bold: true }],
+      s.rows.map((r, i) => [String(i + 1), r.name, String(r.dayCount), fmtHM(r.minutes), money2(r.paise), money2(r.paid), bal2(r.balance)]),
+      ["", "GRAND TOTAL", String(s.totalDays), fmtHM(s.totalMinutes), money2(s.totalPaise), money2(s.totalPaid), bal2(s.totalBalance)]
     );
     s.rows.forEach((r, i) => {
       pdf.heading(`${i + 1}. ${r.name}`, r.color, `${r.dayCount} days · ${fmtHM(r.minutes)} · ${r.rateLabel}`);
-      pdf.table(ENTRY_COLS, entryTableRows(r.entries), ["", "SUBTOTAL", "", "", "", fmtHM(r.minutes), money2(r.paise)]);
+      if (r.entries.length) pdf.table(ENTRY_COLS, entryTableRows(r.entries), ["", "SUBTOTAL", "", "", "", "", fmtHM(r.minutes), money2(r.paise), ""]);
+      if (r.payments.length) pdf.table(PAY_COLS, payTableRows(r.payments), ["", "PAID", "", "", money2(r.paid)]);
     });
-    salarySummaryBlock(pdf, s.rows.map(r => [r.name, fmtHM(r.minutes), r.rateLabel, money2(r.paise)]), money2(s.totalPaise));
-    await saveBlob(pdf.finish(), `Salary_All_Khatas_${s.year}-${pad(s.month)}.pdf`);
-  });
+    salarySummaryBlock(pdf, s.rows.map(r => [r.name, `${bal(r.carry + r.paise)} − ${money(r.paid)} paid`, r.balance < 0 ? money2(-r.balance) + " extra" : money2(r.balance)]), s.totalBalance < 0 ? "TOTAL PAID EXTRA" : "TOTAL BALANCE DUE", money2(Math.abs(s.totalBalance)));
+    return { blob: pdf.finish(), name: `Salary_All_Khatas_${s.year}-${pad(s.month)}.pdf` };
+  }
 }
 
 /* Final "amount payable" block at the end of every PDF */
-function salarySummaryBlock(pdf, lines, total){
+function salarySummaryBlock(pdf, lines, totalLabel, total){
   const h = 46 + lines.length * 18 + 40;
   pdf.ensure(Math.min(h, pdf.bottom - PM - 40));
   const x = PDF_W / 2 - 10, w = PDF_W - PM - x;
   pdf.rect(x, pdf.y, w, 24, "#1f3b63", 4);
-  pdf.text("SALARY CALCULATION", x + 10, pdf.y + 16, { size: 8.5, bold: true, color: "#fff" });
+  pdf.text("SALARY AND BALANCE", x + 10, pdf.y + 16, { size: 8.5, bold: true, color: "#fff" });
   pdf.y += 30;
   lines.forEach(l => {
     pdf.ensure(18);
     pdf.text(`${l[0]}`, x + 10, pdf.y + 10, { size: 9, bold: true, maxW: w * 0.42 });
-    pdf.text(`${l[1]} × ${l[2]}`, x + w * 0.45, pdf.y + 10, { size: 8.5, color: "#6b7280", maxW: w * 0.32 });
-    pdf.text(l[3], x + w - 10, pdf.y + 10, { size: 9, bold: true, align: "right" });
+    pdf.text(l[1], x + w * 0.45, pdf.y + 10, { size: 8.5, color: "#6b7280", maxW: w * 0.30 });
+    pdf.text(l[2], x + w - 10, pdf.y + 10, { size: 9, bold: true, align: "right" });
     pdf.y += 18;
   });
   pdf.ensure(34);
   pdf.rect(x, pdf.y + 2, w, 30, "#0f766e", 4);
-  pdf.text("TOTAL PAYABLE", x + 10, pdf.y + 22, { size: 10, bold: true, color: "#fff" });
+  pdf.text(totalLabel, x + 10, pdf.y + 22, { size: 10, bold: true, color: "#fff" });
   pdf.text(total, x + w - 10, pdf.y + 22, { size: 13, bold: true, color: "#fff", align: "right" });
   pdf.y += 44;
 }
@@ -861,8 +1280,9 @@ function renderKhatas(){
     return `<div class="card"><div class="kh-row">
       <div class="kh-badge" style="background:${k.color}1a;color:${k.color}">${esc([...k.name][0].toUpperCase())}</div>
       <div class="grow"><div class="li-title" style="font-size:16px">${esc(k.name)}</div>
-        <div class="li-sub">${rateTxt(k.rate)} · ${sched}</div><div class="li-sub">${days}</div></div>
-      <button class="btn btn-soft btn-sm" onclick="openKhataForm('${k.id}')">Edit</button></div></div>`;
+        <div class="li-sub">${rateTxt(k.rate)} · ${sched}</div><div class="li-sub">${days}${k.defBreak ? ` · ${k.defBreak} min break` : ""}</div>${k.ownerPhone ? `<div class="li-sub">WhatsApp: ${esc(k.ownerPhone)}</div>` : ""}</div>
+      <button class="btn btn-soft btn-sm" onclick="openKhataForm('${k.id}')">Edit</button></div>
+      <button class="btn btn-soft btn-block btn-sm" style="margin-top:12px" onclick="openPayments('${k.id}')">Payments and balance</button></div>`;
   }).join("");
 }
 document.getElementById("khAdd").addEventListener("click", () => openKhataForm());
@@ -884,11 +1304,20 @@ function openKhataForm(id){
         <label><input type="radio" name="kfApply" value="all"> All entries of this Khata</label>
       </div>
     </div>
+    <div class="owner-box">
+      <div class="ob-t"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>Owner details</div>
+      <label class="field" style="margin-bottom:12px"><span>Owner's WhatsApp number (optional)</span>
+        <div class="phone-wrap" id="kfPhoneWrap"><span class="cc">+91</span>
+          <input type="tel" id="kfPhone" inputmode="numeric" autocomplete="tel-national" maxlength="16" value="${k ? fmtPhone(localPhone(k.ownerPhone)) : ""}" placeholder="98765 43210">
+          <button type="button" class="clr hidden" id="kfPhoneClr" aria-label="Clear number">×</button></div>
+        <div class="field-hint" id="kfPhoneHint"></div></label>
+    </div>
     <div class="section-title" style="margin-top:4px">Working schedule (optional)</div>
     <div class="btn-row" style="margin-bottom:14px">
       <label class="field" style="margin:0"><span>Usual start</span><input type="time" id="kfStart" value="${k ? k.defStart : ""}"></label>
       <label class="field" style="margin:0"><span>Usual end</span><input type="time" id="kfEnd" value="${k ? k.defEnd : ""}"></label>
     </div>
+    <label class="field"><span>Usual unpaid break (minutes)</span><input type="number" id="kfBreak" inputmode="numeric" min="0" max="600" value="${k ? k.defBreak : 0}"></label>
     <span class="muted small" style="display:block;margin-bottom:8px;font-weight:650">Working days</span>
     <div class="days-pick" style="margin-bottom:16px">${[1,2,3,4,5,6,0].map(d => `<label><input type="checkbox" value="${d}" ${days.includes(d) ? "checked" : ""}><span>${DAYS_SHORT[d]}</span></label>`).join("")}</div>
     <span class="muted small" style="display:block;margin-bottom:8px;font-weight:650">Card colour</span>
@@ -900,6 +1329,7 @@ function openKhataForm(id){
     </div>`;
   const sheet = openModal(html);
   const $ = s => sheet.querySelector(s);
+  wirePhoneField($("#kfPhone"), $("#kfPhoneWrap"), $("#kfPhoneHint"), $("#kfPhoneClr"));
   sheet.querySelectorAll("#kfColors input").forEach(inp => inp.addEventListener("change", () => {
     sheet.querySelectorAll("#kfColors span").forEach(sp => sp.textContent = "");
     inp.nextElementSibling.textContent = "✓";
@@ -910,11 +1340,13 @@ function openKhataForm(id){
   });
   $("#kfCancel").addEventListener("click", closeModal);
   if (k) $("#kfDelete").addEventListener("click", async () => {
-    const cnt = state.entries.filter(e => e.khataId === k.id).length;
-    const msg = cnt ? `Delete “${k.name}” and its ${cnt} work entr${cnt === 1 ? "y" : "ies"}?\nThis cannot be undone.` : `Delete “${k.name}”?`;
+    const cnt = state.entries.filter(e => e.khataId === k.id).length + state.payments.filter(p => p.khataId === k.id).length;
+    const msg = cnt ? `Delete “${k.name}” and its ${cnt} saved record${cnt === 1 ? "" : "s"} (work and payments)?\nThis cannot be undone.` : `Delete “${k.name}”?`;
     if (!(await confirmBox(msg, "Delete", true))) return;
     state.khatas = state.khatas.filter(x => x.id !== k.id);
     state.entries = state.entries.filter(e => e.khataId !== k.id);
+    state.payments = state.payments.filter(p => p.khataId !== k.id);
+    if (state.running && state.running.khataId === k.id) state.running = null;
     save(); closeModal(); render(); toast("Khata deleted");
   });
   $("#kfSave").addEventListener("click", () => {
@@ -926,7 +1358,10 @@ function openKhataForm(id){
     const ds = $("#kfStart").value, de = $("#kfEnd").value;
     const days = [...sheet.querySelectorAll(".days-pick input[type=checkbox]:checked")].map(i => Number(i.value));
     const col = ($("input[name=kfColor]:checked") || {}).value || color;
-    const data = { name, rate: Math.round(rate * 100) / 100, defStart: validTime(ds) ? ds : "", defEnd: validTime(de) ? de : "", days, color: col };
+    const data = { name, rate: Math.round(rate * 100) / 100, defStart: validTime(ds) ? ds : "", defEnd: validTime(de) ? de : "", days, color: col, defBreak: clampBreak($("#kfBreak").value), ownerPhone: "" };
+    const ph = localPhone($("#kfPhone").value);
+    if (ph && phoneState(ph) !== "ok"){ toast("Please check the WhatsApp number (10-digit mobile number)"); $("#kfPhone").focus(); return; }
+    data.ownerPhone = ph ? "+91 " + fmtPhone(ph) : "";
     if (k){
       const oldRate = k.rate;
       Object.assign(k, data);
@@ -945,6 +1380,81 @@ function openKhataForm(id){
     save(); closeModal(); render(); toast("Khata saved");
   });
   if (!k) setTimeout(() => $("#kfName").focus(), 250);
+}
+
+/* =========================================================
+   PAYMENTS AND ADVANCES (per Khata, for the selected month)
+   ========================================================= */
+function openPayments(khataId, editId){
+  const k = getKhata(khataId); if (!k) return;
+  const s = summarize(period.y, period.m);
+  const r = s.rows.find(x => x.id === khataId) || { paise: 0, paid: 0, carry: 0, balance: 0, payments: [] };
+  const ed = editId ? state.payments.find(p => p.id === editId) : null;
+  const list = r.payments.slice().reverse().map(p => `<div class="list-item" data-pid="${p.id}">
+      <span class="pay-ico" style="background:${p.type === "advance" ? "#f6ecdf" : "#e3f1ef"};color:${p.type === "advance" ? "#b45309" : "#0f766e"}">${p.type === "advance" ? "A" : "₹"}</span>
+      <div class="li-main"><div class="li-title">${p.type === "advance" ? "Advance (upad)" : "Payment received"}</div>
+        <div class="li-sub">${fmtDate(p.date)}${p.note ? " · " + esc(p.note) : ""}</div></div>
+      <div class="li-right"><b>${money2(p.amountPaise)}</b></div></div>`).join("");
+  const html = `
+    <h2>${esc(k.name)}</h2>
+    <div class="sheet-sub">Payments and balance · ${s.label}</div>
+    <div class="bal-row"><div><small>Earned</small><b>${money(r.paise)}</b></div><div><small>Paid</small><b>${money(r.paid)}</b></div><div class="due"><small>${r.balance < 0 ? "Paid extra" : "Balance due"}</small><b>${money(Math.abs(r.balance))}</b></div></div>
+    <div class="muted small" style="margin:-4px 0 12px">${r.carry ? `${r.carry > 0 ? `Includes ${money(r.carry)} unpaid from earlier months.` : `Includes ${money(-r.carry)} paid in advance in earlier months.`}` : "Nothing carried from earlier months."}</div>
+    ${list ? `<div class="card" style="padding:4px 16px">${list}</div>` : `<div class="muted small" style="margin-bottom:12px">No payments recorded in ${s.label}.</div>`}
+    <div class="card" style="margin-top:4px">
+      <b style="display:block;margin-bottom:12px">${ed ? "Edit payment" : "Add payment"}</b>
+      <div class="seg2" style="margin-bottom:12px"><button type="button" data-t="payment">Payment</button><button type="button" data-t="advance">Advance (upad)</button></div>
+      <div class="btn-row" style="margin-bottom:12px">
+        <label class="field" style="margin:0"><span>Amount (₹)</span><input type="number" id="pyAmt" inputmode="decimal" min="0" step="0.01" value="${ed ? (ed.amountPaise / 100) : ""}" placeholder="e.g. 1000"></label>
+        <label class="field" style="margin:0"><span>Date</span><input type="date" id="pyDate" value="${ed ? ed.date : defaultPayDate()}"></label>
+      </div>
+      <label class="field"><span>Note (optional)</span><input type="text" id="pyNote" maxlength="120" value="${ed ? esc(ed.note) : ""}" placeholder="Cash, UPI…"></label>
+      <button class="btn btn-primary btn-block" id="pySave">${ed ? "Save changes" : "Save payment"}</button>
+      ${ed ? `<button class="btn btn-danger btn-block" id="pyDel" style="margin-top:10px">Delete payment</button>` : ""}
+    </div>
+    <button class="btn btn-ghost btn-block" id="pyClose">Close</button>`;
+  const sheet = openModal(html);
+  const $ = id => sheet.querySelector("#" + id);
+  let type = ed ? ed.type : "payment";
+  const seg = () => sheet.querySelectorAll(".seg2 button").forEach(b => b.classList.toggle("on", b.dataset.t === type));
+  sheet.querySelectorAll(".seg2 button").forEach(b => b.addEventListener("click", () => { type = b.dataset.t; seg(); }));
+  seg();
+  sheet.querySelectorAll("[data-pid]").forEach(el => el.addEventListener("click", () => { closeModal(); openPayments(khataId, el.dataset.pid); }));
+  $("pyClose").addEventListener("click", closeModal);
+  if ($("pyDel")) $("pyDel").addEventListener("click", async () => {
+    if (!(await confirmBox("Delete this payment?", "Delete", true))) return;
+    state.payments = state.payments.filter(p => p.id !== ed.id); save(); closeModal(); render(); openPayments(khataId); toast("Payment deleted");
+  });
+  $("pySave").addEventListener("click", () => {
+    const amt = Math.round(Number($("pyAmt").value) * 100), d = $("pyDate").value;
+    if (!(amt > 0)){ toast("Please enter the amount"); $("pyAmt").focus(); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)){ toast("Please choose the date"); return; }
+    const data = { khataId, date: d, amountPaise: amt, type, note: $("pyNote").value.trim().slice(0, 120) };
+    if (ed) Object.assign(ed, data); else state.payments.push({ id: uid(), ...data });
+    save(); closeModal(); render();
+    const [py, pm] = d.split("-").map(Number);
+    if (py !== period.y || pm !== period.m){ period.y = py; period.m = pm; }
+    openPayments(khataId);
+    toast(`${type === "advance" ? "Advance" : "Payment"} saved · ${money2(amt)}`);
+  });
+}
+function defaultPayDate(){
+  const t = todayStr(), [y, m] = t.split("-").map(Number);
+  if (y === period.y && m === period.m) return t;
+  const last = new Date(period.y, period.m, 0).getDate();
+  return `${period.y}-${pad(period.m)}-${pad(last)}`;
+}
+
+/* ---------- Close / reopen a month ---------- */
+async function toggleMonthClosed(){
+  const ym = `${period.y}-${pad(period.m)}`, lbl = monthLabel(ym);
+  if (state.closed[ym]){
+    if (!(await confirmBox(`Reopen ${lbl}?\nIts entries can be changed again.`, "Reopen"))) return;
+    delete state.closed[ym]; save(); render(); toast(`${lbl} reopened`);
+  } else {
+    if (!(await confirmBox(`Mark ${lbl} as paid and lock it?\nEntries in this month can't be changed until you reopen it.`, "Mark as paid"))) return;
+    state.closed[ym] = { closedOn: todayStr() }; save(); render(); toast(`${lbl} closed ✓`);
+  }
 }
 
 /* =========================================================
@@ -1034,6 +1544,7 @@ async function withBusy(msg, fn){
 
 /* Android hardware back button support (called from the app) */
 window.handleAndroidBack = function(){
+  if (lockedNow) return false;
   if (modalStack.length){ closeModal(); return true; }
   if (currentView !== "home"){ showView("home"); return true; }
   return false;
@@ -1041,14 +1552,719 @@ window.handleAndroidBack = function(){
 
 /* Re-render home when the day changes while app stays open */
 let lastDay = todayStr();
-setInterval(() => { if (todayStr() !== lastDay){ lastDay = todayStr(); render(); } }, 60000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden && todayStr() !== lastDay){ lastDay = todayStr(); render(); } });
+setInterval(() => {
+  if (todayStr() !== lastDay){ lastDay = todayStr(); render(); return; }
+  if (state.running && currentView === "home" && !modalStack.length) renderHome();
+}, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden){ lastDay = todayStr(); if (!modalStack.length) render(); syncSoon(1000); } });
+window.addEventListener("online", () => syncSoon(1000));
+
+/* =========================================================
+   SEND SALARY REPORT ON WHATSAPP
+   ========================================================= */
+/* Owner phone field: +91 fixed, 10-digit Indian mobile, shown as "98765 43210" */
+function localPhone(raw){
+  let d = String(raw || "").replace(/\D/g, "");
+  if (d.length > 10 && d.startsWith("91")) d = d.slice(2);
+  else if (d.length > 10 && d.startsWith("0")) d = d.replace(/^0+/, "");
+  return d.slice(0, 10);
+}
+function fmtPhone(d){ return d.length > 5 ? d.slice(0, 5) + " " + d.slice(5) : d; }
+function phoneState(d){ return !d ? "empty" : !/^[6-9]/.test(d) ? "start" : d.length < 10 ? "short" : "ok"; }
+function wirePhoneField(inp, wrap, hint, clr){
+  const show = () => {
+    const d = localPhone(inp.value), st = phoneState(d);
+    hint.className = "field-hint" + (st === "ok" ? " ok" : st === "start" ? " bad" : "");
+    hint.textContent = st === "empty" ? "Used to send salary reports on WhatsApp"
+      : st === "start" ? "Mobile numbers start with 6, 7, 8 or 9"
+      : st === "short" ? `Enter a 10-digit mobile number (${d.length}/10)`
+      : `✓ Reports will be sent to +91 ${fmtPhone(d)}`;
+    wrap.classList.toggle("bad", st === "start");
+    clr.classList.toggle("hidden", !d);
+  };
+  inp.addEventListener("input", () => {
+    const pos = inp.selectionStart == null ? inp.value.length : inp.selectionStart;
+    const before = localPhone(inp.value.slice(0, pos)).length;   // digits left of the caret
+    const d = localPhone(inp.value), v = fmtPhone(d);
+    if (inp.value !== v){
+      inp.value = v;
+      let c = 0, i = 0; while (i < v.length && c < Math.min(before, d.length)){ if (/\d/.test(v[i])) c++; i++; }
+      try { inp.setSelectionRange(i, i); } catch (e) {}
+    }
+    show();
+  });
+  inp.addEventListener("blur", () => { if (phoneState(localPhone(inp.value)) === "short") { hint.classList.add("bad"); wrap.classList.add("bad"); } });
+  clr.addEventListener("click", () => { inp.value = ""; show(); inp.focus(); });
+  show();
+}
+function waNumber(raw){
+  let d = String(raw || "").replace(/\D/g, "");
+  if (d.length === 11 && d.startsWith("0")) d = d.slice(1);
+  if (d.length === 10) d = "91" + d;          // Indian mobile without country code
+  return d.length >= 11 && d.length <= 15 ? d : "";
+}
+function waMessage(r, s){
+  const lines = [
+    `*${r.name}*`,
+    tr(`Khata Salary Report · ${s.label}`),
+    "",
+    `${tr("Working Days")}: ${r.dayCount}`,
+    `${tr("Total Hours")}: ${fmtHM(r.minutes)}`,
+    `${tr("Salary")}: ${money2(r.paise)}`
+  ];
+  if (r.carry) lines.push(`${tr("Carried from earlier")}: ${bal2(r.carry)}`);
+  if (r.paid) lines.push(`${tr("Paid")}: ${money2(r.paid)}`);
+  lines.push(`*${tr(r.balance < 0 ? "Paid extra" : "Balance due")}: ${money2(Math.abs(r.balance))}*`, "", tr("Full report attached (PDF)."));
+  return lines.join("\n");
+}
+async function sendWhatsApp(khataId){
+  const k = getKhata(khataId);
+  if (!k) return;
+  const phone = waNumber(k.ownerPhone);
+  if (!phone && !(await confirmBox(`No WhatsApp number saved for ${k.name}.\nYou can add it in Khatas → Edit. Send anyway and choose the chat yourself?`, "Send anyway"))) return;
+  await withBusy("Creating PDF…", async () => {
+    const out = await makeKhataPdf(khataId, period.y, period.m);
+    if (!out){ toast("No entries for this Khata in " + MONTHS[period.m - 1] + " " + period.y); return; }
+    const text = waMessage(out.r, out.s);
+    // 1) Android app: save the PDF and open WhatsApp on the owner's chat with the PDF attached
+    if (window.AndroidBridge && typeof window.AndroidBridge.shareWhatsApp === "function"){
+      const res = JSON.parse(window.AndroidBridge.shareWhatsApp(out.name, "application/pdf", await blobToBase64(out.blob), phone, text));
+      if (!res.ok) toast(res.error || "Could not open WhatsApp");
+      else if (res.mode === "chooser") toast("WhatsApp is not installed. Choose an app to send the report.");
+      return;
+    }
+    // 2) Phone browser: system share sheet with the PDF (pick WhatsApp, then the owner)
+    const file = new File([out.blob], out.name, { type: "application/pdf" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })){
+      try { await navigator.share({ files: [file], text }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    // 3) Fallback: download the PDF and open the owner's WhatsApp chat with the summary text
+    await saveBlob(out.blob, out.name);
+    const url = (phone ? `https://wa.me/${phone}` : "https://wa.me/") + "?text=" + encodeURIComponent(text);
+    window.open(url, "_blank");
+    toast("PDF downloaded. Attach it in the WhatsApp chat.", null, 6000);
+  });
+}
+
+/* =========================================================
+   PHASE 2: CALENDAR VIEW, TRENDS, SAME AS YESTERDAY
+   ========================================================= */
+let recMode = "list", recDay = "";
+function renderCalendar(s){
+  const y = s.year, m = s.month, first = (new Date(y, m - 1, 1).getDay() + 6) % 7, days = new Date(y, m, 0).getDate();
+  const byDay = {};
+  s.entries.forEach(e => { byDay[e.date] = (byDay[e.date] || 0) + e.minutes; });
+  if (!recDay || !recDay.startsWith(`${y}-${pad(m)}-`)) recDay = todayStr().startsWith(`${y}-${pad(m)}-`) ? todayStr() : (Object.keys(byDay).sort().pop() || `${y}-${pad(m)}-01`);
+  let cells = "";
+  for (let i = 0; i < first; i++) cells += `<div class="cal-c empty"></div>`;
+  for (let d = 1; d <= days; d++){
+    const ds = `${y}-${pad(m)}-${pad(d)}`, mins = byDay[ds] || 0;
+    const cls = ["cal-c", mins >= 480 ? "full" : mins > 0 ? "part" : "", ds === todayStr() ? "today" : "", ds === recDay ? "sel" : ""].join(" ");
+    cells += `<button class="${cls}" onclick="pickDay('${ds}')"><b>${d}</b><small>${mins ? hmShort(mins) : ""}</small></button>`;
+  }
+  const list = s.entries.filter(e => e.date === recDay);
+  const dm = list.reduce((a, e) => a + e.minutes, 0), dp = list.reduce((a, e) => a + entryPaise(e), 0);
+  return `<div class="card" style="padding:12px">
+      <div class="cal-g cal-h">${[1,2,3,4,5,6,0].map(d => `<span>${DAYS_SHORT[d]}</span>`).join("")}</div>
+      <div class="cal-g">${cells}</div>
+      <div class="cal-key"><span><i class="part"></i>Under 8 H</span><span><i class="full"></i>8 H or more</span></div></div>
+    <div class="day-head"><span>${fmtDateLong(recDay)}</span><span class="muted">${list.length ? `${fmtHM(dm)} · ${money(dp)}` : ""}</span></div>
+    <div class="card" style="padding:4px 16px">${list.length ? list.map(entryRow).join("") : `<div class="muted small" style="padding:14px 0">No work on this day</div>`}</div>
+    <button class="btn btn-soft btn-block" onclick="addForDay()">＋ Add entry for this day</button>`;
+}
+function pickDay(ds){ recDay = ds; renderRecords(); }
+function addForDay(){
+  if (!state.khatas.length){ toast("Please add a Khata first"); showView("khatas"); return; }
+  openEntryForm({ khataId: state.khatas[0].id, chooseKhata: true, presetDate: recDay || todayStr() });
+}
+function setRecMode(mode){ recMode = mode; renderRecords(); }
+
+function trendsHtml(s){
+  const months = [];
+  for (let i = 5; i >= 0; i--){ const d = new Date(s.year, s.month - 1 - i, 1); months.push([d.getFullYear(), d.getMonth() + 1]); }
+  const sums = months.map(([y, m]) => { const x = summarize(y, m); return { y, m, paise: x.totalPaise, mins: x.totalMinutes }; });
+  const cur = sums[5], prev = sums[4], max = Math.max(1, ...sums.map(x => x.paise));
+  let change = "";
+  if (prev.paise > 0){
+    const pct = Math.round((cur.paise - prev.paise) * 100 / prev.paise), dm = cur.mins - prev.mins;
+    change = `<div class="trend-line ${pct >= 0 ? "up" : "down"}">${pct >= 0 ? "▲" : "▼"} ${Math.abs(pct)}% salary vs ${MONTHS[prev.m - 1]} · ${dm >= 0 ? "+" : "−"}${fmtHM(Math.abs(dm))}</div>`;
+  } else if (cur.paise > 0) change = `<div class="trend-line muted">No work recorded in ${MONTHS[prev.m - 1]}</div>`;
+  if (!sums.some(x => x.paise > 0)) return "";
+  return `<div class="card"><div class="row" style="margin-bottom:4px"><b class="grow">Last 6 months</b></div>${change}
+    <div class="bars">${sums.map((x, i) => `<div class="bar-col"><span class="bar-v">${x.paise ? kShort(x.paise) : ""}</span>
+      <div class="bar${i === 5 ? " cur" : ""}" style="height:${Math.max(x.paise ? 4 : 0, Math.round(x.paise / max * 100))}%"></div>
+      <span class="bar-m">${MONTHS[x.m - 1].slice(0, 3)}</span></div>`).join("")}</div></div>`;
+}
+function kShort(paise){ const r = paise / 100; return "₹" + (r >= 100000 ? (r / 100000).toFixed(1) + "L" : r >= 1000 ? (r / 1000).toFixed(r >= 10000 ? 0 : 1) + "k" : Math.round(r)); }
+
+function yesterdayStr(){ const d = new Date(); d.setDate(d.getDate() - 1); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function copyYesterday(){
+  const y = yesterdayStr(), list = state.entries.filter(e => e.date === y && getKhata(e.khataId)).sort(cmpEntry);
+  if (!list.length) return;
+  const sheet = openModal(`<h2>Same as yesterday</h2><div class="sheet-sub">Copy ${fmtDateLong(y)} to today</div>
+    <div class="card" style="padding:4px 16px">${list.map(e => `<label class="list-item" style="cursor:pointer"><input type="checkbox" class="cy" value="${e.id}" checked style="width:22px;height:22px;accent-color:var(--primary)">
+      <div class="li-main"><div class="li-title">${esc(getKhata(e.khataId).name)}</div><div class="li-sub">${fmt12(e.start)} – ${fmt12(e.end)}${e.breakMin ? " · " + breakTxt(e) : ""}</div></div>
+      <div class="li-right"><b>${fmtHM(e.minutes)}</b></div></label>`).join("")}</div>
+    <button class="btn btn-ok btn-block" id="cySave">Copy to today</button>
+    <button class="btn btn-ghost btn-block" onclick="closeModal()">Cancel</button>`);
+  sheet.querySelector("#cySave").addEventListener("click", async () => {
+    const ids = [...sheet.querySelectorAll(".cy:checked")].map(x => x.value);
+    if (!ids.length){ toast("Choose at least one entry"); return; }
+    if (isClosed(todayStr()) && !(await confirmBox(`${monthLabel(monthKey(todayStr()))} is closed (marked as paid).\nAdd these entries anyway?`, "Add anyway"))) return;
+    const t = todayStr();
+    ids.forEach(id => { const e = state.entries.find(x => x.id === id), k = getKhata(e.khataId);
+      state.entries.push({ id: uid(), khataId: e.khataId, date: t, start: e.start, end: e.end, breakMin: e.breakMin, minutes: e.minutes, note: "", rate: k.rate, khataName: k.name }); });
+    save(); closeModal(); render(); toast(`Copied ${ids.length} entr${ids.length === 1 ? "y" : "ies"} to today`);
+  });
+}
+
+/* =========================================================
+   PHASE 3: APP PIN LOCK
+   The PIN stays on this phone only (it is not synced to Drive).
+   ========================================================= */
+const PIN_KEY = "khataTracker.pin";
+let pinInfo = null; try { pinInfo = JSON.parse(localStorage.getItem(PIN_KEY) || "null"); } catch (e) {}
+let lockedNow = false, hiddenAt = 0;
+async function pinHash(pin, salt){
+  const data = new TextEncoder().encode(salt + ":" + pin);
+  try { if (crypto && crypto.subtle){ const h = await crypto.subtle.digest("SHA-256", data); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join(""); } } catch (e) {}
+  let h = 2166136261; for (const b of data){ h ^= b; h = Math.imul(h, 16777619) >>> 0; } return "f" + h.toString(16);
+}
+function showLock(){
+  if (!pinInfo || lockedNow) return;
+  lockedNow = true;
+  const el = document.createElement("div"); el.className = "lock"; el.id = "lockScreen";
+  el.innerHTML = `<div class="lock-box"><div class="lock-ico">K</div><h2>Khata Tracker</h2><p class="muted">Enter your PIN</p>
+    <div class="pin-dots"><i></i><i></i><i></i><i></i></div><p class="pin-err" id="pinErr"></p>
+    <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n => `<button data-k="${n}">${n}</button>`).join("")}<span></span><button data-k="0">0</button><button data-k="del" aria-label="Delete">⌫</button></div>
+    <button class="linkbtn" id="pinForgot" style="margin-top:14px">Forgot PIN?</button></div>`;
+  document.body.appendChild(el);
+  let typed = "";
+  const dots = () => el.querySelectorAll(".pin-dots i").forEach((d, i) => d.classList.toggle("on", i < typed.length));
+  el.querySelectorAll("[data-k]").forEach(b => b.addEventListener("click", async () => {
+    const k = b.dataset.k;
+    if (k === "del") typed = typed.slice(0, -1); else if (typed.length < 4) typed += k;
+    dots();
+    if (typed.length === 4){
+      if (await pinHash(typed, pinInfo.salt) === pinInfo.hash){ lockedNow = false; el.remove(); }
+      else { el.querySelector("#pinErr").textContent = "Wrong PIN. Try again."; typed = ""; setTimeout(dots, 250); }
+    }
+  }));
+  el.querySelector("#pinForgot").addEventListener("click", () => {
+    el.querySelector("#pinErr").textContent = "To reset the PIN, clear this app's data in phone Settings, then restore from Google Drive or a backup file.";
+  });
+}
+function openPinSetup(){
+  const sheet = openModal(`<h2>${pinInfo ? "Change PIN" : "Set a PIN"}</h2><div class="sheet-sub">4 digits, asked every time the app opens</div>
+    <label class="field"><span>New PIN</span><input type="password" id="pin1" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+    <label class="field"><span>Enter the PIN again</span><input type="password" id="pin2" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+    <button class="btn btn-primary btn-block" id="pinSave">Save PIN</button>
+    ${pinInfo ? `<button class="btn btn-danger btn-block" id="pinOff" style="margin-top:10px">Turn off PIN lock</button>` : ""}
+    <button class="btn btn-ghost btn-block" onclick="closeModal()">Cancel</button>`);
+  sheet.querySelector("#pinSave").addEventListener("click", async () => {
+    const a = sheet.querySelector("#pin1").value, b = sheet.querySelector("#pin2").value;
+    if (!/^\d{4}$/.test(a)){ toast("PIN must be 4 digits"); return; }
+    if (a !== b){ toast("The two PINs don't match"); return; }
+    const salt = uid(); pinInfo = { salt, hash: await pinHash(a, salt) };
+    localStorage.setItem(PIN_KEY, JSON.stringify(pinInfo)); closeModal(); refreshSettings(); toast("PIN lock is on");
+  });
+  const off = sheet.querySelector("#pinOff");
+  if (off) off.addEventListener("click", async () => {
+    if (!(await confirmBox("Turn off the PIN lock?", "Turn off", true))) return;
+    pinInfo = null; localStorage.removeItem(PIN_KEY); closeModal(); refreshSettings(); toast("PIN lock is off");
+  });
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) hiddenAt = Date.now();
+  else if (pinInfo && hiddenAt && Date.now() - hiddenAt > 60000) showLock();
+});
+
+/* =========================================================
+   PHASE 3: DAILY REMINDER (Android app)
+   ========================================================= */
+const REM_KEY = "khataTracker.reminder";
+let reminder = { on: false, time: "21:00" }; try { Object.assign(reminder, JSON.parse(localStorage.getItem(REM_KEY) || "{}")); } catch (e) {}
+function reminderAvailable(){ return !!(window.AndroidBridge && typeof window.AndroidBridge.setReminder === "function"); }
+function pushReminderState(){
+  if (!reminderAvailable()) return;
+  try {
+    const last = state.entries.reduce((m, e) => e.date > m && e.date <= todayStr() ? e.date : m, "");
+    window.AndroidBridge.setLastEntryDay(last);
+  } catch (e) {}
+}
+function setReminder(on, time){
+  reminder = { on: !!on, time: validTime(time) ? time : reminder.time };
+  localStorage.setItem(REM_KEY, JSON.stringify(reminder));
+  if (reminderAvailable()){ try { window.AndroidBridge.setReminder(reminder.on, reminder.time, tr("No work entered today. Tap to add your hours.")); } catch (e) {} pushReminderState(); }
+  refreshSettings();
+  toast(reminder.on ? `Daily reminder at ${fmt12(reminder.time)}` : "Daily reminder off");
+}
+
+/* =========================================================
+   LANGUAGES: English, ગુજરાતી (Gujarati), हिन्दी (Hindi)
+   Every text on screen, in PDFs and in CSV files is translated
+   from the English text when another language is chosen.
+   ========================================================= */
+const LANG_KEY = "khataTracker.lang";
+function currentLang(){ try { const l = localStorage.getItem(LANG_KEY); return l === "gu" || l === "hi" ? l : "en"; } catch (e) { return "en"; } }
+function setLang(l){ try { localStorage.setItem(LANG_KEY, l); } catch (e) {} location.reload(); }
+const LANG = currentLang();
+// [English, Gujarati, Hindi]
+const DICT = [
+["Today","આજે","आज"],["Seconds","સેકન્ડ","सेकंड"],["Owner details","માલિકની વિગત","मालिक का विवरण"],["Used to send salary reports on WhatsApp","WhatsApp પર પગાર રિપોર્ટ મોકલવા માટે","WhatsApp पर वेतन रिपोर्ट भेजने के लिए"],["Mobile numbers start with 6, 7, 8 or 9","મોબાઇલ નંબર 6, 7, 8 અથવા 9 થી શરૂ થાય છે","मोबाइल नंबर 6, 7, 8 या 9 से शुरू होता है"],["Clear number","નંબર કાઢો","नंबर हटाएं"],
+["Khata Tracker","ખાતા ટ્રેકર","खाता ट्रैकर"],["Home","હોમ","होम"],["Records","રેકોર્ડ","रिकॉर्ड"],["Report","રિપોર્ટ","रिपोर्ट"],["Khatas","ખાતા","खाते"],
+["Monthly Report","માસિક રિપોર્ટ","मासिक रिपोर्ट"],["Manage Khatas","ખાતા મેનેજ કરો","खाते प्रबंधित करें"],["Settings","સેટિંગ્સ","सेटिंग्स"],
+["Today's work","આજનું કામ","आज का काम"],["Tap a Khata to add today's timing","આજનો સમય ઉમેરવા ખાતા પર ટેપ કરો","आज का समय जोड़ने के लिए खाते पर टैप करें"],
+["Your Khatas","તમારા ખાતા","आपके खाते"],["Add Khata","ખાતું ઉમેરો","खाता जोड़ें"],["＋ Add Khata","＋ ખાતું ઉમેરો","＋ खाता जोड़ें"],["＋ Add your first Khata","＋ પહેલું ખાતું ઉમેરો","＋ पहला खाता जोड़ें"],
+["No Khatas yet","હજુ કોઈ ખાતું નથી","अभी कोई खाता नहीं"],["Add the workshops you visit, with their hourly rate.","તમે જ્યાં કામ કરવા જાઓ છો તે ખાતા તેમના કલાકના દર સાથે ઉમેરો.","जहाँ आप काम करने जाते हैं वे खाते उनकी घंटे की दर के साथ जोड़ें।"],
+["No Khatas yet. Tap “Add Khata”.","હજુ કોઈ ખાતું નથી. “ખાતું ઉમેરો” પર ટેપ કરો.","अभी कोई खाता नहीं। “खाता जोड़ें” पर टैप करें।"],
+["Stop","બંધ કરો","रोकें"],["Stop timer","ટાઈમર બંધ કરો","टाइमर रोकें"],["Start timer now","હમણાં ટાઈમર શરૂ કરો","अभी टाइमर शुरू करें"],["or enter times","અથવા સમય લખો","या समय लिखें"],
+["Change date","તારીખ બદલો","तारीख बदलें"],["Khata","ખાતું","खाता"],["Date","તારીખ","तारीख"],["Start Time","શરૂ સમય","शुरू समय"],["End Time","પૂરો સમય","खत्म समय"],["Now","હમણાં","अभी"],
+["Unpaid break (minutes)","બિન-પગારી બ્રેક (મિનિટ)","बिना वेतन ब्रेक (मिनट)"],["Note (optional)","નોંધ (વૈકલ્પિક)","नोट (वैकल्पिक)"],["Design name, machine number…","ડિઝાઇનનું નામ, મશીન નંબર…","डिज़ाइन का नाम, मशीन नंबर…"],
+["Total time","કુલ સમય","कुल समय"],["Save entry","એન્ટ્રી સેવ કરો","एंट्री सेव करें"],["Cancel","રદ કરો","रद्द करें"],["Delete","કાઢી નાખો","हटाएँ"],["Edit entry","એન્ટ્રી બદલો","एंट्री बदलें"],["New entry","નવી એન્ટ્રી","नई एंट्री"],
+["Keep timer running","ટાઈમર ચાલુ રાખો","टाइमर चालू रखें"],["Discard timer","ટાઈમર રદ કરો","टाइमर रद्द करें"],
+["Timer stopped. Check the times, add a break or note, then save.","ટાઈમર બંધ થયું. સમય તપાસો, બ્રેક અથવા નોંધ ઉમેરો, પછી સેવ કરો.","टाइमर रुक गया। समय जाँचें, ब्रेक या नोट जोड़ें, फिर सेव करें।"],
+["End time must differ from start","પૂરો સમય શરૂ સમયથી અલગ હોવો જોઈએ","खत्म समय शुरू समय से अलग होना चाहिए"],["Break is longer than the work time","બ્રેક કામના સમય કરતાં લાંબો છે","ब्रेक काम के समय से लंबा है"],
+["＋ Add entry for any date","＋ કોઈપણ તારીખની એન્ટ્રી ઉમેરો","＋ किसी भी तारीख की एंट्री जोड़ें"],["＋ Add entry for this day","＋ આ દિવસની એન્ટ્રી ઉમેરો","＋ इस दिन की एंट्री जोड़ें"],
+["List","યાદી","सूची"],["Calendar","કેલેન્ડર","कैलेंडर"],["No work on this day","આ દિવસે કોઈ કામ નથી","इस दिन कोई काम नहीं"],["Under 8 H","8 કલાકથી ઓછું","8 घंटे से कम"],["8 H or more","8 કલાક કે વધુ","8 घंटे या अधिक"],
+["Grand Total Salary","કુલ પગાર","कुल वेतन"],["Paid this month","આ મહિને ચૂકવેલ","इस महीने भुगतान"],["Balance due","બાકી રકમ","बकाया राशि"],["Total Hours","કુલ કલાક","कुल घंटे"],["Working Days","કામના દિવસ","काम के दिन"],
+["Khata-wise summary","ખાતા મુજબ સારાંશ","खाते अनुसार सारांश"],["Salary","પગાર","वेतन"],["Paid","ચૂકવેલ","भुगतान"],["Balance","બાકી","बकाया"],["Days","દિવસ","दिन"],["Hours","કલાક","घंटे"],["Rate","દર","दर"],["Total","કુલ","कुल"],
+["All Khatas PDF","બધા ખાતાની PDF","सभी खातों की PDF"],["Export CSV","CSV ડાઉનલોડ","CSV डाउनलोड"],["Khata reports","ખાતા રિપોર્ટ","खाता रिपोर्ट"],["Download PDF","PDF ડાઉનલોડ","PDF डाउनलोड"],["Payments","ચુકવણી","भुगतान"],
+["Carried in","આગળથી બાકી","पिछला बकाया"],["Paid extra","વધારે ચૂકવેલ","ज़्यादा भुगतान"],["Earned","કમાણી","कमाई"],["Last 6 months","છેલ્લા 6 મહિના","पिछले 6 महीने"],["Mark month as paid","મહિનો ચૂકવાયેલ ગણો","महीना भुगतान हुआ मानें"],
+["Edit","બદલો","बदलें"],["Payments and balance","ચુકવણી અને બાકી","भुगतान और बकाया"],["Payment","ચુકવણી","भुगतान"],["Advance (upad)","ઉપાડ (એડવાન્સ)","उपाड़ (एडवांस)"],["Payment received","ચુકવણી મળી","भुगतान मिला"],
+["Add payment","ચુકવણી ઉમેરો","भुगतान जोड़ें"],["Edit payment","ચુકવણી બદલો","भुगतान बदलें"],["Amount (₹)","રકમ (₹)","राशि (₹)"],["Note","નોંધ","नोट"],["Save payment","ચુકવણી સેવ કરો","भुगतान सेव करें"],["Save changes","ફેરફાર સેવ કરો","बदलाव सेव करें"],
+["Delete payment","ચુકવણી કાઢો","भुगतान हटाएँ"],["Close","બંધ કરો","बंद करें"],["Cash, UPI…","રોકડ, UPI…","नकद, UPI…"],["Nothing carried from earlier months.","અગાઉના મહિનાનું કંઈ બાકી નથી.","पिछले महीनों का कुछ बकाया नहीं।"],
+["Add Khata","ખાતું ઉમેરો","खाता जोड़ें"],["Edit Khata","ખાતું બદલો","खाता बदलें"],["Workshop name, hourly rate and usual timing","ખાતાનું નામ, કલાકનો દર અને રોજનો સમય","खाते का नाम, घंटे की दर और रोज़ का समय"],
+["Khata name","ખાતાનું નામ","खाते का नाम"],["Hourly rate (₹ per hour)","કલાકનો દર (₹ પ્રતિ કલાક)","घंटे की दर (₹ प्रति घंटा)"],["Rate changed – apply new rate to:","દર બદલાયો – નવો દર લાગુ કરો:","दर बदली – नई दर लागू करें:"],
+["Only new entries","ફક્ત નવી એન્ટ્રી","केवल नई एंट्री"],["All entries of this Khata","આ ખાતાની બધી એન્ટ્રી","इस खाते की सभी एंट्री"],["Working schedule (optional)","કામનો સમય (વૈકલ્પિક)","काम का समय (वैकल्पिक)"],
+["Usual start","રોજ શરૂ","रोज़ शुरू"],["Usual end","રોજ પૂરું","रोज़ खत्म"],["Usual unpaid break (minutes)","રોજનો બિન-પગારી બ્રેક (મિનિટ)","रोज़ का बिना वेतन ब्रेक (मिनट)"],["Working days","કામના દિવસ","काम के दिन"],
+["Card colour","કાર્ડનો રંગ","कार्ड का रंग"],["Save Khata","ખાતું સેવ કરો","खाता सेव करें"],["No fixed timing","નક્કી સમય નથી","तय समय नहीं"],["Every day","દરરોજ","हर दिन"],["No days","કોઈ દિવસ નહીં","कोई दिन नहीं"],
+["Language, reminders, lock and backup","ભાષા, રિમાઇન્ડર, લૉક અને બેકઅપ","भाषा, रिमाइंडर, लॉक और बैकअप"],["Language","ભાષા","भाषा"],["Google Drive backup","Google Drive બેકઅપ","Google Drive बैकअप"],
+["Connect your own Google account. All your data is copied to a “Khata Tracker” folder in your Google Drive and kept in sync automatically, so you can get it back on a new phone.","તમારું પોતાનું Google એકાઉન્ટ જોડો. તમારો બધો ડેટા તમારા Google Drive ના “Khata Tracker” ફોલ્ડરમાં આપમેળે સિંક થશે, જેથી નવા ફોનમાં પાછો મળી શકે.","अपना Google खाता जोड़ें। आपका सारा डेटा आपके Google Drive के “Khata Tracker” फ़ोल्डर में अपने-आप सिंक होगा, ताकि नए फ़ोन में वापस मिल सके।"],
+["Connect Google Drive","Google Drive જોડો","Google Drive जोड़ें"],["Sync now","હમણાં સિંક કરો","अभी सिंक करें"],["Disconnect","જોડાણ તોડો","कनेक्शन हटाएँ"],["Connect again","ફરી જોડો","फिर से जोड़ें"],["On","ચાલુ","चालू"],
+["Saved in your Drive folder “Khata Tracker”: the app data, a daily backup (last 30 days) and a PDF salary report for this month and last month.","તમારા Drive ફોલ્ડર “Khata Tracker” માં સેવ: એપ ડેટા, રોજનો બેકઅપ (છેલ્લા 30 દિવસ) અને આ તથા ગયા મહિનાનો રિપોર્ટ.","आपके Drive फ़ोल्डर “Khata Tracker” में सेव: ऐप डेटा, रोज़ का बैकअप (पिछले 30 दिन) और इस व पिछले महीने की रिपोर्ट।"],
+["Automatic Google Drive sync works in the Khata Tracker Android app. In the browser, use “Save backup file” below.","Google Drive સિંક Khata Tracker Android એપમાં ચાલે છે. બ્રાઉઝરમાં નીચે “બેકઅપ ફાઈલ સેવ કરો” વાપરો.","Google Drive सिंक Khata Tracker Android ऐप में चलता है। ब्राउज़र में नीचे “बैकअप फ़ाइल सेव करें” इस्तेमाल करें।"],
+["Daily reminder","રોજનું રિમાઇન્ડર","रोज़ का रिमाइंडर"],["A phone notification if no work is entered that day","તે દિવસે કામ ન લખ્યું હોય તો ફોન પર સૂચના","उस दिन काम न लिखा हो तो फ़ोन पर सूचना"],["Works in the Khata Tracker Android app","Khata Tracker Android એપમાં ચાલે છે","Khata Tracker Android ऐप में चलता है"],
+["Reminder time","રિમાઇન્ડરનો સમય","रिमाइंडर का समय"],["App PIN lock","એપ PIN લૉક","ऐप PIN लॉक"],["On · asked when the app opens","ચાલુ · એપ ખોલતાં પૂછાશે","चालू · ऐप खोलते समय पूछा जाएगा"],["Ask for a 4-digit PIN when the app opens","એપ ખોલતાં 4 અંકનો PIN પૂછો","ऐप खोलते समय 4 अंकों का PIN पूछें"],
+["Change","બદલો","बदलें"],["Set PIN","PIN રાખો","PIN सेट करें"],["Backup file","બેકઅપ ફાઈલ","बैकअप फ़ाइल"],["Save all data as one file, or restore from a file saved earlier.","બધો ડેટા એક ફાઈલમાં સેવ કરો, અથવા અગાઉ સેવ કરેલી ફાઈલમાંથી પાછો લાવો.","सारा डेटा एक फ़ाइल में सेव करें, या पहले सेव की फ़ाइल से वापस लाएँ।"],
+["Save backup file","બેકઅપ ફાઈલ સેવ કરો","बैकअप फ़ाइल सेव करें"],["Restore","પાછું લાવો","वापस लाएँ"],["Restore backup","બેકઅપ પાછો લાવો","बैकअप वापस लाएँ"],
+["Set a PIN","PIN રાખો","PIN सेट करें"],["Change PIN","PIN બદલો","PIN बदलें"],["4 digits, asked every time the app opens","4 અંક, એપ ખોલો ત્યારે દર વખતે પૂછાશે","4 अंक, ऐप खोलने पर हर बार पूछा जाएगा"],["New PIN","નવો PIN","नया PIN"],["Enter the PIN again","PIN ફરી લખો","PIN फिर से लिखें"],
+["Save PIN","PIN સેવ કરો","PIN सेव करें"],["Turn off PIN lock","PIN લૉક બંધ કરો","PIN लॉक बंद करें"],["Enter your PIN","તમારો PIN લખો","अपना PIN लिखें"],["Forgot PIN?","PIN ભૂલી ગયા?","PIN भूल गए?"],["Wrong PIN. Try again.","ખોટો PIN. ફરી પ્રયાસ કરો.","गलत PIN. फिर कोशिश करें।"],
+["To reset the PIN, clear this app's data in phone Settings, then restore from Google Drive or a backup file.","PIN બદલવા ફોનના સેટિંગ્સમાં આ એપનો ડેટા ક્લિયર કરો, પછી Google Drive અથવા બેકઅપ ફાઈલથી ડેટા પાછો લાવો.","PIN रीसेट करने के लिए फ़ोन की सेटिंग्स में इस ऐप का डेटा क्लियर करें, फिर Google Drive या बैकअप फ़ाइल से डेटा वापस लाएँ।"],
+["Same as yesterday","ગઈકાલ જેવું","कल जैसा"],["Copy to today","આજમાં કૉપી કરો","आज में कॉपी करें"],["Share","શેર કરો","शेयर करें"],["Yes, save","હા, સેવ કરો","हाँ, सेव करें"],["Save anyway","છતાં સેવ કરો","फिर भी सेव करें"],
+["Add anyway","છતાં ઉમેરો","फिर भी जोड़ें"],["Discard","રદ કરો","रद्द करें"],["Stop that timer","તે ટાઈમર બંધ કરો","वह टाइमर रोकें"],["Mark as paid","ચૂકવાયેલ ગણો","भुगतान हुआ मानें"],["Reopen","ફરી ખોલો","फिर खोलें"],["Turn off","બંધ કરો","बंद करें"],["Continue","આગળ","आगे"],
+["Khata saved","ખાતું સેવ થયું","खाता सेव हुआ"],["Khata deleted","ખાતું કાઢી નાખ્યું","खाता हटाया गया"],["Entry deleted","એન્ટ્રી કાઢી નાખી","एंट्री हटाई गई"],["Payment deleted","ચુકવણી કાઢી નાખી","भुगतान हटाया गया"],["Timer discarded","ટાઈમર રદ થયું","टाइमर रद्द हुआ"],
+["Please add a Khata first","પહેલાં ખાતું ઉમેરો","पहले खाता जोड़ें"],["Please choose a Khata","ખાતું પસંદ કરો","खाता चुनें"],["Please enter Start Time","શરૂ સમય લખો","शुरू समय लिखें"],["Please enter End Time","પૂરો સમય લખો","खत्म समय लिखें"],
+["End time must be different from start time","પૂરો સમય શરૂ સમયથી અલગ હોવો જોઈએ","खत्म समय शुरू समय से अलग होना चाहिए"],["Break must be shorter than the work time","બ્રેક કામના સમય કરતાં ટૂંકો હોવો જોઈએ","ब्रेक काम के समय से छोटा होना चाहिए"],
+["Please enter the Khata name","ખાતાનું નામ લખો","खाते का नाम लिखें"],["Please enter a valid hourly rate","સાચો કલાકનો દર લખો","सही घंटे की दर लिखें"],["A Khata with this name already exists","આ નામનું ખાતું પહેલેથી છે","इस नाम का खाता पहले से है"],
+["Please enter the amount","રકમ લખો","राशि लिखें"],["Please choose the date","તારીખ પસંદ કરો","तारीख चुनें"],["Choose at least one entry","ઓછામાં ઓછી એક એન્ટ્રી પસંદ કરો","कम से कम एक एंट्री चुनें"],["Delete this entry?","આ એન્ટ્રી કાઢી નાખવી છે?","यह एंट्री हटानी है?"],
+["Delete this payment?","આ ચુકવણી કાઢી નાખવી છે?","यह भुगतान हटाना है?"],["Discard this timer without saving?","સેવ કર્યા વગર ટાઈમર રદ કરવું છે?","बिना सेव किए टाइमर रद्द करें?"],["Turn off the PIN lock?","PIN લૉક બંધ કરવું છે?","PIN लॉक बंद करें?"],
+["PIN must be 4 digits","PIN 4 અંકનો હોવો જોઈએ","PIN 4 अंकों का होना चाहिए"],["The two PINs don't match","બંને PIN મેળ ખાતા નથી","दोनों PIN मेल नहीं खाते"],["PIN lock is on","PIN લૉક ચાલુ છે","PIN लॉक चालू है"],["PIN lock is off","PIN લૉક બંધ છે","PIN लॉक बंद है"],
+["Backup restored ✓","બેકઅપ પાછો આવ્યો ✓","बैकअप वापस आया ✓"],["Could not read this backup file","આ બેકઅપ ફાઈલ વાંચી ન શકાઈ","यह बैकअप फ़ाइल पढ़ी नहीं जा सकी"],["This file has no Khata data","આ ફાઈલમાં ખાતાનો ડેટા નથી","इस फ़ाइल में खाते का डेटा नहीं है"],
+["Google Drive connected. Syncing…","Google Drive જોડાયું. સિંક થાય છે…","Google Drive जुड़ गया। सिंक हो रहा है…"],["Google Drive disconnected","Google Drive નું જોડાણ તૂટ્યું","Google Drive हटाया गया"],["Synced with Google Drive ✓","Google Drive સાથે સિંક થયું ✓","Google Drive से सिंक हुआ ✓"],
+["No internet. Your data is safe on this phone and will sync later.","ઇન્ટરનેટ નથી. તમારો ડેટા ફોનમાં સુરક્ષિત છે અને પછી સિંક થશે.","इंटरनेट नहीं है। आपका डेटा फ़ोन में सुरक्षित है और बाद में सिंक होगा।"],
+["Google Drive: not connected","Google Drive: જોડાયેલ નથી","Google Drive: जुड़ा नहीं"],["Google Drive: syncing…","Google Drive: સિંક થાય છે…","Google Drive: सिंक हो रहा है…"],["Google Drive: waiting for internet","Google Drive: ઇન્ટરનેટની રાહ","Google Drive: इंटरनेट का इंतज़ार"],
+["Google Drive: sync problem, will retry","Google Drive: સિંકમાં તકલીફ, ફરી પ્રયાસ થશે","Google Drive: सिंक में दिक्कत, फिर कोशिश होगी"],["Google Drive: tap Settings to connect again","Google Drive: ફરી જોડવા સેટિંગ્સ ખોલો","Google Drive: फिर जोड़ने के लिए सेटिंग्स खोलें"],["Google Drive: connected","Google Drive: જોડાયેલ","Google Drive: जुड़ा हुआ"],
+["Send on WhatsApp","WhatsApp પર મોકલો","WhatsApp पर भेजें"],["Owner's WhatsApp number (optional)","માલિકનો WhatsApp નંબર (વૈકલ્પિક)","मालिक का WhatsApp नंबर (वैकल्पिक)"],["e.g. 98765 43210","દા.ત. 98765 43210","जैसे 98765 43210"],
+["Full report attached (PDF).","પૂરો રિપોર્ટ સાથે છે (PDF).","पूरी रिपोर्ट साथ में है (PDF)।"],["Send anyway","છતાં મોકલો","फिर भी भेजें"],["Could not open WhatsApp","WhatsApp ખૂલ્યું નહીં","WhatsApp नहीं खुला"],
+["WhatsApp is not installed. Choose an app to send the report.","WhatsApp નથી. રિપોર્ટ મોકલવા એપ પસંદ કરો.","WhatsApp नहीं है। रिपोर्ट भेजने के लिए ऐप चुनें।"],["PDF downloaded. Attach it in the WhatsApp chat.","PDF ડાઉનલોડ થઈ. WhatsApp ચેટમાં જોડો.","PDF डाउनलोड हुई। WhatsApp चैट में जोड़ें।"],
+["Please check the WhatsApp number (10-digit mobile number)","WhatsApp નંબર તપાસો (10 અંકનો મોબાઈલ નંબર)","WhatsApp नंबर जाँचें (10 अंकों का मोबाइल नंबर)"],
+["Daily reminder off","રોજનું રિમાઇન્ડર બંધ","रोज़ का रिमाइंडर बंद"],["No work entered today. Tap to add your hours.","આજે કોઈ કામ લખ્યું નથી. કલાક ઉમેરવા ટેપ કરો.","आज कोई काम नहीं लिखा। घंटे जोड़ने के लिए टैप करें।"],["Creating PDF…","PDF બને છે…","PDF बन रही है…"],["Month","મહિનો","महीना"],["Year","વર્ષ","साल"],
+["EMBROIDERY JOB WORK · SALARY REPORT","એમ્બ્રોઇડરી જોબ વર્ક · પગાર રિપોર્ટ","कढ़ाई जॉब वर्क · वेतन रिपोर्ट"],["All Khatas – Salary Report","બધા ખાતા – પગાર રિપોર્ટ","सभी खाते – वेतन रिपोर्ट"],["Salary Earned","કમાયેલ પગાર","कमाया वेतन"],["Balance Due","બાકી રકમ","बकाया राशि"],["Paid Extra","વધારે ચૂકવેલ","ज़्यादा भुगतान"],
+["Khata-wise salary summary","ખાતા મુજબ પગાર સારાંશ","खाते अनुसार वेतन सारांश"],["Daily work details","રોજના કામની વિગત","रोज़ के काम का विवरण"],["Payments and advances","ચુકવણી અને ઉપાડ","भुगतान और उपाड़"],["Day","વાર","वार"],["Start","શરૂ","शुरू"],["End","પૂરું","खत्म"],["Break","બ્રેક","ब्रेक"],
+["Amount","રકમ","राशि"],["Type","પ્રકાર","प्रकार"],["#","#","#"],["TOTAL","કુલ","कुल"],["SUBTOTAL","પેટા કુલ","उप-कुल"],["GRAND TOTAL","કુલ સરવાળો","कुल योग"],["TOTAL PAID","કુલ ચૂકવેલ","कुल भुगतान"],["PAID","ચૂકવેલ","भुगतान"],
+["SALARY AND BALANCE","પગાર અને બાકી","वेतन और बकाया"],["BALANCE DUE","બાકી રકમ","बकाया राशि"],["PAID EXTRA (ADVANCE)","વધારે ચૂકવેલ (એડવાન્સ)","ज़्यादा भुगतान (एडवांस)"],["TOTAL BALANCE DUE","કુલ બાકી રકમ","कुल बकाया राशि"],["TOTAL PAID EXTRA","કુલ વધારે ચૂકવેલ","कुल ज़्यादा भुगतान"],
+["Salary this month","આ મહિનાનો પગાર","इस महीने का वेतन"],["Carried from earlier","અગાઉનું બાકી","पिछला बकाया"],["unpaid balance","ન ચૂકવાયેલ","बिना भुगतान"],["Less paid this month","આ મહિને ચૂકવેલ બાદ","इस महीने भुगतान घटाएँ"],["payments and advances","ચુકવણી અને ઉપાડ","भुगतान और उपाड़"],
+["Embroidery Job Work - Monthly Salary Report","એમ્બ્રોઇડરી જોબ વર્ક - માસિક પગાર રિપોર્ટ","कढ़ाई जॉब वर्क - मासिक वेतन रिपोर्ट"],["KHATA SUMMARY","ખાતા સારાંશ","खाता सारांश"],["DAILY ENTRIES","રોજની એન્ટ્રી","रोज़ की एंट्री"],["PAYMENTS","ચુકવણી","भुगतान"],
+["Rate per Hour (Rs)","કલાકનો દર (રૂ.)","प्रति घंटा दर (रु.)"],["Days Worked","કામના દિવસ","काम के दिन"],["Total Time","કુલ સમય","कुल समय"],["Total Minutes","કુલ મિનિટ","कुल मिनट"],["Salary (Rs)","પગાર (રૂ.)","वेतन (रु.)"],["Carried In (Rs)","આગળનું બાકી (રૂ.)","पिछला बकाया (रु.)"],
+["Paid (Rs)","ચૂકવેલ (રૂ.)","भुगतान (रु.)"],["Balance Due (Rs)","બાકી (રૂ.)","बकाया (रु.)"],["Break (min)","બ્રેક (મિનિટ)","ब्रेक (मिनट)"],["Duration","સમય","अवधि"],["Minutes","મિનિટ","मिनट"],["Rate (Rs/hr)","દર (રૂ./કલાક)","दर (रु./घंटा)"],["Amount (Rs)","રકમ (રૂ.)","राशि (रु.)"],
+["Advance","ઉપાડ","उपाड़"],["Status","સ્થિતિ","स्थिति"],["Mixed","અલગ-અલગ","मिश्रित"],["Deleted Khata","કાઢેલું ખાતું","हटाया खाता"]
+];
+// Texts that contain names or numbers: [pattern, Gujarati, Hindi]
+const PATTERNS = [
+[/^Enter a 10-digit mobile number \((\d+)\/10\)$/, "10 અંકનો મોબાઇલ નંબર લખો ($1/10)", "10 अंकों का मोबाइल नंबर लिखें ($1/10)"],[/^✓ Reports will be sent to (.+)$/, "✓ રિપોર્ટ $1 પર મોકલાશે", "✓ रिपोर्ट $1 पर भेजी जाएगी"],
+[/^Running · (.+)$/, "ચાલુ · $1", "चालू · $1"],[/^Started (.+?) yesterday$/, "ગઈકાલે $1 વાગ્યે શરૂ", "कल $1 बजे शुरू"],[/^Started (.+)$/, "$1 વાગ્યે શરૂ", "$1 बजे शुरू"],
+[/^Timer running since (.+)$/, "$1 થી ટાઈમર ચાલુ", "$1 से टाइमर चालू"],[/^Timer started · (.+)$/, "ટાઈમર શરૂ · $1", "टाइमर शुरू · $1"],[/^Saved · (.+)$/, "સેવ થયું · $1", "सेव हुआ · $1"],
+[/^Same as yesterday \((\d+) entr(?:y|ies)\)$/, "ગઈકાલ જેવું ($1 એન્ટ્રી)", "कल जैसा ($1 एंट्री)"],[/^Copied (\d+) entr(?:y|ies) to today$/, "$1 એન્ટ્રી આજમાં કૉપી થઈ", "$1 एंट्री आज में कॉपी हुई"],
+[/^Copy (.+) to today$/, "$1 આજમાં કૉપી કરો", "$1 आज में कॉपी करें"],[/^Restored (\d+) entr(?:y|ies) from Google Drive$/, "Google Drive માંથી $1 એન્ટ્રી પાછી આવી", "Google Drive से $1 एंट्री वापस आईं"],
+[/^Google Drive: synced (.+)$/, "Google Drive: સિંક થયું $1", "Google Drive: सिंक हुआ $1"],[/^Synced (.+)$/, "સિંક થયું $1", "सिंक हुआ $1"],[/^just now$/, "હમણાં જ", "अभी-अभी"],[/^(\d+) min ago$/, "$1 મિનિટ પહેલાં", "$1 मिनट पहले"],
+[/^No entries for this Khata in (.+)$/, "$1 માં આ ખાતાની એન્ટ્રી નથી", "$1 में इस खाते की एंट्री नहीं"],[/^No entries for (.+)$/, "$1 માં કોઈ એન્ટ્રી નથી", "$1 में कोई एंट्री नहीं"],[/^No entries in (.+)$/, "$1 માં કોઈ એન્ટ્રી નથી", "$1 में कोई एंट्री नहीं"],[/^No work recorded in (.+)$/, "$1 માં કોઈ કામ નથી", "$1 में कोई काम नहीं"],
+[/^Nothing to show for (.+)$/, "$1 માટે કંઈ નથી", "$1 के लिए कुछ नहीं"],
+[/^Mark (.+) as paid$/, "$1 ચૂકવાયેલ ગણો", "$1 भुगतान हुआ मानें"],[/^Reopen (.+)$/, "$1 ફરી ખોલો", "$1 फिर खोलें"],[/^✓ (.+) is closed · paid on (.+)$/, "✓ $1 બંધ · $2 એ ચૂકવાયું", "✓ $1 बंद · $2 को भुगतान"],
+[/^(.+) closed ✓$/, "$1 બંધ થયો ✓", "$1 बंद हुआ ✓"],[/^(.+) reopened$/, "$1 ફરી ખુલ્યો", "$1 फिर खुला"],[/^(.+) is closed \(marked as paid\)\. Reopen it in Report to change this entry\.$/, "$1 બંધ છે (ચૂકવાયેલ). આ એન્ટ્રી બદલવા રિપોર્ટમાં ફરી ખોલો.", "$1 बंद है (भुगतान हुआ)। यह एंट्री बदलने के लिए रिपोर्ट में फिर खोलें।"],
+[/^(.+) is closed \(marked as paid\)\.$/, "$1 બંધ છે (ચૂકવાયેલ).", "$1 बंद है (भुगतान हुआ)।"],[/^Add this entry anyway\?$/, "છતાં આ એન્ટ્રી ઉમેરવી છે?", "फिर भी यह एंट्री जोड़ें?"],[/^Add these entries anyway\?$/, "છતાં આ એન્ટ્રી ઉમેરવી છે?", "फिर भी ये एंट्री जोड़ें?"],
+[/^Mark (.+) as paid and lock it\?$/, "$1 ચૂકવાયેલ ગણી લૉક કરવો છે?", "$1 भुगतान हुआ मानकर लॉक करें?"],[/^Entries in this month can't be changed until you reopen it\.$/, "ફરી ખોલો ત્યાં સુધી આ મહિનાની એન્ટ્રી બદલી નહીં શકાય.", "फिर खोलने तक इस महीने की एंट्री बदली नहीं जा सकतीं।"],
+[/^Reopen (.+)\?$/, "$1 ફરી ખોલવો છે?", "$1 फिर खोलें?"],[/^Its entries can be changed again\.$/, "તેની એન્ટ્રી ફરી બદલી શકાશે.", "इसकी एंट्री फिर बदली जा सकेंगी।"],
+[/^This time overlaps with (.+)\.$/, "આ સમય $1 સાથે અથડાય છે.", "यह समय $1 से टकराता है।"],[/^Save anyway\?$/, "છતાં સેવ કરવું છે?", "फिर भी सेव करें?"],
+[/^End time is earlier than start time\.$/, "પૂરો સમય શરૂ સમય કરતાં વહેલો છે.", "खत्म समय शुरू समय से पहले है।"],[/^Save as an overnight shift of (.+)\?$/, "$1 ની રાત્રિ પાળી તરીકે સેવ કરવું છે?", "$1 की रात की पाली के रूप में सेव करें?"],
+[/^A timer is already running for (.+)\.$/, "$1 માટે ટાઈમર પહેલેથી ચાલુ છે.", "$1 के लिए टाइमर पहले से चालू है।"],[/^Stop it first and save that entry\.$/, "પહેલાં તે બંધ કરી એન્ટ્રી સેવ કરો.", "पहले उसे रोककर एंट्री सेव करें।"],
+[/^The timer ran for less than a minute\.$/, "ટાઈમર એક મિનિટથી ઓછું ચાલ્યું.", "टाइमर एक मिनट से कम चला।"],[/^Discard it\?$/, "રદ કરવું છે?", "रद्द करें?"],[/^The timer has been running for (.+)\.$/, "ટાઈમર $1 થી ચાલુ છે.", "टाइमर $1 से चालू है।"],[/^Stop it now\?$/, "હમણાં બંધ કરવું છે?", "अभी रोकें?"],
+[/^Delete “(.+)”\?$/, "“$1” કાઢી નાખવું છે?", "“$1” हटाना है?"],[/^Delete “(.+)” and its (\d+) saved records? \(work and payments\)\?$/, "“$1” અને તેના $2 રેકોર્ડ (કામ અને ચુકવણી) કાઢી નાખવા છે?", "“$1” और उसके $2 रिकॉर्ड (काम और भुगतान) हटाने हैं?"],[/^This cannot be undone\.$/, "આ પાછું નહીં આવે.", "यह वापस नहीं होगा।"],
+[/^Restore (\d+) Khatas and (\d+) entries\?$/, "$1 ખાતા અને $2 એન્ટ્રી પાછી લાવવી છે?", "$1 खाते और $2 एंट्री वापस लाएँ?"],[/^Current data on this device will be replaced\.$/, "આ ફોનનો હાલનો ડેટા બદલાઈ જશે.", "इस फ़ोन का मौजूदा डेटा बदल जाएगा।"],
+[/^Disconnect Google Drive\?$/, "Google Drive નું જોડાણ તોડવું છે?", "Google Drive हटाना है?"],[/^Your data stays on this phone and in your Drive, but will stop syncing\.$/, "ડેટા ફોન અને Drive માં રહેશે, પણ સિંક બંધ થશે.", "डेटा फ़ोन और Drive में रहेगा, पर सिंक बंद होगा।"],
+[/^(Payment|Advance) saved · (.+)$/, (m, a, b) => (a === "Payment" ? "ચુકવણી" : "ઉપાડ") + " સેવ થયો · " + b, (m, a, b) => (a === "Payment" ? "भुगतान" : "उपाड़") + " सेव हुआ · " + b],
+[/^No WhatsApp number saved for (.+)\.$/, "$1 નો WhatsApp નંબર સેવ નથી.", "$1 का WhatsApp नंबर सेव नहीं है।"],[/^You can add it in Khatas → Edit\. Send anyway and choose the chat yourself\?$/, "ખાતા → બદલો માં ઉમેરી શકો. છતાં મોકલી ચેટ જાતે પસંદ કરવી છે?", "खाते → बदलें में जोड़ सकते हैं। फिर भी भेजकर चैट खुद चुनें?"],
+[/^WhatsApp: (.+)$/, "WhatsApp: $1", "WhatsApp: $1"],
+[/^Daily reminder at (.+)$/, "રોજનું રિમાઇન્ડર $1 વાગ્યે", "रोज़ का रिमाइंडर $1 बजे"],[/^Saved to (.+)$/, "$1 માં સેવ થયું", "$1 में सेव हुआ"],[/^Downloaded (.+)$/, "ડાઉનલોડ થયું: $1", "डाउनलोड हुआ: $1"],
+[/^Payments and balance · (.+)$/, "ચુકવણી અને બાકી · $1", "भुगतान और बकाया · $1"],[/^No payments recorded in (.+)\.$/, "$1 માં કોઈ ચુકવણી નથી.", "$1 में कोई भुगतान नहीं।"],
+[/^Includes (.+) unpaid from earlier months\.$/, "અગાઉના મહિનાના $1 બાકી સામેલ છે.", "पिछले महीनों के $1 बकाया शामिल हैं।"],[/^Includes (.+) paid in advance in earlier months\.$/, "અગાઉ $1 વધારે ચૂકવાયા છે.", "पहले $1 ज़्यादा भुगतान हुआ है।"],
+[/^Khata Salary Report · (.+)$/, "ખાતા પગાર રિપોર્ટ · $1", "खाता वेतन रिपोर्ट · $1"],[/^Generated on (.+)$/, "બનાવ્યું $1", "बनाया $1"],[/^Page (\d+) of (\d+)$/, "પાનું $1 / $2", "पेज $1 / $2"],
+[/^(.+) paid extra$/, "$1 વધારે ચૂકવેલ", "$1 ज़्यादा भुगतान"],[/^(.+) due$/, "$1 બાકી", "$1 बकाया"],[/^(\d+) entr(?:y|ies)(.*)$/, "$1 એન્ટ્રી$2", "$1 एंट्री$2"],[/^(\d+) this month$/, "આ મહિને $1", "इस महीने $1"],
+[/^(\d+) days?$/, "$1 દિવસ", "$1 दिन"],[/^No work recorded in (\S+)$/, "$1 માં કોઈ કામ નથી", "$1 में कोई काम नहीं"],
+[/^([▲▼]) (\d+)% salary vs (.+?) · (.+)$/, "$1 $3 કરતાં પગાર $2% · $4", "$1 $3 की तुलना में वेतन $2% · $4"],
+[/^Today · (.+)$/, "આજે · $1", "आज · $1"],[/^(\d+) Khatas?$/, "$1 ખાતા", "$1 खाते"],[/^Closed, paid on (.+)$/, "બંધ, $1 એ ચૂકવાયું", "बंद, $1 को भुगतान"],
+[/^Google Drive not connected: (.+)$/, "Google Drive જોડાયું નહીં: $1", "Google Drive नहीं जुड़ा: $1"],[/^Something went wrong: (.+)$/, "કંઈક ખોટું થયું: $1", "कुछ गलत हुआ: $1"],
+[/^(.+) − (\d+) min break$/, "$1 − $2 મિનિટ બ્રેક", "$1 − $2 मिनट ब्रेक"]
+];
+// Words replaced inside any text (dates, units)
+const PHRASES = [
+["January","જાન્યુઆરી","जनवरी"],["February","ફેબ્રુઆરી","फ़रवरी"],["March","માર્ચ","मार्च"],["April","એપ્રિલ","अप्रैल"],["May","મે","मई"],["June","જૂન","जून"],["July","જુલાઈ","जुलाई"],
+["August","ઑગસ્ટ","अगस्त"],["September","સપ્ટેમ્બર","सितंबर"],["October","ઑક્ટોબર","अक्टूबर"],["November","નવેમ્બર","नवंबर"],["December","ડિસેમ્બર","दिसंबर"],
+["Jan","જાન્યુ","जन"],["Feb","ફેબ્રુ","फ़र"],["Mar","માર્ચ","मार्च"],["Apr","એપ્રિ","अप्रै"],["Jun","જૂન","जून"],["Jul","જુલા","जुला"],["Aug","ઑગ","अग"],["Sep","સપ્ટે","सित"],["Oct","ઑક્ટો","अक्टू"],["Nov","નવે","नवं"],["Dec","ડિસે","दिसं"],
+["Sun","રવિ","रवि"],["Mon","સોમ","सोम"],["Tue","મંગળ","मंगल"],["Wed","બુધ","बुध"],["Thu","ગુરુ","गुरु"],["Fri","શુક્ર","शुक्र"],["Sat","શનિ","शनि"],
+["min break","મિનિટ બ્રેક","मिनट ब्रेक"],["(next day)","(બીજા દિવસે)","(अगले दिन)"],["/hr","/કલાક","/घंटा"]
+];
+const LI = LANG === "gu" ? 1 : LANG === "hi" ? 2 : 0;
+const DMAP = new Map(DICT.map(r => [r[0], r[LI]]));
+const PH_RE = LI ? new RegExp("\\b(" + PHRASES.map(p => p[0].replace(/[()/]/g, "\\$&")).join("|") + ")(?![A-Za-z])", "g") : null;
+const PH_MAP = new Map(PHRASES.map(p => [p[0], p[LI]]));
+function trLine(line){
+  const lead = line.match(/^\s*/)[0], tail = line.match(/\s*$/)[0], core = line.trim();
+  if (!core) return line;
+  let out = DMAP.get(core);
+  if (out === undefined){
+    for (const p of PATTERNS){ if (p[0].test(core)){ out = core.replace(p[0], p[LI]); break; } }
+  }
+  if (out === undefined) out = core;
+  if (PH_RE) out = out.replace(PH_RE, w => PH_MAP.get(w) || w);
+  return lead + out + tail;
+}
+function tr(text){ if (!LI || text == null) return text; return String(text).split("\n").map(trLine).join("\n"); }
+function translateTree(root){
+  if (!LI || !root) return;
+  if (root.nodeType === 3){ const v = tr(root.nodeValue); if (v !== root.nodeValue) root.nodeValue = v; return; }
+  if (root.nodeType !== 1 || root.closest && root.closest("input,textarea,script,style,.no-tr")) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest("script,style,textarea,.no-tr") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const list = []; while (w.nextNode()) list.push(w.currentNode);
+  list.forEach(n => { const v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; });
+  [root, ...root.querySelectorAll("[placeholder],[aria-label],[title]")].forEach(el => {
+    ["placeholder", "aria-label", "title"].forEach(a => { if (el.hasAttribute && el.hasAttribute(a)){ const v = tr(el.getAttribute(a)); if (v !== el.getAttribute(a)) el.setAttribute(a, v); } });
+  });
+}
+if (LI){
+  document.documentElement.lang = LANG;
+  new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(n => translateTree(n)))).observe(document.body, { childList: true, subtree: true });
+  translateTree(document.body);
+}
+
+/* =========================================================
+   GOOGLE DRIVE SYNC (Android app)
+   Local storage stays the main copy and works offline. When the
+   user connects Google Drive, the whole data set is merged with a
+   file in their own Drive folder "Khata Tracker" and kept in sync.
+   Every record carries "u" (last change time) and deletions are
+   remembered, so two phones merge without losing anything.
+   ========================================================= */
+const SYNC_KEY = "khataTracker.sync";
+const DRIVE = "https://www.googleapis.com/drive/v3", DRIVE_UP = "https://www.googleapis.com/upload/drive/v3";
+const DATA_FILE = "Khata Tracker data.json", FOLDER = "Khata Tracker";
+let syncMeta = { connected: false, email: "", folderId: "", fileId: "", lastSync: 0, lastBackupDay: "", error: "", status: "" };
+try { Object.assign(syncMeta, JSON.parse(localStorage.getItem(SYNC_KEY) || "{}")); } catch (e) {}
+function saveSyncMeta(){ try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncMeta)); } catch (e) {} }
+function driveAvailable(){ return !!(window.AndroidBridge && typeof window.AndroidBridge.driveRequest === "function"); }
+
+/* ---------- change stamping (called from save) ---------- */
+let lastSnap = null;
+function snapState(st){
+  const m = new Map(), j = (o) => JSON.stringify(o, (k, v) => k === "u" ? undefined : v);
+  st.khatas.forEach(r => m.set("k:" + r.id, j(r)));
+  st.entries.forEach(r => m.set("e:" + r.id, j(r)));
+  st.payments.forEach(r => m.set("p:" + r.id, j(r)));
+  Object.keys(st.closed).forEach(ym => m.set("c:" + ym, j(st.closed[ym])));
+  m.set("r", JSON.stringify(st.running));
+  return m;
+}
+function stampChanges(){
+  const now = Date.now(), snap = snapState(state);
+  if (!lastSnap){ lastSnap = snap; return; }
+  const touch = (key, rec) => { if (lastSnap.get(key) !== snap.get(key)) rec.u = now; };
+  state.khatas.forEach(r => touch("k:" + r.id, r));
+  state.entries.forEach(r => touch("e:" + r.id, r));
+  state.payments.forEach(r => touch("p:" + r.id, r));
+  Object.keys(state.closed).forEach(ym => touch("c:" + ym, state.closed[ym]));
+  if (lastSnap.get("r") !== snap.get("r")) state.runningU = now;
+  for (const key of lastSnap.keys()) if (key !== "r" && !snap.has(key)) state.deleted[key] = now;
+  for (const key of snap.keys()) if (state.deleted[key]) delete state.deleted[key];
+  lastSnap = snap;
+}
+
+/* ---------- merge two copies of the data ---------- */
+function mergeStates(a, b){
+  const del = { ...a.deleted };
+  Object.keys(b.deleted).forEach(k => { del[k] = Math.max(del[k] || 0, b.deleted[k]); });
+  const pick = (kind, la, lb) => {
+    const m = new Map();
+    la.forEach(r => m.set(r.id, r));
+    lb.forEach(r => { const x = m.get(r.id); if (!x || (r.u || 0) > (x.u || 0)) m.set(r.id, r); });
+    return [...m.values()].filter(r => !(del[kind + ":" + r.id] >= (r.u || 0)));
+  };
+  const closed = {};
+  new Set([...Object.keys(a.closed), ...Object.keys(b.closed)]).forEach(ym => {
+    const x = a.closed[ym], y = b.closed[ym], c = !x ? y : !y ? x : ((y.u || 0) > (x.u || 0) ? y : x);
+    if (!(del["c:" + ym] >= (c.u || 0))) closed[ym] = c;
+  });
+  const useB = (b.runningU || 0) > (a.runningU || 0);
+  const out = {
+    version: 3, khatas: pick("k", a.khatas, b.khatas), entries: pick("e", a.entries, b.entries), payments: pick("p", a.payments, b.payments),
+    closed, deleted: del, running: useB ? b.running : a.running, runningU: Math.max(a.runningU || 0, b.runningU || 0)
+  };
+  // drop deletion marks for records that came back with a newer change
+  ["k", "e", "p"].forEach(kind => (kind === "k" ? out.khatas : kind === "e" ? out.entries : out.payments).forEach(r => { delete out.deleted[kind + ":" + r.id]; }));
+  if (out.running && !out.khatas.some(k => k.id === out.running.khataId)) out.running = null;
+  return out;
+}
+function stableStr(v){
+  if (Array.isArray(v)) return "[" + v.map(stableStr).join(",") + "]";
+  if (v && typeof v === "object") return "{" + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ":" + stableStr(v[k])).join(",") + "}";
+  return JSON.stringify(v ?? null);
+}
+function canon(st){
+  st = normalizeData(JSON.parse(JSON.stringify(st)));   // same fields and defaults on both sides
+  const by = (x, y) => x.id < y.id ? -1 : 1;
+  return stableStr([[...st.khatas].sort(by), [...st.entries].sort(by), [...st.payments].sort(by),
+    Object.keys(st.closed).sort().map(k => [k, st.closed[k]]), Object.keys(st.deleted).sort().map(k => [k, st.deleted[k]]), st.running, st.runningU || 0]);
+}
+
+/* ---------- talking to the Android side ---------- */
+let reqSeq = 0; const pending = new Map();
+function driveCall(method, url, opts = {}){
+  return new Promise((resolve, reject) => {
+    const id = "r" + (++reqSeq);
+    const timer = setTimeout(() => { pending.delete(id); reject(new Error("No reply from Google Drive")); }, 60000);
+    pending.set(id, (res) => { clearTimeout(timer); resolve(res); });
+    const headers = Object.assign({}, opts.headers || {});
+    let body = opts.body ?? "";
+    if (opts.json !== undefined){ body = JSON.stringify(opts.json); headers["Content-Type"] = "application/json; charset=UTF-8"; }
+    if (opts.b64) window.AndroidBridge.driveRequestB64(id, method, url, JSON.stringify(headers), body);
+    else window.AndroidBridge.driveRequest(id, method, url, JSON.stringify(headers), body);
+  }).then(res => {
+    if (res.status === 401) { syncMeta.status = "reconnect"; throw new Error("Google Drive needs to be connected again"); }
+    if (res.status === 0) throw new Error(res.body || "No internet connection");
+    return { status: res.status, ok: res.status >= 200 && res.status < 300, text: res.body || "", json(){ return JSON.parse(this.text || "{}"); } };
+  });
+}
+window.onDriveEvent = function(b64){
+  let ev;
+  try { ev = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0)))); } catch (e) { return; }
+  if (ev.type === "response"){ const f = pending.get(ev.id); if (f){ pending.delete(ev.id); f(ev); } }
+  else if (ev.type === "connected"){
+    syncMeta.connected = true; syncMeta.error = ""; syncMeta.status = ""; saveSyncMeta();
+    toast("Google Drive connected. Syncing…"); renderSyncStatus(); syncNow(true);
+  }
+  else if (ev.type === "connect_error"){ syncMeta.error = ev.message || "Could not connect"; saveSyncMeta(); renderSyncStatus(); toast("Google Drive not connected: " + syncMeta.error); }
+  else if (ev.type === "online" || ev.type === "resume"){
+    if (ev.type === "resume"){ if (!modalStack.length) render(); if (pinInfo && hiddenAt && Date.now() - hiddenAt > 60000) showLock(); }
+    syncSoon(1500);
+  }
+  else if (ev.type === "pause"){ hiddenAt = Date.now(); syncNow(); }
+};
+
+/* ---------- Drive file helpers (files live in the user's own Drive) ---------- */
+const q = (s) => encodeURIComponent(s);
+const qs = (s) => String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+async function findFiles(query, extra = ""){
+  const r = await driveCall("GET", `${DRIVE}/files?q=${q(query)}&spaces=drive&pageSize=200&fields=${q("files(id,name,modifiedTime)")}${extra}`);
+  if (!r.ok) throw new Error("Drive search failed (" + r.status + ")");
+  return r.json().files || [];
+}
+async function ensureFolder(){
+  if (syncMeta.folderId){
+    const r = await driveCall("GET", `${DRIVE}/files/${syncMeta.folderId}?fields=id,trashed`);
+    if (r.ok && !r.json().trashed) return syncMeta.folderId;
+    syncMeta.folderId = ""; syncMeta.fileId = "";
+  }
+  const found = await findFiles(`name = '${FOLDER}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`);
+  if (found.length){ syncMeta.folderId = found[0].id; return syncMeta.folderId; }
+  const r = await driveCall("POST", `${DRIVE}/files?fields=id`, { json: { name: FOLDER, mimeType: "application/vnd.google-apps.folder" } });
+  if (!r.ok) throw new Error("Could not create the Drive folder (" + r.status + ")");
+  syncMeta.folderId = r.json().id; return syncMeta.folderId;
+}
+async function createFile(folderId, name, mime, content){
+  const b = "khata" + Date.now().toString(36);
+  const body = `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name, parents: [folderId], mimeType: mime })}\r\n--${b}\r\nContent-Type: ${mime}\r\n\r\n${content}\r\n--${b}--`;
+  const r = await driveCall("POST", `${DRIVE_UP}/files?uploadType=multipart&fields=id`, { headers: { "Content-Type": `multipart/related; boundary=${b}` }, body });
+  if (!r.ok) throw new Error("Upload failed (" + r.status + ")");
+  return r.json().id;
+}
+async function updateFile(id, mime, content){
+  const r = await driveCall("PATCH", `${DRIVE_UP}/files/${id}?uploadType=media&fields=id`, { headers: { "Content-Type": mime }, body: content });
+  if (r.status === 404) return false;
+  if (!r.ok) throw new Error("Upload failed (" + r.status + ")");
+  return true;
+}
+/* Binary upload (PDF): the multipart body is sent as base64 and decoded on the Android side */
+function bytesB64(u8){ let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+function multipartBytes(b, meta, mime, bytes){
+  const enc = new TextEncoder();
+  const head = enc.encode(`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: ${mime}\r\n\r\n`), tail = enc.encode(`\r\n--${b}--`);
+  const out = new Uint8Array(head.length + bytes.length + tail.length); out.set(head, 0); out.set(bytes, head.length); out.set(tail, head.length + bytes.length); return out;
+}
+function driveCallBytes(method, url, contentType, u8){
+  return driveCall(method, url, { headers: { "Content-Type": contentType }, body: bytesB64(u8), b64: true });
+}
+async function putFileBinary(folderId, name, mime, bytes){
+  const b = "khata" + Date.now().toString(36);
+  const f = await findFiles(`name = '${qs(name)}' and '${folderId}' in parents and trashed = false`);
+  if (f.length){
+    const r = await driveCallBytes("PATCH", `${DRIVE_UP}/files/${f[0].id}?uploadType=multipart&fields=id`, `multipart/related; boundary=${b}`, multipartBytes(b, {}, mime, bytes));
+    if (r.ok) return f[0].id;
+  }
+  const r = await driveCallBytes("POST", `${DRIVE_UP}/files?uploadType=multipart&fields=id`, `multipart/related; boundary=${b}`, multipartBytes(b, { name, parents: [folderId], mimeType: mime }, mime, bytes));
+  if (!r.ok) throw new Error("Upload failed (" + r.status + ")");
+  return r.json().id;
+}
+async function putFile(folderId, name, mime, content){
+  const f = await findFiles(`name = '${qs(name)}' and '${folderId}' in parents and trashed = false`);
+  if (f.length && await updateFile(f[0].id, mime, content)) return f[0].id;
+  return createFile(folderId, name, mime, content);
+}
+
+/* ---------- the sync itself ---------- */
+let syncing = false, syncAgain = false, syncTimer = null;
+function syncSoon(ms = 3000){ if (!syncMeta.connected || !driveAvailable()) return; clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(), ms); }
+function isOnline(){ try { return window.AndroidBridge.isOnline ? !!window.AndroidBridge.isOnline() : navigator.onLine; } catch (e) { return navigator.onLine; } }
+async function syncNow(manual){
+  if (!syncMeta.connected || !driveAvailable()) return;
+  if (syncing){ syncAgain = true; return; }
+  if (!isOnline()){ syncMeta.status = "offline"; renderSyncStatus(); if (manual) toast("No internet. Your data is safe on this phone and will sync later."); return; }
+  syncing = true; syncMeta.status = "syncing"; renderSyncStatus();
+  try {
+    if (!syncMeta.email){
+      const me = await driveCall("GET", `${DRIVE}/about?fields=${q("user(emailAddress)")}`);
+      if (me.ok) syncMeta.email = (me.json().user || {}).emailAddress || "";
+    }
+    const folderId = await ensureFolder();
+    let fileId = syncMeta.fileId, remote = null;
+    if (!fileId){ const f = await findFiles(`name = '${DATA_FILE}' and '${folderId}' in parents and trashed = false`); fileId = f.length ? f[0].id : ""; }
+    if (fileId){
+      const r = await driveCall("GET", `${DRIVE}/files/${fileId}?alt=media`);
+      if (r.status === 404) fileId = "";
+      else if (!r.ok) throw new Error("Download failed (" + r.status + ")");
+      else { try { remote = normalizeData(JSON.parse(r.text)); } catch (e) { throw new Error("The Drive copy could not be read"); } }
+    }
+    const before = canon(state), entriesBefore = state.entries.length;
+    const merged = remote ? mergeStates(state, remote) : state;
+    const mergedC = canon(merged);
+    if (mergedC !== before){
+      state = merged;
+      try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+      lastSnap = snapState(state);
+      if (!modalStack.length) render();
+      const added = state.entries.length - entriesBefore;
+      if (added > 0){ toast(`Restored ${added} entr${added === 1 ? "y" : "ies"} from Google Drive`, null, 5000); manual = false; }
+    }
+    const changedRemote = !remote || canon(remote) !== mergedC;
+    if (changedRemote){
+      const text = JSON.stringify({ app: "KhataTracker", syncedAt: new Date().toISOString(), ...state });
+      if (!(fileId && await updateFile(fileId, "application/json", text))) fileId = await createFile(folderId, DATA_FILE, "application/json", text);
+    }
+    syncMeta.fileId = fileId;
+    const today = todayStr();
+    if (syncMeta.lastBackupDay !== today){
+      await createFile(folderId, `Backup ${today}.json`, "application/json", JSON.stringify({ app: "KhataTracker", exportedAt: new Date().toISOString(), ...state }));
+      syncMeta.lastBackupDay = today;
+      const old = (await findFiles(`name contains 'Backup ' and '${folderId}' in parents and trashed = false`)).sort((x, y) => x.name < y.name ? 1 : -1).slice(30);
+      for (const f of old) await driveCall("DELETE", `${DRIVE}/files/${f.id}`);
+    }
+    if (changedRemote || mergedC !== before || !syncMeta.lastSync){
+      const d = new Date(), months = [[d.getFullYear(), d.getMonth() + 1]];
+      const p = new Date(d.getFullYear(), d.getMonth() - 1, 1); months.push([p.getFullYear(), p.getMonth() + 1]);
+      for (const [y, m] of months){
+        const out = makeAllPdf(y, m);
+        if (out) await putFileBinary(folderId, `Salary Report ${MONTHS_EN[m - 1]} ${y}.pdf`, "application/pdf", new Uint8Array(await out.blob.arrayBuffer()));
+      }
+    }
+    syncMeta.lastSync = Date.now(); syncMeta.error = ""; syncMeta.status = "";
+    if (manual) toast("Synced with Google Drive ✓");
+  } catch (err){
+    syncMeta.error = err.message || String(err);
+    if (syncMeta.status !== "reconnect") syncMeta.status = isOnline() ? "error" : "offline";
+    if (manual) toast(syncMeta.error);
+  } finally {
+    syncing = false; saveSyncMeta(); renderSyncStatus();
+    if (syncAgain){ syncAgain = false; syncSoon(800); }
+  }
+}
+function connectDrive(){
+  if (!driveAvailable()){ toast("Google Drive sync works in the Android app"); return; }
+  syncMeta.error = ""; window.AndroidBridge.driveConnect();
+}
+async function disconnectDrive(){
+  if (!(await confirmBox("Disconnect Google Drive?\nYour data stays on this phone and in your Drive, but will stop syncing.", "Disconnect", true))) return;
+  try { window.AndroidBridge.driveDisconnect(); } catch (e) {}
+  syncMeta = { connected: false, email: "", folderId: "", fileId: "", lastSync: 0, lastBackupDay: "", error: "", status: "" };
+  saveSyncMeta(); renderSyncStatus(); toast("Google Drive disconnected");
+}
+function syncLine(){
+  if (!driveAvailable()) return "";
+  if (!syncMeta.connected) return "Google Drive: not connected";
+  if (syncMeta.status === "syncing") return "Google Drive: syncing…";
+  if (syncMeta.status === "reconnect") return "Google Drive: tap Settings to connect again";
+  if (syncMeta.status === "offline") return "Google Drive: waiting for internet";
+  if (syncMeta.status === "error") return "Google Drive: sync problem, will retry";
+  if (!syncMeta.lastSync) return "Google Drive: connected";
+  const mins = Math.floor((Date.now() - syncMeta.lastSync) / 60000);
+  return "Google Drive: synced " + (mins < 1 ? "just now" : mins < 60 ? `${mins} min ago` : fmt12(timeOf(syncMeta.lastSync)) + (dateOf(syncMeta.lastSync) === todayStr() ? "" : ", " + fmtDate(dateOf(syncMeta.lastSync))));
+}
+function renderSyncStatus(){
+  const el = document.getElementById("syncLine"); if (el){ el.textContent = syncLine(); el.classList.toggle("hidden", !syncLine()); el.classList.toggle("warn", !!syncMeta.connected && /again|problem/.test(syncLine())); }
+  const box = document.getElementById("stDrive"); if (box) box.innerHTML = driveCardHtml();
+}
+
+/* =========================================================
+   SETTINGS SHEET
+   ========================================================= */
+function driveCardHtml(){
+  if (!driveAvailable()) return `<b>Google Drive backup</b><p class="muted small" style="margin:6px 0 0">Automatic Google Drive sync works in the Khata Tracker Android app. In the browser, use “Save backup file” below.</p>`;
+  if (!syncMeta.connected) return `<b>Google Drive backup</b>
+    <p class="muted small" style="margin:6px 0 12px">Connect your own Google account. All your data is copied to a “Khata Tracker” folder in your Google Drive and kept in sync automatically, so you can get it back on a new phone.</p>
+    <button class="btn btn-primary btn-block" onclick="connectDrive()">Connect Google Drive</button>
+    ${syncMeta.error ? `<p class="small" style="color:var(--danger);margin:10px 0 0">${esc(syncMeta.error)}</p>` : ""}`;
+  return `<div class="row" style="align-items:flex-start"><div class="grow"><b>Google Drive backup</b>
+      <div class="muted small" style="margin-top:2px">${esc(syncMeta.email || "Connected")}</div></div><span class="pill-ok">On</span></div>
+    <p class="small" style="margin:10px 0 4px;font-weight:600">${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(syncLine().replace("Google Drive: ", "")))}</p>
+    ${syncMeta.error && syncMeta.status ? `<p class="small" style="color:var(--danger);margin:0 0 6px">${esc(syncMeta.error)}</p>` : ""}
+    <p class="muted small" style="margin:0 0 12px">Saved in your Drive folder “Khata Tracker”: the app data, a daily backup (last 30 days) and a PDF salary report for this month and last month.</p>
+    <div class="btn-row">${syncMeta.status === "reconnect" ? `<button class="btn btn-primary" onclick="connectDrive()">Connect again</button>` : `<button class="btn btn-primary" onclick="syncNow(true)">Sync now</button>`}<button class="btn btn-soft" onclick="disconnectDrive()">Disconnect</button></div>`;
+}
+function settingsHtml(){
+  const lang = currentLang();
+  return `<h2>Settings</h2><div class="sheet-sub">Language, reminders, lock and backup</div>
+    <div class="card"><b>Language</b><div class="seg3" style="margin:10px 0 0">${[["en","English"],["gu","ગુજરાતી"],["hi","हिन्दी"]].map(([c, n]) => `<button class="${c === lang ? "on" : ""}" onclick="setLang('${c}')">${n}</button>`).join("")}</div></div>
+    <div class="card" id="stDrive">${driveCardHtml()}</div>
+    <div class="card"><div class="row"><div class="grow"><b>Daily reminder</b><div class="muted small">${reminderAvailable() ? "A phone notification if no work is entered that day" : "Works in the Khata Tracker Android app"}</div></div>
+      ${reminderAvailable() ? `<button class="switch ${reminder.on ? "on" : ""}" aria-label="Daily reminder" onclick="setReminder(${!reminder.on}, document.getElementById('remTime').value)"><i></i></button>` : ""}</div>
+      ${reminderAvailable() ? `<label class="field" style="margin:12px 0 0"><span>Reminder time</span><input type="time" id="remTime" value="${reminder.time}" onchange="if(reminder.on) setReminder(true, this.value); else { reminder.time = this.value; localStorage.setItem(REM_KEY, JSON.stringify(reminder)); }"></label>` : ""}</div>
+    <div class="card"><div class="row"><div class="grow"><b>App PIN lock</b><div class="muted small">${pinInfo ? "On · asked when the app opens" : "Ask for a 4-digit PIN when the app opens"}</div></div>
+      <button class="btn btn-soft btn-sm" onclick="openPinSetup()">${pinInfo ? "Change" : "Set PIN"}</button></div></div>
+    <div class="card"><b>Backup file</b><p class="muted small" style="margin:6px 0 12px">Save all data as one file, or restore from a file saved earlier.</p>
+      <div class="btn-row"><button class="btn btn-soft" onclick="document.getElementById('backupBtn').click()">Save backup file</button><button class="btn btn-soft" onclick="closeModal();document.getElementById('restoreBtn').click()">Restore</button></div></div>
+    <button class="btn btn-ghost btn-block" onclick="closeModal()">Close</button>`;
+}
+function openSettings(){ const sh = openModal(settingsHtml()); sh.classList.add("settings-sheet"); }
+function refreshSettings(){ const sh = document.querySelector(".settings-sheet"); if (sh) sh.innerHTML = '<div class="grab"></div>' + settingsHtml(); }
 
 /* Expose for inline handlers */
-Object.assign(window, { openEntryForm, openKhataForm, downloadKhataPdf, downloadAllPdf });
+Object.assign(window, { sendWhatsApp, pickDay, addForDay, setRecMode, copyYesterday, openPinSetup, setReminder, openEntryForm, openKhataForm, downloadKhataPdf, downloadAllPdf, stopTimer, openPayments, openSettings, connectDrive, disconnectDrive, syncNow });
 
 load();
+lastSnap = snapState(state);
+if (pinInfo) showLock();
+pushReminderState();
 render();
+renderSyncStatus();
+syncSoon(1200);
+setInterval(() => { renderSyncStatus(); syncSoon(100); }, 5 * 60000);
 </script>
 </body>
 </html>

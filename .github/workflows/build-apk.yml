@@ -29,7 +29,7 @@ jobs:
         run: |
           set -e
           P=android
-          mkdir -p $P/app/src/main/java/com/khatatracker/app $P/app/src/main/assets $P/app/src/main/res/values $P/app/src/main/res/mipmap-anydpi $P/app/src/main/res/drawable
+          mkdir -p $P/app/src/main/java/com/khatatracker/app $P/app/src/main/assets $P/app/src/main/res/values $P/app/src/main/res/mipmap-anydpi $P/app/src/main/res/drawable $P/app/src/main/res/xml
           # Find the app's HTML file anywhere in the repo (any name ending in .html)
           HTML=$(find . -type f -iname "*.html" -not -path "./android/*" -not -path "./.git/*" | head -n 1)
           if [ -z "$HTML" ]; then
@@ -53,7 +53,7 @@ jobs:
 
           cat > $P/gradle.properties <<'EOF'
           org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
-          android.useAndroidX=false
+          android.useAndroidX=true
           EOF
 
           cat > $P/app/build.gradle <<'EOF'
@@ -65,8 +65,8 @@ jobs:
                   applicationId 'com.khatatracker.app'
                   minSdk 26
                   targetSdk 34
-                  versionCode 1
-                  versionName '1.0'
+                  versionCode 5
+                  versionName '5.0'
               }
               signingConfigs {
                   release {
@@ -87,11 +87,23 @@ jobs:
                   targetCompatibility JavaVersion.VERSION_1_8
               }
           }
+          dependencies {
+              // Google sign-in for Drive access (Google Play services)
+              implementation 'com.google.android.gms:play-services-auth:21.2.0'
+          }
           EOF
 
           cat > $P/app/src/main/AndroidManifest.xml <<'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+              <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+              <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+              <queries>
+                  <package android:name="com.whatsapp" />
+                  <package android:name="com.whatsapp.w4b" />
+              </queries>
               <application android:allowBackup="true" android:icon="@mipmap/ic_launcher"
                   android:label="Khata Tracker" android:theme="@style/AppTheme">
                   <activity android:name=".MainActivity" android:exported="true"
@@ -102,6 +114,16 @@ jobs:
                           <category android:name="android.intent.category.LAUNCHER" />
                       </intent-filter>
                   </activity>
+                  <provider android:name="androidx.core.content.FileProvider" android:authorities="com.khatatracker.app.files"
+                      android:exported="false" android:grantUriPermissions="true">
+                      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+                  </provider>
+                  <receiver android:name=".ReminderReceiver" android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.BOOT_COMPLETED" />
+                          <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                      </intent-filter>
+                  </receiver>
               </application>
           </manifest>
           EOF
@@ -128,6 +150,20 @@ jobs:
           </adaptive-icon>
           EOF
 
+          cat > $P/app/src/main/res/xml/file_paths.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <paths>
+              <external-files-path name="downloads" path="." />
+          </paths>
+          EOF
+
+          cat > $P/app/src/main/res/drawable/ic_stat_khata.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#FFFFFFFF" android:pathData="M6,4h3v7l6.2,-7h3.8l-6.6,7.3l6.9,8.7h-3.8l-5,-6.5l-1.5,1.6v4.9h-3z" />
+          </vector>
+          EOF
+
           cat > $P/app/src/main/res/drawable/ic_launcher_fg.xml <<'EOF'
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
@@ -147,8 +183,14 @@ jobs:
           import android.app.Activity;
           import android.content.ContentResolver;
           import android.content.ContentValues;
+          import android.content.Context;
           import android.content.Intent;
+          import android.content.IntentSender;
+          import android.content.pm.PackageManager;
           import android.graphics.Color;
+          import android.net.ConnectivityManager;
+          import android.net.Network;
+          import android.net.NetworkCapabilities;
           import android.net.Uri;
           import android.os.Build;
           import android.os.Bundle;
@@ -160,31 +202,56 @@ jobs:
           import android.webkit.JavascriptInterface;
           import android.webkit.ValueCallback;
           import android.webkit.WebChromeClient;
+          import android.webkit.WebResourceRequest;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
-          import android.webkit.WebResourceRequest;
           import android.widget.Toast;
+
+          import com.google.android.gms.auth.api.identity.AuthorizationRequest;
+          import com.google.android.gms.auth.api.identity.AuthorizationResult;
+          import com.google.android.gms.auth.api.identity.Identity;
+          import com.google.android.gms.common.api.ApiException;
+          import com.google.android.gms.common.api.Scope;
 
           import org.json.JSONObject;
 
+          import java.io.ByteArrayOutputStream;
           import java.io.File;
           import java.io.FileOutputStream;
+          import java.io.InputStream;
           import java.io.OutputStream;
+          import java.net.HttpURLConnection;
+          import java.net.URL;
+          import java.net.URLEncoder;
+          import java.nio.charset.StandardCharsets;
+          import java.util.Collections;
+          import java.util.Iterator;
+          import java.util.concurrent.CountDownLatch;
+          import java.util.concurrent.ExecutorService;
+          import java.util.concurrent.Executors;
+          import java.util.concurrent.TimeUnit;
 
           /**
            * Khata Tracker – wraps the offline index.html (in assets) in a WebView.
-           * All data is stored in the WebView's localStorage on the phone and stays
-           * saved after closing the app (it is only removed if the app is uninstalled
-           * or its data is cleared from Android Settings).
+           * Data lives in the WebView's localStorage on the phone. Optionally the user
+           * connects their own Google Drive; the page then syncs through driveRequest().
+           * The app asks only for the "drive.file" permission: it can see and change
+           * only the files it created itself, never the rest of the user's Drive.
            */
           public class MainActivity extends Activity {
 
               private static final int FILE_CHOOSER_REQUEST = 1001;
+              private static final int DRIVE_AUTH_REQUEST = 1002;
               private static final String SUB_FOLDER = "KhataTracker";
+              private static final String DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file";
 
               private WebView webView;
               private ValueCallback<Uri[]> filePathCallback;
+              private final ExecutorService io = Executors.newFixedThreadPool(2);
+              private volatile String accessToken;
+              private volatile long tokenTime;
+              private ConnectivityManager.NetworkCallback netCallback;
 
               @Override
               protected void onCreate(Bundle savedInstanceState) {
@@ -204,8 +271,7 @@ jobs:
                   s.setDatabaseEnabled(true);
                   s.setAllowFileAccess(true);
                   s.setAllowContentAccess(true);
-                  s.setTextZoom(100);                    // keep layout stable even with large system font
-                  s.setMediaPlaybackRequiresUserGesture(true);
+                  s.setTextZoom(100);
 
                   webView.addJavascriptInterface(new Bridge(), "AndroidBridge");
 
@@ -220,7 +286,6 @@ jobs:
                   });
 
                   webView.setWebChromeClient(new WebChromeClient() {
-                      // Needed for "Restore from Backup" (choose a .json file)
                       @Override
                       public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
                           if (filePathCallback != null) filePathCallback.onReceiveValue(null);
@@ -244,6 +309,38 @@ jobs:
                   } else {
                       webView.loadUrl("file:///android_asset/index.html");
                   }
+
+                  try { ReminderReceiver.schedule(this); } catch (Exception ignored) { }
+
+                  // Tell the page when the internet comes back, so waiting changes upload.
+                  try {
+                      ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+                      netCallback = new ConnectivityManager.NetworkCallback() {
+                          @Override public void onAvailable(Network network) { sendEvent(event("online")); }
+                      };
+                      cm.registerDefaultNetworkCallback(netCallback);
+                  } catch (Exception ignored) { }
+              }
+
+              @Override
+              protected void onResume() {
+                  super.onResume();
+                  if (webView != null) sendEvent(event("resume"));
+              }
+
+              @Override
+              protected void onPause() {
+                  if (webView != null) sendEvent(event("pause"));
+                  super.onPause();
+              }
+
+              @Override
+              protected void onDestroy() {
+                  try {
+                      ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+                      if (netCallback != null) cm.unregisterNetworkCallback(netCallback);
+                  } catch (Exception ignored) { }
+                  super.onDestroy();
               }
 
               @Override
@@ -251,11 +348,18 @@ jobs:
                   super.onActivityResult(requestCode, resultCode, data);
                   if (requestCode == FILE_CHOOSER_REQUEST && filePathCallback != null) {
                       Uri[] result = null;
-                      if (resultCode == RESULT_OK && data != null && data.getData() != null) {
-                          result = new Uri[]{data.getData()};
-                      }
+                      if (resultCode == RESULT_OK && data != null && data.getData() != null) result = new Uri[]{data.getData()};
                       filePathCallback.onReceiveValue(result);
                       filePathCallback = null;
+                  } else if (requestCode == DRIVE_AUTH_REQUEST) {
+                      if (resultCode != RESULT_OK) { sendEvent(error("connect_error", "Connection was cancelled")); return; }
+                      try {
+                          AuthorizationResult r = Identity.getAuthorizationClient(this).getAuthorizationResultFromIntent(data);
+                          setToken(r.getAccessToken());
+                          sendEvent(event("connected"));
+                      } catch (ApiException e) {
+                          sendEvent(error("connect_error", "Google sign-in failed (" + e.getStatusCode() + ")"));
+                      }
                   }
               }
 
@@ -274,10 +378,172 @@ jobs:
                           });
               }
 
+              // ---------------------------------------------------------------- Google Drive
+
+              private AuthorizationRequest authRequest() {
+                  return AuthorizationRequest.builder()
+                          .setRequestedScopes(Collections.singletonList(new Scope(DRIVE_SCOPE)))
+                          .build();
+              }
+
+              private void setToken(String token) {
+                  accessToken = token;
+                  tokenTime = System.currentTimeMillis();
+              }
+
+              /** Shows Google's own account picker and permission screen. */
+              private void connectInteractive() {
+                  Identity.getAuthorizationClient(this).authorize(authRequest())
+                          .addOnSuccessListener(result -> {
+                              if (result.hasResolution() && result.getPendingIntent() != null) {
+                                  try {
+                                      startIntentSenderForResult(result.getPendingIntent().getIntentSender(), DRIVE_AUTH_REQUEST, null, 0, 0, 0);
+                                  } catch (IntentSender.SendIntentException e) {
+                                      sendEvent(error("connect_error", "Could not open Google sign-in"));
+                                  }
+                              } else {
+                                  setToken(result.getAccessToken());
+                                  sendEvent(event("connected"));
+                              }
+                          })
+                          .addOnFailureListener(e -> sendEvent(error("connect_error", String.valueOf(e.getMessage()))));
+              }
+
+              /** Gets a valid token without showing anything (null if the user must connect again). */
+              private String getToken(boolean forceNew) {
+                  if (!forceNew && accessToken != null && System.currentTimeMillis() - tokenTime < 45L * 60 * 1000) return accessToken;
+                  final CountDownLatch latch = new CountDownLatch(1);
+                  final String[] out = new String[1];
+                  runOnUiThread(() -> Identity.getAuthorizationClient(this).authorize(authRequest())
+                          .addOnSuccessListener(result -> {
+                              if (!result.hasResolution()) out[0] = result.getAccessToken();
+                              latch.countDown();
+                          })
+                          .addOnFailureListener(e -> latch.countDown()));
+                  try { latch.await(30, TimeUnit.SECONDS); } catch (InterruptedException ignored) { }
+                  if (out[0] != null) setToken(out[0]); else accessToken = null;
+                  return out[0];
+              }
+
+              private static final class HttpResult { int status; String text; }
+
+              private HttpResult http(String method, String url, String headersJson, String body, String token) throws Exception {
+                  return http(method, url, headersJson, body == null ? null : body.getBytes(StandardCharsets.UTF_8), token);
+              }
+
+              private HttpResult http(String method, String url, String headersJson, byte[] bytes, String token) throws Exception {
+                  HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                  c.setConnectTimeout(20000);
+                  c.setReadTimeout(60000);
+                  String m = method == null ? "GET" : method.toUpperCase();
+                  if ("PATCH".equals(m)) { c.setRequestMethod("POST"); c.setRequestProperty("X-HTTP-Method-Override", "PATCH"); }
+                  else c.setRequestMethod(m);
+                  if (token != null) c.setRequestProperty("Authorization", "Bearer " + token);
+                  if (headersJson != null && headersJson.length() > 0) {
+                      JSONObject h = new JSONObject(headersJson);
+                      Iterator<String> keys = h.keys();
+                      while (keys.hasNext()) { String k = keys.next(); c.setRequestProperty(k, h.getString(k)); }
+                  }
+                  boolean hasBody = bytes != null && bytes.length > 0 && !"GET".equals(m) && !"DELETE".equals(m);
+                  if (hasBody) {
+                      c.setDoOutput(true);
+                      c.setFixedLengthStreamingMode(bytes.length);
+                      OutputStream os = c.getOutputStream();
+                      os.write(bytes);
+                      os.close();
+                  }
+                  HttpResult r = new HttpResult();
+                  r.status = c.getResponseCode();
+                  InputStream in = r.status >= 400 ? c.getErrorStream() : c.getInputStream();
+                  r.text = in == null ? "" : readAll(in);
+                  c.disconnect();
+                  return r;
+              }
+
+              private static String readAll(InputStream in) throws Exception {
+                  ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                  byte[] buf = new byte[8192];
+                  int n;
+                  while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
+                  in.close();
+                  return new String(bos.toByteArray(), StandardCharsets.UTF_8);
+              }
+
+              private boolean online() {
+                  try {
+                      ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+                      NetworkCapabilities nc = cm.getNetworkCapabilities(cm.getActiveNetwork());
+                      return nc != null && nc.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+                  } catch (Exception e) {
+                      return true;
+                  }
+              }
+
+              private static JSONObject event(String type) {
+                  JSONObject o = new JSONObject();
+                  try { o.put("type", type); } catch (Exception ignored) { }
+                  return o;
+              }
+
+              private static JSONObject error(String type, String message) {
+                  JSONObject o = event(type);
+                  try { o.put("message", message); } catch (Exception ignored) { }
+                  return o;
+              }
+
+              /** Sends an event to the page as base64 JSON (safe for any text). */
+              private void sendEvent(JSONObject ev) {
+                  final String b64 = Base64.encodeToString(ev.toString().getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
+                  if (webView == null) return;
+                  webView.post(() -> webView.evaluateJavascript("window.onDriveEvent && window.onDriveEvent('" + b64 + "')", null));
+              }
+
+              // ---------------------------------------------------------------- Bridge
+
               /** Methods callable from JavaScript as window.AndroidBridge.* */
               private class Bridge {
 
-                  /** Saves a file (PDF / CSV / backup) into Downloads/KhataTracker. Returns JSON. */
+                  /** Saves the PDF, then opens WhatsApp on the owner's chat with the PDF attached. Returns JSON. */
+                  @JavascriptInterface
+                  public String shareWhatsApp(String fileName, String mimeType, String base64Data, String phone, String text) {
+                      JSONObject res = new JSONObject();
+                      try {
+                          JSONObject saved = new JSONObject(saveFile(fileName, mimeType, base64Data));
+                          if (!saved.optBoolean("ok")) return saved.toString();
+                          String uriStr = saved.optString("uri");
+                          // Android 10+: a Downloads entry; Android 8–9: the app's own folder, shared through a FileProvider
+                          Uri uri = uriStr.isEmpty()
+                                  ? androidx.core.content.FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", new File(saved.optString("location")))
+                                  : Uri.parse(uriStr);
+                          String mode = "chooser";
+                          for (String pkg : new String[]{"com.whatsapp", "com.whatsapp.w4b"}) {
+                              Intent send = new Intent(Intent.ACTION_SEND);
+                              send.setType(mimeType);
+                              send.setPackage(pkg);
+                              send.putExtra(Intent.EXTRA_STREAM, uri);
+                              send.putExtra(Intent.EXTRA_TEXT, text);
+                              // Opens the chat with this number directly (WhatsApp extra; if ignored, WhatsApp asks for the chat).
+                              if (phone != null && !phone.isEmpty()) send.putExtra("jid", phone + "@s.whatsapp.net");
+                              send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                              try { startActivity(send); mode = pkg; break; } catch (android.content.ActivityNotFoundException ignored) { }
+                          }
+                          if ("chooser".equals(mode)) {
+                              Intent send = new Intent(Intent.ACTION_SEND);
+                              send.setType(mimeType);
+                              send.putExtra(Intent.EXTRA_STREAM, uri);
+                              send.putExtra(Intent.EXTRA_TEXT, text);
+                              send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                              startActivity(Intent.createChooser(send, "Send report"));
+                          }
+                          res.put("ok", true);
+                          res.put("mode", mode);
+                      } catch (Exception e) {
+                          try { res.put("ok", false); res.put("error", String.valueOf(e.getMessage())); } catch (Exception ignored) { }
+                      }
+                      return res.toString();
+                  }
+
+                  /** Saves a file (PDF / backup) into Downloads/KhataTracker. Returns JSON. */
                   @JavascriptInterface
                   public String saveFile(String fileName, String mimeType, String base64Data) {
                       JSONObject res = new JSONObject();
@@ -286,7 +552,6 @@ jobs:
                           String safeName = fileName.replaceAll("[\\\\/:*?\"<>|]", "_");
                           Uri savedUri = null;
                           String location;
-
                           if (Build.VERSION.SDK_INT >= 29) {
                               ContentResolver cr = getContentResolver();
                               ContentValues v = new ContentValues();
@@ -306,7 +571,6 @@ jobs:
                               savedUri = uri;
                               location = "Downloads/" + SUB_FOLDER;
                           } else {
-                              // Android 9 and older: app's own Downloads folder (no permission needed)
                               File dir = new File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), SUB_FOLDER);
                               if (!dir.exists() && !dir.mkdirs()) throw new Exception("Cannot create folder");
                               File f = new File(dir, safeName);
@@ -339,6 +603,165 @@ jobs:
                           }
                       });
                   }
+
+                  /** Starts "Connect Google Drive": account picker and permission screen. */
+                  @JavascriptInterface
+                  public void driveConnect() {
+                      runOnUiThread(MainActivity.this::connectInteractive);
+                  }
+
+                  /** Stops access: the token is revoked with Google. Data stays on the phone and in Drive. */
+                  @JavascriptInterface
+                  public void driveDisconnect() {
+                      final String token = accessToken;
+                      accessToken = null;
+                      if (token == null) return;
+                      io.execute(() -> {
+                          try { http("POST", "https://oauth2.googleapis.com/revoke?token=" + URLEncoder.encode(token, "UTF-8"), "{\"Content-Type\":\"application/x-www-form-urlencoded\"}", "", null); }
+                          catch (Exception ignored) { }
+                      });
+                  }
+
+                  /** One Google Drive API call; the answer comes back as a "response" event with the same id. */
+                  @JavascriptInterface
+                  public void driveRequest(final String id, final String method, final String url, final String headersJson, final String body) {
+                      runDrive(id, method, url, headersJson, body == null ? null : body.getBytes(StandardCharsets.UTF_8));
+                  }
+
+                  /** Same, for binary uploads (PDF): the body arrives as base64. */
+                  @JavascriptInterface
+                  public void driveRequestB64(final String id, final String method, final String url, final String headersJson, final String bodyB64) {
+                      byte[] bytes;
+                      try { bytes = Base64.decode(bodyB64, Base64.DEFAULT); } catch (Exception e) { bytes = new byte[0]; }
+                      runDrive(id, method, url, headersJson, bytes);
+                  }
+
+                  private void runDrive(final String id, final String method, final String url, final String headersJson, final byte[] body) {
+                      io.execute(() -> {
+                          int status;
+                          String text;
+                          try {
+                              if (!url.startsWith("https://www.googleapis.com/")) throw new Exception("Blocked address");
+                              String token = getToken(false);
+                              if (token == null) { status = 401; text = "auth_required"; }
+                              else {
+                                  HttpResult r = http(method, url, headersJson, body, token);
+                                  if (r.status == 401) {
+                                      token = getToken(true);
+                                      if (token != null) r = http(method, url, headersJson, body, token);
+                                  }
+                                  status = r.status;
+                                  text = r.text;
+                              }
+                          } catch (Exception e) {
+                              status = 0;
+                              text = online() ? String.valueOf(e.getMessage()) : "No internet connection";
+                          }
+                          JSONObject ev = event("response");
+                          try { ev.put("id", id); ev.put("status", status); ev.put("body", text); } catch (Exception ignored) { }
+                          sendEvent(ev);
+                      });
+                  }
+
+                  @JavascriptInterface
+                  public boolean isOnline() {
+                      return online();
+                  }
+
+                  /** Daily reminder on/off, time "HH:MM" and the notification text (in the app's language). */
+                  @JavascriptInterface
+                  public void setReminder(boolean on, String time, String text) {
+                      getSharedPreferences(ReminderReceiver.PREFS, MODE_PRIVATE).edit()
+                              .putBoolean("on", on).putString("time", time).putString("text", text).apply();
+                      if (on && Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+                          runOnUiThread(() -> requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1003));
+                      }
+                      ReminderReceiver.schedule(MainActivity.this);
+                  }
+
+                  /** The latest date that has work entered, so the reminder knows if today is done. */
+                  @JavascriptInterface
+                  public void setLastEntryDay(String day) {
+                      getSharedPreferences(ReminderReceiver.PREFS, MODE_PRIVATE).edit().putString("lastEntryDay", day == null ? "" : day).apply();
+                  }
+              }
+          }
+          EOF
+
+          cat > $P/app/src/main/java/com/khatatracker/app/ReminderReceiver.java <<'EOF'
+          package com.khatatracker.app;
+
+          import android.app.AlarmManager;
+          import android.app.Notification;
+          import android.app.NotificationChannel;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.content.BroadcastReceiver;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.content.pm.PackageManager;
+          import android.os.Build;
+
+          import java.text.SimpleDateFormat;
+          import java.util.Calendar;
+          import java.util.Date;
+          import java.util.Locale;
+
+          /**
+           * Daily reminder. Fires once a day at the chosen time; if no work has been
+           * entered for today, it shows a notification. Set again after a phone restart.
+           */
+          public class ReminderReceiver extends BroadcastReceiver {
+
+              static final String PREFS = "khata_reminder";
+              static final String ACTION_FIRE = "com.khatatracker.app.REMINDER";
+              private static final String CHANNEL = "daily_reminder";
+
+              @Override
+              public void onReceive(Context ctx, Intent intent) {
+                  String action = intent == null ? null : intent.getAction();
+                  if (ACTION_FIRE.equals(action)) {
+                      SharedPreferences p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+                      String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
+                      if (p.getBoolean("on", false) && !today.equals(p.getString("lastEntryDay", ""))) notifyUser(ctx, p.getString("text", ""));
+                  }
+                  schedule(ctx);   // next day (also after a restart or an app update)
+              }
+
+              /** Sets the next alarm from the saved settings, or cancels it. */
+              static void schedule(Context ctx) {
+                  SharedPreferences p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+                  AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+                  Intent i = new Intent(ctx, ReminderReceiver.class).setAction(ACTION_FIRE);
+                  PendingIntent pi = PendingIntent.getBroadcast(ctx, 7, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                  am.cancel(pi);
+                  if (!p.getBoolean("on", false)) return;
+                  String[] hm = p.getString("time", "21:00").split(":");
+                  Calendar c = Calendar.getInstance();
+                  c.set(Calendar.HOUR_OF_DAY, Integer.parseInt(hm[0]));
+                  c.set(Calendar.MINUTE, Integer.parseInt(hm[1]));
+                  c.set(Calendar.SECOND, 0);
+                  c.set(Calendar.MILLISECOND, 0);
+                  if (c.getTimeInMillis() <= System.currentTimeMillis() + 30000) c.add(Calendar.DAY_OF_MONTH, 1);
+                  // Inexact (may come a few minutes late) so no special alarm permission is needed.
+                  am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, c.getTimeInMillis(), pi);
+              }
+
+              private static void notifyUser(Context ctx, String text) {
+                  if (Build.VERSION.SDK_INT >= 33 && ctx.checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) return;
+                  NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+                  nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Daily reminder", NotificationManager.IMPORTANCE_DEFAULT));
+                  Intent open = new Intent(ctx, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                  PendingIntent pi = PendingIntent.getActivity(ctx, 8, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                  Notification n = new Notification.Builder(ctx, CHANNEL)
+                          .setSmallIcon(R.drawable.ic_stat_khata)
+                          .setContentTitle("Khata Tracker")
+                          .setContentText(text == null || text.isEmpty() ? "No work entered today. Tap to add your hours." : text)
+                          .setContentIntent(pi)
+                          .setAutoCancel(true)
+                          .build();
+                  nm.notify(1, n);
               }
           }
           EOF
